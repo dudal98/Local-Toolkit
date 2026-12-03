@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ChipGroup, ErrorNote, NumberField, Panel, SelectField, TextField } from '../../components/ui';
+import { ChipGroup, ErrorNote, NumberField, Panel, RangeField, SelectField, TextField } from '../../components/ui';
 import { StatCard, StatGrid, num } from '../../components/calc-ui';
-import { ACTIVITY_LEVELS, ageOn, BMI_CLASSES, bmi, calories, formatClock, paceFrom, parseClock, RACES, riegel, type Sex } from '../../utils/health-costs';
+import { ACTIVITY_LEVELS, ageOn, BMI_CLASSES, bmi, calories, formatClock, GOALS, MACRO_STYLES, macroPlan, paceFrom, parseClock, RACES, riegel, type Goal, type MacroPlan, type Sex } from '../../utils/health-costs';
 import { formatBr } from '../../utils/dates';
 
 type View = 'bmi' | 'calories' | 'age' | 'pace';
@@ -86,7 +86,98 @@ function CaloriesView() {
           <p className="mt-2 text-xs text-slate-500">Fórmula de Mifflin–St Jeor. É uma estimativa; para dietas, procure um nutricionista.</p>
         </>
       )}
+      {r.value && <MacrosPanel tdee={r.value.tdee} weight={weight} />}
     </Panel>
+  );
+}
+
+const MACRO_COLORS = { protein: '#6366f1', carbs: '#f59e0b', fat: '#10b981' } as const;
+
+function MacrosPanel({ tdee, weight }: { tdee: number; weight: number }) {
+  const [goal, setGoal] = useState<Goal>('maintain');
+  const [protein, setProtein] = useState(1.6);
+  const [style, setStyle] = useState('balanced');
+  const [fat, setFat] = useState(25);
+  const [meals, setMeals] = useState(4);
+  const g = GOALS.find((x) => x.id === goal)!;
+  const pickGoal = (id: Goal) => {
+    setGoal(id);
+    setProtein(GOALS.find((x) => x.id === id)!.proteinPerKg);
+  };
+  const pickStyle = (id: string) => {
+    setStyle(id);
+    setFat(MACRO_STYLES.find((x) => x.id === id)!.fatPercent);
+  };
+  const m = attempt(() => macroPlan(Math.max(1, tdee + g.deltaKcal), weight, protein, fat));
+  const rows: Array<{ key: keyof typeof MACRO_COLORS; label: string; part: MacroPlan['protein'] }> = m.value
+    ? [
+        { key: 'protein', label: 'Proteína', part: m.value.protein },
+        { key: 'carbs', label: 'Carboidrato', part: m.value.carbs },
+        { key: 'fat', label: 'Gordura', part: m.value.fat },
+      ]
+    : [];
+  const perMeal = Math.max(1, Math.round(meals) || 1);
+  return (
+    <div className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-700">
+      <h3 className="mb-3 text-sm font-semibold text-slate-800 dark:text-slate-100">Macronutrientes</h3>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <SelectField label="Objetivo" value={goal} onChange={pickGoal} options={GOALS.map((x) => ({ id: x.id, label: x.label }))} />
+        <SelectField
+          label="Distribuição"
+          value={MACRO_STYLES.some((x) => x.id === style && x.fatPercent === fat) ? style : 'custom'}
+          onChange={(id) => id !== 'custom' && pickStyle(id)}
+          options={[...MACRO_STYLES.map((x) => ({ id: x.id, label: `${x.label} (${x.fatPercent}% de gordura)` })), { id: 'custom', label: 'Personalizada' }]}
+        />
+        <RangeField label="Proteína por kg de peso" value={protein} min={0.8} max={3} step={0.1} unit=" g/kg" onChange={setProtein} />
+        <RangeField label="Gordura" value={fat} min={10} max={60} unit="% das calorias" onChange={setFat} />
+        <NumberField label="Refeições por dia" value={meals} min={1} max={8} onChange={setMeals} />
+      </div>
+      <ErrorNote message={m.error} />
+      {m.value && (
+        <>
+          <p className="mt-4 text-sm text-slate-700 dark:text-slate-300">
+            Meta: <strong>{kcal(m.value.kcal)}</strong> por dia.
+          </p>
+          <div className="mt-2 flex h-3 overflow-hidden rounded-full" role="img" aria-label="Divisão das calorias entre os macronutrientes">
+            {rows.map((r) => (
+              <span key={r.key} style={{ width: `${r.part.percent}%`, background: MACRO_COLORS[r.key] }} />
+            ))}
+          </div>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-left text-xs text-slate-500">
+                <tr>
+                  <th className="py-1 pr-3 font-medium">Macro</th>
+                  <th className="py-1 pr-3 text-right font-medium">Gramas/dia</th>
+                  <th className="py-1 pr-3 text-right font-medium">Calorias</th>
+                  <th className="py-1 pr-3 text-right font-medium">% do dia</th>
+                  <th className="py-1 text-right font-medium">Por refeição</th>
+                </tr>
+              </thead>
+              <tbody className="tabular-nums text-slate-800 dark:text-slate-100">
+                {rows.map((r) => (
+                  <tr key={r.key} className="border-t border-slate-100 dark:border-slate-800">
+                    <td className="py-1.5 pr-3">
+                      <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full" style={{ background: MACRO_COLORS[r.key] }} />
+                      {r.label}
+                    </td>
+                    <td className="py-1.5 pr-3 text-right font-semibold">{Math.round(r.part.grams)} g</td>
+                    <td className="py-1.5 pr-3 text-right">{kcal(r.part.kcal)}</td>
+                    <td className="py-1.5 pr-3 text-right">{Math.round(r.part.percent)}%</td>
+                    <td className="py-1.5 text-right">{Math.round(r.part.grams / perMeal)} g</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {m.value.overflow && (
+            <p className="mt-2 text-sm text-amber-700 dark:text-amber-400">Proteína e gordura já passam da meta de calorias: reduza uma delas para sobrar espaço para carboidrato.</p>
+          )}
+          <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">Fibras sugeridas: cerca de {Math.round(m.value.fiberG)} g por dia.</p>
+          <p className="mt-1 text-xs text-slate-500">Proteína e carboidrato têm 4 kcal por grama; gordura, 9 kcal. Proteína definida por kg de peso, gordura como % das calorias e o restante vira carboidrato.</p>
+        </>
+      )}
+    </div>
   );
 }
 

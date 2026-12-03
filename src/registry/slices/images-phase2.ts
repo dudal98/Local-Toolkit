@@ -178,4 +178,12 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['remover fundo', 'fundo transparente', 'assinatura', 'chroma key', 'tela verde', 'png', 'branco'],
     component: lazy(() => import('../../tools/images/background-remover')),
   },
+  {
+    id: 'image-dither',
+    name: 'Dithering de Imagem',
+    description: 'Aplique dithering estilo retrô com Floyd–Steinberg, Atkinson, Bayer e outros, em 1 bit, paletas prontas ou cores da própria imagem.',
+    category: 'images',
+    keywords: ['dithering', 'pontilhado', '1 bit', 'retro', 'pixel art', 'bayer', 'floyd steinberg', 'atkinson', 'paleta'],
+    component: lazy(() => import('../../tools/images/image-dither')),
+  },
 ];

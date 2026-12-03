@@ -102,6 +102,43 @@ Ganho alto com pouco código, reaproveitando a interface e os utilitários atuai
 - **Segurança (2):** `exif-viewer`, `pin-generator`
 - **Mídia (17):** `video-inspector`, `video-crop`, `video-compress`, `video-resize`, `screen-recorder`, `webcam-recorder`, `voice-recorder`, `audio-speed`, `audio-tempo`, `audio-pitch`, `reverse-audio`, `remove-silence`, `stereo-to-mono`, `audio-joiner`, `frequency-sweep`, `binaural-beats`, `dtmf-generator`
 
+### 4.1 O que ainda falta (revisão de 03/12/2026)
+
+Das 287 lacunas acima, **257 foram fechadas** pelas ondas 3A, 3B e 3C-1, **6 foram descartadas** e **24 continuam em aberto**. A conferência foi feita contra o código atual (139 ferramentas), procurando cada função dentro das ferramentas existentes.
+
+**Em aberto (24):**
+
+| Categoria | Lacuna | O que seria |
+|---|---|---|
+| Imagens | `image-viewer` | Visualizador de imagens com zoom, galeria e informações |
+| Imagens | `image-dimensions` | Ler largura, altura e proporção de várias imagens de uma vez (hoje aparece só dentro de outras ferramentas) |
+| Imagens | `batch-rotate` | Girar ou espelhar várias imagens de uma vez |
+| Imagens | `batch-crop` | Recortar várias imagens com a mesma proporção ou área |
+| Imagens | `pixel-art-maker` | Editor de pixel art em grade (o novo Dithering pixeliza fotos, mas não é um editor de desenho) |
+| Imagens | `pdf-images` | Extrair as imagens embutidas de um PDF (hoje só é possível exportar páginas inteiras) |
+| Desenvolvedor | `github-url-parser` | Separar dono, repositório, branch e caminho de links do GitHub e gerar links raw e de clone |
+| Desenvolvedor | `ip-converter` | IPv4 em decimal, hexadecimal, binário e forma inteira |
+| Desenvolvedor | `ssh-key-generator` | Par de chaves SSH (Ed25519/RSA) no formato OpenSSH |
+| Desenvolvedor | `git-commands` | Referência de comandos Git por situação |
+| Desenvolvedor | `curl-generator` | Montar um comando cURL a partir de um formulário (hoje só convertemos cURL para outras linguagens) |
+| Desenvolvedor | `httpie-generator` | Saída em HTTPie no conversor de cURL |
+| Desenvolvedor | `regex-escape` | Escapar texto para usar dentro de uma regex |
+| Desenvolvedor | `regex-splitter` | Dividir texto por uma regex |
+| Texto | `html-to-markdown` | Converter HTML em Markdown |
+| Texto | `markdown-toc` | Gerar sumário a partir dos títulos |
+| Texto | `markdown-link-extractor` | Listar links e imagens de um Markdown |
+| Texto | `markdown-formatter` | Padronizar a formatação de um Markdown |
+| Utilitários | `ratio-calculator` | Simplificar e comparar razões (16:9, 3:2…) para qualquer uso |
+| Utilitários | `proportion-calculator` | Regra de três simples e composta |
+| Utilitários | `unit-price` | Comparar preço por unidade, kg ou litro entre embalagens |
+| Utilitários | `quadratic-solver` | Equação do 2º grau com Bhaskara e passo a passo |
+| Utilitários | `freelance-rate-calculator` | Valor da hora de freelancer a partir da renda desejada, custos e dias trabalhados |
+| Utilitários | `time-calculator` | Somar e subtrair horas no formato hh:mm (banco de horas) |
+
+**Descartadas (6):** `http-client` (faria requisições de rede), `docx-to-pdf` e `pptx-to-pdf` (fidelidade enganosa sem um motor de layout pesado), `remove-background`, `colorize-image` e `photo-to-sketch` em versão com IA (modelos pesados e com licenças restritivas). Versões sem IA já existem: remoção de fundo por cor e esboço a lápis no Editor de Fotos.
+
+**Fora da lista original, mas adicionadas:** `image-dither` (dithering com difusão de erro, Bayer e paletas) e macros no gasto calórico das Calculadoras de Saúde.
+
 ## 5. Metodologia e limitações
 
 - O catálogo foi lido do `sitemap.xml` (561 URLs, incluindo páginas que não são ferramentas) e das 13 páginas de categoria, extraindo os links `/tools/<slug>/`. Resultaram **546 slugs únicos**.

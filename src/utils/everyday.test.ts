@@ -20,7 +20,7 @@ import {
 } from './math-tools';
 import { integerToWords, moneyToWords, ordinalToWords, parseMoneyToCents } from './extenso';
 import { drawNumbers, parseList, pickItems, rollDice, shuffle, splitTeams } from './random-tools';
-import { ageOn, bmi, calories, energyCost, ethanolOrGasoline, formatClock, fuelTrip, paceFrom, parseClock, riegel, splitBill } from './health-costs';
+import { ageOn, bmi, calories, energyCost, ethanolOrGasoline, formatClock, fuelTrip, macroPlan, paceFrom, parseClock, riegel, splitBill } from './health-costs';
 
 describe('calculadora', () => {
   const ev = (s: string, mode: 'deg' | 'rad' = 'deg') => evaluateExpression(s, mode);
@@ -179,6 +179,22 @@ describe('saúde', () => {
     expect(c.bmr).toBeCloseTo(1648.75);
     expect(c.tdee).toBeCloseTo(2555.56, 1);
     expect(calories('f', 60, 165, 40, 1.2).bmr).toBeCloseTo(1270.25);
+  });
+  it('macros: proteína por kg, gordura em % e resto em carboidrato', () => {
+    const m = macroPlan(2000, 70, 2, 25);
+    expect(m.protein.grams).toBe(140);
+    expect(m.protein.kcal).toBe(560);
+    expect(m.fat.kcal).toBe(500);
+    expect(m.fat.grams).toBeCloseTo(55.56, 2);
+    expect(m.carbs.kcal).toBe(940);
+    expect(m.carbs.grams).toBe(235);
+    expect(m.protein.percent + m.fat.percent + m.carbs.percent).toBeCloseTo(100);
+    expect(m.fiberG).toBe(28);
+    expect(m.overflow).toBe(false);
+    const tight = macroPlan(1200, 100, 2.5, 40);
+    expect(tight.overflow).toBe(true);
+    expect(tight.carbs.grams).toBe(0);
+    expect(() => macroPlan(0, 70, 2, 25)).toThrow();
   });
   it('idade e próximo aniversário (inclusive 29/02)', () => {
     const a = ageOn('1990-05-20', '2026-12-02');

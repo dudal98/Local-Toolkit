@@ -48,6 +48,65 @@ export function calories(sex: Sex, weightKg: number, heightCm: number, age: numb
 }
 
 // ---------------------------------------------------------------------------
+// Macronutrientes
+
+export type Goal = 'lose' | 'maintain' | 'gain';
+
+/** Ajuste de calorias e proteína sugerida (g/kg) para cada objetivo. */
+export const GOALS: ReadonlyArray<{ id: Goal; label: string; deltaKcal: number; proteinPerKg: number }> = [
+  { id: 'lose', label: 'Perder gordura (−500 kcal)', deltaKcal: -500, proteinPerKg: 2 },
+  { id: 'maintain', label: 'Manter o peso', deltaKcal: 0, proteinPerKg: 1.6 },
+  { id: 'gain', label: 'Ganhar massa (+300 kcal)', deltaKcal: 300, proteinPerKg: 1.8 },
+];
+
+export const MACRO_STYLES: ReadonlyArray<{ id: string; label: string; fatPercent: number }> = [
+  { id: 'balanced', label: 'Equilibrada', fatPercent: 25 },
+  { id: 'lowfat', label: 'Menos gordura', fatPercent: 20 },
+  { id: 'lowcarb', label: 'Menos carboidrato', fatPercent: 40 },
+];
+
+export interface MacroPart {
+  grams: number;
+  kcal: number;
+  /** Percentual das calorias do dia. */
+  percent: number;
+}
+
+export interface MacroPlan {
+  kcal: number;
+  protein: MacroPart;
+  fat: MacroPart;
+  carbs: MacroPart;
+  /** Fibras sugeridas: 14 g a cada 1000 kcal. */
+  fiberG: number;
+  /** Verdadeiro quando proteína + gordura já passam das calorias e o carboidrato zerou. */
+  overflow: boolean;
+}
+
+/**
+ * Divide as calorias do dia: proteína por kg de peso, gordura como % das calorias
+ * e o restante em carboidrato (4 kcal/g para proteína e carboidrato, 9 kcal/g para gordura).
+ */
+export function macroPlan(targetKcal: number, weightKg: number, proteinPerKg: number, fatPercent: number): MacroPlan {
+  if (!(targetKcal > 0) || !(weightKg > 0)) throw new Error('Informe peso e calorias válidos.');
+  if (!(proteinPerKg >= 0) || !(fatPercent >= 0) || fatPercent > 100) throw new Error('Proteína ou gordura fora do intervalo.');
+  const proteinG = weightKg * proteinPerKg;
+  const proteinKcal = proteinG * 4;
+  const fatKcal = targetKcal * (fatPercent / 100);
+  const rest = targetKcal - proteinKcal - fatKcal;
+  const carbsKcal = Math.max(0, rest);
+  const part = (grams: number, kcal: number): MacroPart => ({ grams, kcal, percent: (kcal / targetKcal) * 100 });
+  return {
+    kcal: targetKcal,
+    protein: part(proteinG, proteinKcal),
+    fat: part(fatKcal / 9, fatKcal),
+    carbs: part(carbsKcal / 4, carbsKcal),
+    fiberG: (targetKcal / 1000) * 14,
+    overflow: rest < 0,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Idade
 
 const WEEKDAYS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];

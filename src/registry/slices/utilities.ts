@@ -72,9 +72,9 @@ export const UTILITIES_TOOLS: ToolDefinition[] = [
   {
     id: 'health-calculators',
     name: 'IMC, Calorias, Idade & Corrida',
-    description: 'Calcule IMC, gasto calórico diário, idade exata com próximo aniversário e ritmo de corrida com previsão de provas.',
+    description: 'Calcule IMC, gasto calórico diário com macros (proteína, carboidrato e gordura), idade exata com próximo aniversário e ritmo de corrida com previsão de provas.',
     category: 'utilities',
-    keywords: ["imc","peso","calorias","metabolismo","tmb","idade","aniversário","pace","ritmo","corrida","maratona"],
+    keywords: ["imc","peso","calorias","metabolismo","tmb","macros","proteína","carboidrato","dieta","idade","aniversário","pace","ritmo","corrida","maratona"],
     component: lazy(() => import('../../tools/utilities/health-calculators')),
   },
   {

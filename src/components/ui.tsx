@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertCircle, Check, Copy, Download } from 'lucide-react';
+import { takePendingFiles } from '../utils/drop-router';
 
 /** Peças de UI compartilhadas pelas ferramentas da Fase 2 (estilo Tailwind do app). */
 
@@ -307,6 +308,12 @@ export function Checkerboard({ children }: { children: ReactNode }) {
 
 /** Botão que abre um arquivo de texto local (nada é enviado para fora do navegador). */
 export function TextFileButton({ accept, onText, label = 'Abrir arquivo' }: { accept: string; onText: (text: string, name: string) => void; label?: string }) {
+  // Texto ou arquivo vindo de "Solte qualquer coisa" na página inicial chega já carregado.
+  useEffect(() => {
+    const file = takePendingFiles(accept, false)?.[0];
+    if (file) void file.text().then((t) => onText(t, file.name));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-ink bg-white px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink">
       {label}

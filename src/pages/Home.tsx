@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Lock } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../registry/tools';
+import { DropAnything } from '../components/DropAnything';
 import type { ToolCategoryId, ToolDefinition } from '../registry/types';
 
 interface HomeProps {
@@ -77,6 +78,8 @@ export function Home({ onSelectTool }: HomeProps) {
         </div>
         <HeroArt />
       </section>
+
+      <DropAnything onSelectTool={onSelectTool} />
 
       {/* Faixa de números (no lugar da faixa de logotipos do template) */}
       <section aria-label="Resumo" className="grid grid-cols-2 gap-4 sm:grid-cols-4">

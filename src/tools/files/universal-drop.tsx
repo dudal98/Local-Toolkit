@@ -22,6 +22,7 @@ import {
   type UniversalFileClassification,
   type ZipInspectionResult,
 } from '../../utils/files';
+import { setPendingFiles } from '../../utils/drop-router';
 
 interface UniversalDropProps {
   onSelectTool?: (id: string) => void;
@@ -51,6 +52,7 @@ export default function UniversalDrop({ onSelectTool }: UniversalDropProps = {})
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const objectUrlsRef = useRef<Set<string>>(new Set());
+  const fileRef = useRef<File | null>(null);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -102,6 +104,7 @@ export default function UniversalDrop({ onSelectTool }: UniversalDropProps = {})
   const handleFiles = async (files: File[]) => {
     const file = files[0];
     if (!file) return;
+    fileRef.current = file;
     setError(null);
     clearPreviews();
 
@@ -140,12 +143,13 @@ export default function UniversalDrop({ onSelectTool }: UniversalDropProps = {})
     return recommendToolsForFile(classification, toolsCatalog);
   }, [classification, toolsCatalog]);
 
-  const handleSelectRecommended = (toolId: string, toolName: string) => {
+  const handleSelectRecommended = (toolId: string) => {
+    // A ferramenta escolhida abre já com o arquivo carregado, quando aceita esse tipo.
+    if (fileRef.current) setPendingFiles([fileRef.current]);
     onSelectTool?.(toolId);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('local-toolkit:select-tool', { detail: { toolId } }));
     }
-    void copyNameForSearch(toolName, toolId);
   };
 
   const copyNameForSearch = async (value: string, key: string) => {
@@ -292,7 +296,7 @@ export default function UniversalDrop({ onSelectTool }: UniversalDropProps = {})
                 </h2>
               </div>
               <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                Clique para copiar o nome e buscar rápido com <kbd className="rounded border px-1">Ctrl+K</kbd>
+                O arquivo já vai carregado para a ferramenta escolhida
               </span>
             </div>
 
@@ -322,18 +326,18 @@ export default function UniversalDrop({ onSelectTool }: UniversalDropProps = {})
 
                     <button
                       type="button"
-                      onClick={() => handleSelectRecommended(tool.id, tool.name)}
+                      onClick={() => handleSelectRecommended(tool.id)}
                       className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
                       {isCopied ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-emerald-500" />
-                          Nome copiado (Ctrl+K)
+                          Abrindo…
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          Copiar nome (Ctrl+K)
+                          Abrir ferramenta
                           <ArrowRight className="h-3 w-3" />
                         </>
                       )}

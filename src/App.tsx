@@ -1,8 +1,9 @@
-import { Component, Fragment, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { Component, Fragment, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
 import { AlertTriangle, ArrowLeft, Home as HomeIcon, RotateCcw } from 'lucide-react';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { CATEGORIES, TOOLS } from './registry/tools';
+import { clearPendingFiles } from './utils/drop-router';
 
 interface ToolErrorBoundaryProps {
   resetKey: string;
@@ -111,6 +112,24 @@ export default function App() {
       window.scrollTo(0, 0);
     }
   }, [activeToolId]);
+
+  // Arquivo guardado para a ferramenta aberta pela página inicial vale só para ela:
+  // ao trocar de ferramenta ou voltar ao início, a fila é descartada.
+  const previousTool = useRef<string | null>(null);
+  useEffect(() => {
+    if (previousTool.current !== null) clearPendingFiles();
+    previousTool.current = activeToolId;
+  }, [activeToolId]);
+
+  // Ferramentas (como o Drop Universal) podem pedir para abrir outra ferramenta.
+  useEffect(() => {
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<{ toolId?: string }>).detail?.toolId;
+      if (id && TOOLS.some((t) => t.id === id)) setActiveToolId(id);
+    };
+    window.addEventListener('local-toolkit:select-tool', onSelect);
+    return () => window.removeEventListener('local-toolkit:select-tool', onSelect);
+  }, []);
 
   return (
     <Layout activeToolId={activeToolId} onSelectTool={setActiveToolId}>

@@ -1,5 +1,6 @@
-import { useRef, useState, type DragEvent } from 'react';
+import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { Upload } from 'lucide-react';
+import { takePendingFiles } from '../utils/drop-router';
 
 interface DropZoneProps {
   accept?: string;
@@ -19,6 +20,14 @@ export function DropZone({
 }: DropZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+
+  // Arquivo solto em "Solte qualquer coisa" na página inicial chega já carregado.
+  useEffect(() => {
+    const files = takePendingFiles(accept, multiple);
+    if (files) onFiles(files);
+    // Só ao montar: a entrega acontece uma única vez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleFiles = (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;

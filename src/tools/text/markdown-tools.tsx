@@ -17,6 +17,7 @@ import {
   type LinkTarget,
   type TocOptions,
 } from '../../utils/markdown-tools';
+import { peekPendingNames } from '../../utils/drop-router';
 
 type Mode = 'html' | 'toc' | 'links' | 'format';
 
@@ -225,7 +226,8 @@ function FormatMode({ md, setMd }: { md: string; setMd: (v: string) => void }) {
 }
 
 export default function MarkdownTools() {
-  const [mode, setMode] = useState<Mode>('toc');
+  // HTML vindo de "Solte qualquer coisa" abre direto na aba de conversão.
+  const [mode, setMode] = useState<Mode>(() => (peekPendingNames().some((n) => /\.html?$/i.test(n)) ? 'html' : 'toc'));
   const [md, setMd] = useState(SAMPLE_MD);
   return (
     <div className="space-y-4">

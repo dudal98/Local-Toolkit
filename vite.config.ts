@@ -1,7 +1,9 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { GIT_LOG_FORMAT, makeVersion, parseGitLog, type BuildInfo } from './src/utils/build-info';
 
@@ -75,8 +77,8 @@ function offlinePlugin(): Plugin {
       const files = Object.values(bundle)
         .filter((f) => (f.type === 'chunk' ? f.code.length : typeof f.source === 'string' ? f.source.length : f.source.byteLength) <= PRECACHE_MAX_BYTES)
         .map((f) => f.fileName)
-        // Os motores WASM (AVIF, qpdf, FFmpeg, OCR) são pesados: entram no cache na primeira vez em que são usados.
-        .filter((name) => !name.endsWith('.map') && !name.endsWith('.wasm') && !name.startsWith('ocr/'));
+        // Os motores WASM (AVIF, qpdf, FFmpeg, OCR, IA) são pesados: entram no cache na primeira vez em que são usados.
+        .filter((name) => !name.endsWith('.map') && !name.endsWith('.wasm') && !name.startsWith('ocr/') && !name.startsWith('ai/'));
       const precache = [...new Set(['', 'index.html', ...files, ...PUBLIC_FILES])];
       const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 12);
 
@@ -101,6 +103,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return;
+  // Modelos de IA: a própria biblioteca guarda no cache do navegador (evita cópia dupla).
+  if (url.pathname.startsWith(BASE + 'ai/')) return;
 
   // Página: tenta a versão nova e, sem internet, usa a guardada.
   if (req.mode === 'navigate') {
@@ -176,11 +180,93 @@ function tesseractLocalPlugin(): Plugin {
   };
 }
 
+/**
+ * IA local (remover fundo, transcrição): os modelos ficam no próprio site em `ai/`
+ * (o motor ONNX entra em assets/ pelo próprio build). No build os modelos são baixados uma vez para node_modules/.cache e
+ * copiados para o dist; no navegador nada é buscado fora do site.
+ */
+const WHISPER_FILES = [
+  'config.json',
+  'generation_config.json',
+  'preprocessor_config.json',
+  'tokenizer.json',
+  'tokenizer_config.json',
+  'onnx/encoder_model_quantized.onnx',
+  'onnx/decoder_model_merged_quantized.onnx',
+];
+const AI_MODELS: Record<string, string[]> = {
+  'Xenova/modnet': ['config.json', 'preprocessor_config.json', 'onnx/model.onnx'],
+  'onnx-community/whisper-tiny': WHISPER_FILES,
+  'onnx-community/whisper-base': WHISPER_FILES,
+};
+const AI_CACHE = fileURLToPath(new URL('./node_modules/.cache/local-toolkit-ai/', import.meta.url));
+
+/** Todos os arquivos servidos em `ai/` → caminho no disco. */
+function aiFileMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const [repo, files] of Object.entries(AI_MODELS)) for (const f of files) map.set(`ai/models/${repo}/${f}`, join(AI_CACHE, repo, f));
+  return map;
+}
+
+let aiDownload: Promise<void> | null = null;
+function ensureAiModels(): Promise<void> {
+  aiDownload ??= (async () => {
+    for (const [repo, files] of Object.entries(AI_MODELS)) {
+      for (const f of files) {
+        const dest = join(AI_CACHE, repo, f);
+        if (existsSync(dest)) continue;
+        console.log(`[ia-local] baixando ${repo}/${f}…`);
+        const res = await fetch(`https://huggingface.co/${repo}/resolve/main/${f}`);
+        if (!res.ok) throw new Error(`[ia-local] falha ao baixar ${repo}/${f}: HTTP ${res.status}`);
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(`${dest}.part`, Buffer.from(await res.arrayBuffer()));
+        renameSync(`${dest}.part`, dest);
+      }
+    }
+  })().catch((e) => {
+    aiDownload = null;
+    throw e;
+  });
+  return aiDownload;
+}
+
+function localAiPlugin(): Plugin {
+  const files = aiFileMap();
+  return {
+    name: 'local-ai',
+    enforce: 'pre',
+    transform(code, id) {
+      if (/[\/]@huggingface[\/]transformers[\/]/.test(id) && code.includes('cdn.jsdelivr.net')) return { code: stripCdn(code), map: null };
+      return null;
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const path = decodeURIComponent((req.url ?? '').split('?')[0]).replace(/^.*?\/(ai\/)/, '$1');
+        const file = files.get(path);
+        if (!file) return next();
+        ensureAiModels()
+          .then(() => {
+            res.setHeader('Content-Type', path.endsWith('.json') ? 'application/json' : 'application/octet-stream');
+            res.end(readFileSync(file));
+          })
+          .catch((e) => {
+            res.statusCode = 502;
+            res.end(String(e));
+          });
+      });
+    },
+    async generateBundle() {
+      await ensureAiModels();
+      for (const [name, file] of files) this.emitFile({ type: 'asset', fileName: name, source: readFileSync(file) });
+    },
+  };
+}
+
 export default defineConfig({
   // Localmente o site fica na raiz ("/"). No GitHub Pages, o workflow define
   // PAGES_BASE=/Local-Toolkit/, porque o site é servido nesse subcaminho.
   base: process.env.PAGES_BASE || '/',
-  plugins: [react(), ffmpegLocalOnlyPlugin(), tesseractLocalPlugin(), offlinePlugin()],
+  plugins: [react(), ffmpegLocalOnlyPlugin(), tesseractLocalPlugin(), localAiPlugin(), offlinePlugin()],
   define: {
     __BUILD_INFO__: JSON.stringify(readBuildInfo()),
   },

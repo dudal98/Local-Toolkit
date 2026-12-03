@@ -131,6 +131,22 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/images/contact-sheet')),
   },
   {
+    id: 'ai-background-remover',
+    name: 'Remover Fundo com IA',
+    description: 'Tire o fundo de fotos de pessoas com IA que roda no seu navegador: PNG transparente, cor nova ou fundo desfocado.',
+    category: 'images',
+    keywords: ['remover fundo', 'tirar fundo', 'remove bg', 'background', 'ia', 'inteligência artificial', 'recortar pessoa', 'png transparente', 'foto de perfil', 'desfocar fundo', 'retrato'],
+    component: lazy(() => import('../../tools/images/ai-background-remover')),
+  },
+  {
+    id: 'photo-collage',
+    name: 'Colagem de Fotos',
+    description: 'Monte colagens com até 16 fotos em modelos prontos para feed, Stories ou impressão, ajustando o enquadramento de cada foto.',
+    category: 'images',
+    keywords: ['colagem', 'collage', 'montagem', 'mosaico', 'juntar fotos', 'grade de fotos', 'stories', 'instagram', 'feed', 'moldura'],
+    component: lazy(() => import('../../tools/images/photo-collage')),
+  },
+  {
     id: 'image-compare',
     name: 'Comparar Imagens',
     description: 'Compare duas imagens com divisória deslizante, mapa de diferenças, lado a lado ou piscando.',

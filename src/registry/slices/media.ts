@@ -59,6 +59,22 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/media/video-trimmer')),
   },
   {
+    id: 'audio-transcriber',
+    name: 'Transcrever Áudio e Vídeo',
+    description: 'Transforme fala em texto e gere legendas SRT/VTT com IA (Whisper) rodando no seu navegador, sem enviar o arquivo.',
+    category: 'media',
+    keywords: ['transcrever', 'transcrição', 'legenda', 'srt', 'vtt', 'whisper', 'fala para texto', 'speech to text', 'ia', 'áudio para texto', 'reunião', 'entrevista', 'podcast', 'áudio do whatsapp'],
+    component: lazy(() => import('../../tools/media/audio-transcriber')),
+  },
+  {
+    id: 'video-compressor',
+    name: 'Comprimir Vídeo por Tamanho',
+    description: 'Deixe um vídeo abaixo de 8, 10, 16 ou 25 MB para mandar no Discord, WhatsApp ou e-mail, sem enviar para nenhum site.',
+    category: 'media',
+    keywords: ['comprimir vídeo', 'reduzir tamanho', 'discord', 'whatsapp', '8mb', '10mb', '25mb', 'e-mail', 'diminuir', 'compress', 'mp4', 'vídeo'],
+    component: lazy(() => import('../../tools/media/video-compressor')),
+  },
+  {
     id: 'gif-maker',
     name: 'Criador de GIF',
     description: 'Crie GIFs animados a partir de um trecho de vídeo ou de uma sequência de imagens.',

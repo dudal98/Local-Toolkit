@@ -242,4 +242,12 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['mesclar', 'blend', 'multiply', 'screen', 'overlay', 'dupla exposição', 'sobrepor'],
     component: lazy(() => import('../../tools/images/image-blend')),
   },
+  {
+    id: 'gif-editor',
+    name: 'Editor de GIF Animado',
+    description: 'Edite quadros de GIFs animados: velocidade, reverso, boomerang, legenda, girar, espelhar, reduzir cores e redimensionar.',
+    category: 'images',
+    keywords: ['gif', 'editor de gif', 'quadros', 'velocidade', 'reverso', 'boomerang', 'legenda', 'otimizar gif'],
+    component: lazy(() => import('../../tools/images/gif-editor')),
+  },
 ];

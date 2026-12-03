@@ -19,6 +19,9 @@ function ffmpegLocalOnlyPlugin(): Plugin {
 }
 
 export default defineConfig({
+  // Localmente o site fica na raiz ("/"). No GitHub Pages, o workflow define
+  // PAGES_BASE=/Local-Toolkit/, porque o site é servido nesse subcaminho.
+  base: process.env.PAGES_BASE || '/',
   plugins: [react(), ffmpegLocalOnlyPlugin()],
   optimizeDeps: {
     exclude: ['pdfjs-dist', '@ffmpeg/ffmpeg', '@ffmpeg/core', '@jsquash/avif'],

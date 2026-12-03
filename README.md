@@ -2,6 +2,14 @@
 
 Suíte com 80 ferramentas que rodam 100% no navegador: imagens, PDF, mídia, dados, desenvolvimento, texto, design, segurança, arquivos, utilitários, negócios e redes sociais. Nada é enviado para servidor, não há telemetria e não há dependência de CDN: depois de instalado, funciona offline.
 
+## Usar direto no navegador
+
+A versão mais recente da branch `main` fica publicada no GitHub Pages:
+
+**https://dudal98.github.io/Local-Toolkit/**
+
+O GitHub só entrega os arquivos do site; os arquivos que você abre nas ferramentas continuam sendo processados no seu navegador e não são enviados para lugar nenhum. A publicação é automática a cada push na `main` (workflow em [.github/workflows/deploy.yml](.github/workflows/deploy.yml)), e só acontece se os testes unitários e o build passarem.
+
 ## Rodar localmente
 
 Pré-requisitos: [Git](https://git-scm.com/) e [Node.js](https://nodejs.org/) 20 ou mais recente (inclui o npm).

@@ -70,4 +70,12 @@ export const SECURITY_TOOLS: ToolDefinition[] = [
     keywords: ['esteganografia', 'steganography', 'lsb', 'png', 'ocultar texto', 'segredo', 'aes'],
     component: lazy(() => import('../../tools/security/image-steganography')),
   },
+  {
+    id: 'eml-viewer',
+    name: 'Visualizador de .eml & Cabeçalhos (SPF/DKIM)',
+    description: 'Abra arquivos .eml localmente, leia o corpo HTML sanitizado, baixe anexos e analise SPF, DKIM, DMARC e saltos Received.',
+    category: 'security',
+    keywords: ['eml', 'email', 'cabeçalhos', 'spf', 'dkim', 'dmarc', 'phishing', 'anexos', 'mime'],
+    component: lazy(() => import('../../tools/security/eml-viewer')),
+  },
 ];

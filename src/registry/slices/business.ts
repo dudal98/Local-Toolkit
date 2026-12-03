@@ -28,4 +28,12 @@ export const BUSINESS_TOOLS: ToolDefinition[] = [
     keywords: ['assinatura', 'email', 'html', 'gmail', 'outlook', 'contato', 'negócios'],
     component: lazy(() => import('../../tools/business/email-signature')),
   },
+  {
+    id: 'mail-merge',
+    name: 'Mala Direta (CSV → E-mails)',
+    description: 'Gere mensagens personalizadas a partir de um CSV e um modelo com {{variáveis}}, com links mailto: e exportação.',
+    category: 'business',
+    keywords: ['mala direta', 'mail merge', 'csv', 'email', 'template', 'mailto', 'modelo'],
+    component: lazy(() => import('../../tools/business/mail-merge')),
+  },
 ];

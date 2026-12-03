@@ -10,7 +10,12 @@ import {
   parsePageRanges,
 } from '../../utils/pdf';
 
-type OutputFormat = 'png' | 'jpeg';
+type OutputFormat = 'png' | 'jpeg' | 'webp';
+const FORMAT_INFO: Record<OutputFormat, { label: string; mime: string; ext: string; lossy: boolean }> = {
+  png: { label: 'PNG', mime: 'image/png', ext: 'png', lossy: false },
+  jpeg: { label: 'JPEG', mime: 'image/jpeg', ext: 'jpg', lossy: true },
+  webp: { label: 'WebP', mime: 'image/webp', ext: 'webp', lossy: true },
+};
 const SCALES = [1, 1.5, 2, 3] as const;
 
 function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob> {
@@ -85,8 +90,7 @@ export default function PdfToImages() {
       const data = new Uint8Array(await file.arrayBuffer());
       const doc = await pdfjs.getDocument({ data }).promise;
       const base = stripExtension(file.name) || 'documento';
-      const mime = format === 'png' ? 'image/png' : 'image/jpeg';
-      const ext = format === 'png' ? 'png' : 'jpg';
+      const { mime, ext, lossy } = FORMAT_INFO[format];
       const items: Array<{ name: string; data: Blob }> = [];
       try {
         for (let i = 0; i < pages.length; i += 1) {
@@ -102,12 +106,14 @@ export default function PdfToImages() {
           canvas.height = Math.floor(viewport.height);
           const ctx = canvas.getContext('2d');
           if (!ctx) throw new Error('Canvas 2D indisponível neste navegador.');
-          if (format === 'jpeg') {
+          if (lossy) {
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
           await page.render({ canvasContext: ctx, viewport }).promise;
-          const blob = await canvasToBlob(canvas, mime, format === 'jpeg' ? quality : undefined);
+          const blob = await canvasToBlob(canvas, mime, lossy ? quality : undefined);
+          // Navegadores sem codificador WebP devolvem PNG em silêncio.
+          if (blob.type !== mime) throw new Error(`Este navegador não consegue gerar ${FORMAT_INFO[format].label}. Escolha PNG ou JPEG.`);
           canvas.width = 0;
           canvas.height = 0;
           page.cleanup();
@@ -136,7 +142,7 @@ export default function PdfToImages() {
         accept="application/pdf,.pdf"
         multiple={false}
         label="Arraste um arquivo PDF aqui ou clique para selecionar"
-        hint="Cada página será renderizada localmente em PNG ou JPEG e baixada em um .zip"
+        hint="Cada página será renderizada localmente em PNG, JPEG ou WebP e baixada em um .zip"
         onFiles={(files) => {
           void handleFiles(files);
         }}
@@ -178,12 +184,11 @@ export default function PdfToImages() {
             <div className="space-y-2">
               <span className="block text-sm font-medium text-slate-800 dark:text-slate-100">Formato</span>
               <div className="flex gap-2">
-                <button type="button" className={btn(format === 'png')} onClick={() => setFormat('png')}>
-                  PNG
-                </button>
-                <button type="button" className={btn(format === 'jpeg')} onClick={() => setFormat('jpeg')}>
-                  JPEG
-                </button>
+                {(Object.keys(FORMAT_INFO) as OutputFormat[]).map((id) => (
+                  <button key={id} type="button" className={btn(format === id)} onClick={() => setFormat(id)}>
+                    {FORMAT_INFO[id].label}
+                  </button>
+                ))}
               </div>
             </div>
             <div className="space-y-2">
@@ -198,10 +203,10 @@ export default function PdfToImages() {
             </div>
           </div>
 
-          {format === 'jpeg' && (
+          {FORMAT_INFO[format].lossy && (
             <div className="space-y-2">
               <label htmlFor="pdf-img-quality" className="block text-sm font-medium text-slate-800 dark:text-slate-100">
-                Qualidade JPEG: {Math.round(quality * 100)}%
+                Qualidade {FORMAT_INFO[format].label}: {Math.round(quality * 100)}%
               </label>
               <input
                 id="pdf-img-quality"

@@ -7,6 +7,7 @@ import {
   computeTextStats,
   cropPdfMargins,
   formatMinutes,
+  hasEncryptDictionary,
   isPdfEncrypted,
   markdownToPdf,
   overlayToPdfRect,
@@ -128,6 +129,16 @@ describe('pdf-edit: rasterized redaction & overlays', () => {
 
   it('detects unencrypted PDFs', async () => {
     expect(await isPdfEncrypted(await makePdf(1))).toBe(false);
+  });
+
+  it('falls back to the /Encrypt entry when pdf-lib cannot parse the file', async () => {
+    const enc = (t: string) => new TextEncoder().encode(t);
+    const broken = enc('%PDF-1.7\n1 0 obj <</Type/XRef/Encrypt 5 0 R/Size 6>> stream\nxx\nendstream\n%%EOF');
+    expect(hasEncryptDictionary(broken)).toBe(true);
+    expect(hasEncryptDictionary(await makePdf(1))).toBe(false);
+    expect(hasEncryptDictionary(enc('/EncryptMetadata false'))).toBe(false);
+    expect(await isPdfEncrypted(broken)).toBe(true);
+    await expect(isPdfEncrypted(enc('não é um pdf'))).rejects.toThrow();
   });
 });
 

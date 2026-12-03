@@ -4,6 +4,9 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  ArrowUpDown,
+  Copy,
+  Eraser,
   Download,
   FileText,
   RotateCcw,
@@ -27,11 +30,13 @@ import {
   rotateOrganizePage,
   toggleDeleteOrganizePage,
 } from '../../utils/pdf';
+import { duplicateOrganizePage, isBlankPage, keepParity, markSourcesDeleted, organizePageKey, reverseOrganizePages } from '../../utils/pdf-pages';
 
 export default function PdfOrganize() {
   const [file, setFile] = useState<File | null>(null);
   const [pages, setPages] = useState<OrganizePageState[]>([]);
   const [thumbs, setThumbs] = useState<Record<number, string>>({});
+  const [blank, setBlank] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
   const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,6 +56,7 @@ export default function PdfOrganize() {
     const version = ++loadVersionRef.current;
     revokeThumbs();
     setThumbs({});
+    setBlank([]);
     setError(null);
     setLoading(true);
     try {
@@ -88,6 +94,10 @@ export default function PdfOrganize() {
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvasContext: ctx, viewport }).promise;
+          const pageIndex = i - 1;
+          if (canvas.width > 0 && canvas.height > 0 && isBlankPage(ctx.getImageData(0, 0, canvas.width, canvas.height).data)) {
+            if (loadVersionRef.current === version) setBlank((prev) => [...prev, pageIndex]);
+          }
           const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/png'));
           canvas.width = 0;
           canvas.height = 0;
@@ -114,6 +124,7 @@ export default function PdfOrganize() {
     loadVersionRef.current += 1;
     revokeThumbs();
     setThumbs({});
+    setBlank([]);
     setFile(null);
     setPages([]);
     setError(null);
@@ -158,6 +169,7 @@ export default function PdfOrganize() {
     'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
 
   const activeCount = pages.filter((p) => !p.deleted).length;
+  const blankActive = pages.filter((p) => !p.deleted && blank.includes(p.sourceIndex)).length;
 
   return (
     <div className="space-y-6">
@@ -165,7 +177,7 @@ export default function PdfOrganize() {
         accept="application/pdf,.pdf"
         multiple={false}
         label="Arraste um arquivo PDF aqui ou clique para selecionar"
-        hint="Rotacione, remova e reordene páginas do PDF localmente"
+        hint="Rotacione, remova, duplique, inverta e reordene páginas; detecta páginas em branco"
         onFiles={(files) => {
           void handleFiles(files);
         }}
@@ -200,6 +212,18 @@ export default function PdfOrganize() {
               <button type="button" className={secondaryBtn} disabled={processing} onClick={() => setPages((p) => rotateAllOrganizePages(p, 90))}>
                 <RotateCw className="h-4 w-4" /> Todas
               </button>
+              <button type="button" className={secondaryBtn} disabled={processing} onClick={() => setPages((p) => reverseOrganizePages(p))}>
+                <ArrowUpDown className="h-4 w-4" /> Inverter ordem
+              </button>
+              <button type="button" className={secondaryBtn} disabled={processing} onClick={() => setPages((p) => keepParity(p, 'odd'))}>
+                Só ímpares
+              </button>
+              <button type="button" className={secondaryBtn} disabled={processing} onClick={() => setPages((p) => keepParity(p, 'even'))}>
+                Só pares
+              </button>
+              <button type="button" className={secondaryBtn} disabled={processing || blankActive === 0} title={loading ? 'Ainda analisando as páginas' : undefined} onClick={() => setPages((p) => markSourcesDeleted(p, blank))}>
+                <Eraser className="h-4 w-4" /> Remover em branco ({blankActive})
+              </button>
               <button type="button" className={secondaryBtn} disabled={processing} onClick={() => setPages((p) => resetOrganizePages(p))}>
                 <Undo2 className="h-4 w-4" /> Restaurar
               </button>
@@ -214,7 +238,7 @@ export default function PdfOrganize() {
               const thumb = thumbs[page.sourceIndex];
               return (
                 <div
-                  key={page.sourceIndex}
+                  key={organizePageKey(page)}
                   className={`flex flex-col gap-2 rounded-lg border p-2 ${
                     page.deleted
                       ? 'border-rose-300 bg-rose-50/60 opacity-60 dark:border-rose-900 dark:bg-rose-950/30'
@@ -234,7 +258,9 @@ export default function PdfOrganize() {
                     )}
                   </div>
                   <p className="text-center text-xs text-slate-600 dark:text-slate-300">
-                    Página {page.originalPageNumber} • {page.rotation}°
+                    Página {page.originalPageNumber}
+                    {page.copy ? ` (cópia ${page.copy})` : ''} • {page.rotation}°
+                    {blank.includes(page.sourceIndex) ? ' • em branco' : ''}
                   </p>
                   <div className="flex flex-wrap justify-center gap-1">
                     <button type="button" className={iconBtn} aria-label="Mover para a esquerda" disabled={idx === 0 || processing} onClick={() => setPages((p) => moveOrganizePage(p, idx, idx - 1))}>
@@ -245,6 +271,9 @@ export default function PdfOrganize() {
                     </button>
                     <button type="button" className={iconBtn} aria-label="Rotacionar à direita" disabled={processing} onClick={() => setPages((p) => rotateOrganizePage(p, idx, 90))}>
                       <RotateCw className="h-4 w-4" />
+                    </button>
+                    <button type="button" className={iconBtn} aria-label="Duplicar página" disabled={processing} onClick={() => setPages((p) => duplicateOrganizePage(p, idx))}>
+                      <Copy className="h-4 w-4" />
                     </button>
                     <button type="button" className={iconBtn} aria-label={page.deleted ? 'Restaurar página' : 'Remover página'} disabled={processing} onClick={() => setPages((p) => toggleDeleteOrganizePage(p, idx))}>
                       {page.deleted ? <Undo2 className="h-4 w-4" /> : <Trash2 className="h-4 w-4" />}

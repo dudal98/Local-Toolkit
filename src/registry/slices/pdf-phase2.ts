@@ -53,9 +53,9 @@ export const PDF_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'pdf-security',
     name: 'Proteger / Desbloquear PDF',
-    description: 'Adicione senha AES-256 e permissões, ou remova a senha de PDFs que são seus.',
+    description: 'Adicione, troque ou remova a senha AES-256 e as permissões de PDFs que são seus.',
     category: 'pdf',
-    keywords: ['senha', 'proteger', 'desbloquear', 'criptografar', 'aes-256', 'permissões', 'pdf'],
+    keywords: ['senha', 'proteger', 'desbloquear', 'trocar senha', 'criptografar', 'aes-256', 'permissões', 'pdf'],
     component: lazy(() => import('../../tools/pdf/pdf-security')),
   },
   {

@@ -42,6 +42,8 @@ export interface OrganizePageState {
   initialRotation: RotationDegrees;
   rotation: RotationDegrees;
   deleted: boolean;
+  /** 0 ou ausente = página original; 1, 2... = cópias criadas pelo usuário. */
+  copy?: number;
 }
 
 export interface OrganizeExportOperation {
@@ -410,9 +412,10 @@ export function moveOrganizePage(
   return reorderList(pages, fromIndex, toIndex);
 }
 
-/** Restaura a ordem original, rotação inicial e desmarca páginas removidas. */
+/** Restaura a ordem original, rotação inicial, desmarca páginas removidas e descarta cópias. */
 export function resetOrganizePages(pages: readonly OrganizePageState[]): OrganizePageState[] {
-  return [...pages]
+  return pages
+    .filter((page) => !page.copy)
     .sort((a, b) => a.sourceIndex - b.sourceIndex)
     .map((page) => ({
       ...page,

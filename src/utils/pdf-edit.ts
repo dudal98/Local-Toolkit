@@ -443,6 +443,21 @@ export function applyScanFilter(buffer: PixelBuffer, filter: ScanFilter, thresho
 
 /** Verifica se o PDF está criptografado sem precisar da senha. */
 export async function isPdfEncrypted(bytes: Uint8Array): Promise<boolean> {
-  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
-  return doc.isEncrypted;
+  try {
+    const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+    return doc.isEncrypted;
+  } catch (err) {
+    // O pdf-lib não lê PDFs com fluxos de objetos cifrados (ex: saída AES-256 do qpdf).
+    if (hasEncryptDictionary(bytes)) return true;
+    throw err;
+  }
+}
+
+/**
+ * Procura a entrada /Encrypt no trailer ou no dicionário do fluxo de xref, que ficam
+ * sempre sem cifra. Serve de plano B quando o pdf-lib não consegue abrir o arquivo.
+ */
+export function hasEncryptDictionary(bytes: Uint8Array): boolean {
+  const text = new TextDecoder('latin1').decode(bytes);
+  return /\/Encrypt[\s/<\d]/.test(text);
 }

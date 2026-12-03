@@ -12,6 +12,9 @@ import {
 import { DropZone } from '../../components/DropZone';
 import { downloadBlob, formatBytes } from '../../utils/file';
 import { formatPdfError, pdfBytesToBlob, reorderList } from '../../utils/pdf';
+import { interleaveOrder } from '../../utils/pdf-pages';
+
+type MergeMode = 'append' | 'interleave';
 
 interface MergeItem {
   id: string;
@@ -30,6 +33,8 @@ export default function PdfMerge() {
   const [items, setItems] = useState<MergeItem[]>([]);
   const [outputName, setOutputName] = useState<string>('documento-unificado.pdf');
   const [merging, setMerging] = useState<boolean>(false);
+  const [mode, setMode] = useState<MergeMode>('append');
+  const [reversed, setReversed] = useState<Record<string, boolean>>({});
   const [mergeError, setMergeError] = useState<string | null>(null);
 
   const idCounterRef = useRef<number>(0);
@@ -107,13 +112,20 @@ export default function PdfMerge() {
     try {
       const merged = await PDFDocument.create();
 
+      const copiedByDoc = [];
       for (const item of validItems) {
         const buffer = await item.file.arrayBuffer();
         const srcDoc = await PDFDocument.load(buffer);
-        const copiedPages = await merged.copyPages(srcDoc, srcDoc.getPageIndices());
-        for (const page of copiedPages) {
-          merged.addPage(page);
-        }
+        copiedByDoc.push(await merged.copyPages(srcDoc, srcDoc.getPageIndices()));
+      }
+      if (mode === 'interleave') {
+        const order = interleaveOrder(
+          copiedByDoc.map((pages) => pages.length),
+          validItems.map((item) => reversed[item.id] ?? false),
+        );
+        for (const ref of order) merged.addPage(copiedByDoc[ref.doc][ref.page]);
+      } else {
+        for (const pages of copiedByDoc) for (const page of pages) merged.addPage(page);
       }
 
       const bytes = await merged.save();
@@ -179,6 +191,33 @@ export default function PdfMerge() {
             </div>
           </div>
 
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            <span className="font-medium text-slate-800 dark:text-slate-100">Modo:</span>
+            {([
+              ['append', 'Um arquivo depois do outro'],
+              ['interleave', 'Intercalar páginas (1ª de cada, 2ª de cada...)'],
+            ] as const).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={mode === id}
+                onClick={() => setMode(id)}
+                className={
+                  mode === id
+                    ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
+                    : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                }
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {mode === 'interleave' && (
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              Útil para digitalizações frente e verso: junte o PDF das frentes com o dos versos. Se os versos saíram de trás para frente, marque &quot;Ler de trás para frente&quot; nesse arquivo.
+            </p>
+          )}
+
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
             <span>
               {validItems.length} PDF(s) válido(s) • {totalPages} página(s) no total
@@ -223,6 +262,16 @@ export default function PdfMerge() {
                       <span className="font-medium text-slate-700 dark:text-slate-200">
                         {item.pageCount} {item.pageCount === 1 ? 'página' : 'páginas'}
                       </span>
+                    )}
+                    {mode === 'interleave' && item.status === 'ready' && (
+                      <label className="inline-flex items-center gap-1.5">
+                        <input
+                          type="checkbox"
+                          checked={reversed[item.id] ?? false}
+                          onChange={(e) => setReversed((prev) => ({ ...prev, [item.id]: e.target.checked }))}
+                        />
+                        Ler de trás para frente
+                      </label>
                     )}
                   </div>
                   {item.status === 'error' && item.error && (

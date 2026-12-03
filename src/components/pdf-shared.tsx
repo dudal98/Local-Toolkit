@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { formatBytes } from '../utils/file';
 import { formatPdfError } from '../utils/pdf';
+import { hasEncryptDictionary } from '../utils/pdf-edit';
 import { openPdf, renderPdfPage } from '../utils/pdf-render';
 
 export interface LoadedPdf {
   file: File;
   bytes: Uint8Array;
+  /** 0 quando o PDF está cifrado de um jeito que impede contar as páginas. */
   pageCount: number;
   encrypted: boolean;
 }
@@ -27,8 +29,14 @@ export function usePdfFile() {
     setLoading(true);
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
-      setPdf({ file, bytes, pageCount: doc.getPageCount(), encrypted: doc.isEncrypted });
+      try {
+        const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+        setPdf({ file, bytes, pageCount: doc.getPageCount(), encrypted: doc.isEncrypted });
+      } catch (err) {
+        // AES-256 com fluxos de objetos cifrados: o pdf-lib não abre, mas dá para desbloquear.
+        if (!hasEncryptDictionary(bytes)) throw err;
+        setPdf({ file, bytes, pageCount: 0, encrypted: true });
+      }
     } catch (e) {
       setPdf(null);
       setError(formatPdfError(e, 'Não foi possível ler este PDF.'));
@@ -43,7 +51,7 @@ export function usePdfFile() {
 export function PdfFileInfo({ pdf }: { pdf: LoadedPdf }) {
   return (
     <p className="text-sm text-slate-600 dark:text-slate-300">
-      <span className="font-medium text-slate-900 dark:text-slate-100">{pdf.file.name}</span> · {pdf.pageCount} página(s) ·{' '}
+      <span className="font-medium text-slate-900 dark:text-slate-100">{pdf.file.name}</span> · {pdf.pageCount > 0 ? `${pdf.pageCount} página(s)` : 'páginas ocultas pela senha'} ·{' '}
       {formatBytes(pdf.file.size)}
       {pdf.encrypted && <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs text-amber-800">protegido</span>}
     </p>

@@ -122,9 +122,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     id: 'pdf-merge',
     name: 'Juntar PDFs',
-    description: 'Combine múltiplos arquivos PDF na ordem desejada.',
+    description: 'Combine PDFs em sequência ou intercale as páginas (frente e verso).',
     category: 'pdf',
-    keywords: ['merge', 'unir', 'juntar', 'pdf'],
+    keywords: ['merge', 'unir', 'juntar', 'intercalar', 'frente e verso', 'pdf'],
     component: lazy(() => import('../tools/pdf/pdf-merge')),
   },
   {
@@ -146,17 +146,17 @@ export const TOOLS: ToolDefinition[] = [
   {
     id: 'pdf-to-images',
     name: 'PDF para Imagens',
-    description: 'Renderize cada página do PDF em PNG ou JPEG para download em ZIP.',
+    description: 'Renderize cada página do PDF em PNG, JPEG ou WebP para download em ZIP.',
     category: 'pdf',
-    keywords: ['pdf', 'png', 'jpeg', 'renderizar'],
+    keywords: ['pdf', 'png', 'jpeg', 'webp', 'renderizar'],
     component: lazy(() => import('../tools/pdf/pdf-to-images')),
   },
   {
     id: 'pdf-organize',
     name: 'Organizar / Rotacionar PDF',
-    description: 'Rotacione ou remova páginas específicas de um PDF.',
+    description: 'Rotacione, remova, duplique e inverta páginas; separe ímpares e pares e tire páginas em branco.',
     category: 'pdf',
-    keywords: ['rotacionar', 'remover', 'paginas', 'pdf'],
+    keywords: ['rotacionar', 'remover', 'paginas', 'duplicar', 'inverter', 'impares', 'pares', 'em branco', 'pdf'],
     component: lazy(() => import('../tools/pdf/pdf-organize')),
   },
   // Texto & Dados

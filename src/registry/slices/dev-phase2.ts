@@ -218,4 +218,12 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['html', 'html5', 'guia', 'tags', 'semântica', 'formulário', 'tabela', 'referência'],
     component: lazy(() => import('../../tools/dev/html-guide')),
   },
+  {
+    id: 'bulk-code-generator',
+    name: 'Gerador de Códigos em Massa',
+    description: 'Crie até 10.000 códigos únicos por blocos ou máscara (ex.: 2 letras + 6 números), com sequência, prefixo e exportação CSV/TXT.',
+    category: 'dev',
+    keywords: ['códigos', 'gerador', 'massa', 'cupom', 'voucher', 'serial', 'lote', 'máscara', 'aleatório'],
+    component: lazy(() => import('../../tools/dev/bulk-code-generator')),
+  },
 ];

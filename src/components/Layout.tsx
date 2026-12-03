@@ -105,7 +105,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r-2 border-ink bg-white transition-transform dark:border-slate-100 dark:bg-slate-900 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[293px] flex-col border-r-2 border-ink bg-white transition-transform dark:border-slate-100 dark:bg-slate-900 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -150,14 +150,14 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
           </div>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-4 pb-4">
+        <nav className="flex-1 overflow-y-auto px-4 pb-4 [scrollbar-gutter:stable]">
           <button
             type="button"
             onClick={() => {
               onSelectTool(null);
               setSidebarOpen(false);
             }}
-            className={`nb-btn mb-4 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm ${
+            className={`nb-btn mb-4 flex w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm ${
               activeToolId === null
                 ? 'nb-on bg-lime text-ink'
                 : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink'

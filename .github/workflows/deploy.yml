@@ -34,6 +34,11 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
+        env:
+          # A biblioteca de IA traz o onnxruntime-node, que no Linux tenta baixar
+          # centenas de MB de arquivos de CUDA do NuGet durante a instalação. O site
+          # só usa a versão para navegador, então esse download é pulado.
+          ONNXRUNTIME_NODE_INSTALL: skip
 
       - name: Testes unitários
         run: npm test

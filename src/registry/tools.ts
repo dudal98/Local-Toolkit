@@ -62,7 +62,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'utilities',
     label: 'Utilitários',
-    description: 'Conversores de unidades, calculadora de proporções, matemática e finanças.',
+    description: 'Calculadora científica, conversores, sorteios, timers, saúde, custos do dia a dia, matemática e finanças.',
   },
   {
     id: 'business',

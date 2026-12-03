@@ -325,8 +325,8 @@ export default function ImageCompress() {
                   onClick={() => setOutputMode(option.value)}
                   className={
                     outputMode === option.value
-                      ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                      : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
                   {option.label}
@@ -381,8 +381,8 @@ export default function ImageCompress() {
                   onClick={() => handlePresetMaxDim(preset.value)}
                   className={
                     maxDimension === preset.value
-                      ? 'rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white'
-                      : 'rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      ? 'rounded-lg px-2.5 py-1 text-xs font-medium nb-btn bg-lime text-ink'
+                      : 'rounded-lg px-2.5 py-1 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
                   {preset.label}

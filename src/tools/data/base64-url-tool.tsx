@@ -224,7 +224,7 @@ export default function Base64UrlTool() {
             <div
               role="tablist"
               aria-label="Modo de codificação"
-              className="inline-flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+              className="inline-flex flex-wrap gap-2"
             >
               {[
                 { id: 'base64-text' as const, label: 'Base64 Texto' },
@@ -244,8 +244,8 @@ export default function Base64UrlTool() {
                     }}
                     className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                        ? 'nb-btn bg-lime text-ink'
+                        : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                     }`}
                   >
                     {tab.label}
@@ -258,7 +258,7 @@ export default function Base64UrlTool() {
               <div
                 role="group"
                 aria-label="Operação"
-                className="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+                className="inline-flex flex-wrap gap-2"
               >
                 <button
                   type="button"
@@ -266,8 +266,8 @@ export default function Base64UrlTool() {
                   onClick={() => setOperation('encode')}
                   className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                     operation === 'encode'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   Codificar
@@ -278,8 +278,8 @@ export default function Base64UrlTool() {
                   onClick={() => setOperation('decode')}
                   className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                     operation === 'decode'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   Decodificar

@@ -56,7 +56,7 @@ function AnchorPicker({ value, onChange }: { value: Anchor; onChange: (a: Anchor
             aria-label={`Manter ${ANCHOR_LABEL[a]}`}
             aria-pressed={value === a}
             onClick={() => onChange(a)}
-            className={`h-8 rounded border ${value === a ? 'border-ink bg-ink dark:border-lime dark:bg-lime' : 'border-slate-300 hover:bg-lime dark:border-slate-600'}`}
+            className={`h-8 rounded border ${value === a ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
           />
         ))}
       </div>

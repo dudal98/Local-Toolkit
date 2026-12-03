@@ -157,8 +157,8 @@ export default function TextRedactor() {
                 onClick={() => setCategories((prev) => ({ ...prev, [cat]: !prev[cat] }))}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    ? 'nb-btn bg-lime text-ink'
+                    : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >
                 <span>{PII_CATEGORY_LABELS[cat]}</span>

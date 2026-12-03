@@ -159,7 +159,7 @@ export default function SecretGenerator() {
         <div
           role="tablist"
           aria-label="Tipo de segredo criptográfico"
-          className="inline-flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+          className="inline-flex flex-wrap gap-2"
         >
           <button
             type="button"
@@ -168,8 +168,8 @@ export default function SecretGenerator() {
             onClick={() => setTab('tokens')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'tokens'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                ? 'nb-btn bg-lime text-ink'
+                : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             API Keys / Tokens / UUID
@@ -181,8 +181,8 @@ export default function SecretGenerator() {
             onClick={() => setTab('keypair')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'keypair'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                ? 'nb-btn bg-lime text-ink'
+                : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             Pares de Chaves (PEM/JWK)
@@ -194,8 +194,8 @@ export default function SecretGenerator() {
             onClick={() => setTab('totp')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'totp'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                ? 'nb-btn bg-lime text-ink'
+                : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             TOTP (RFC 6238)

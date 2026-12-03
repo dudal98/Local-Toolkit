@@ -105,7 +105,7 @@ export default function MarginMarkupCalculator() {
         <div
           role="tablist"
           aria-label="Calculadoras de Negócios"
-          className="inline-flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+          className="inline-flex flex-wrap gap-2"
         >
           {[
             { id: 'margin', label: 'Margem & Markup' },
@@ -124,8 +124,8 @@ export default function MarginMarkupCalculator() {
               onClick={() => setTab(t.id as BizCalcTab)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 tab === t.id
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300'
+                  ? 'nb-btn bg-lime text-ink'
+                  : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
               {t.label}
@@ -149,8 +149,8 @@ export default function MarginMarkupCalculator() {
                 onClick={() => setMmMode(m.id as typeof mmMode)}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
                   mmMode === m.id
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                    ? 'nb-btn bg-lime text-ink'
+                    : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >
                 {m.label}

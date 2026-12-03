@@ -212,7 +212,7 @@ export default function SocialMediaKit() {
         <div
           role="tablist"
           aria-label="Ferramentas de Redes Sociais"
-          className="inline-flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+          className="inline-flex flex-wrap gap-2"
         >
           <button
             type="button"
@@ -220,7 +220,7 @@ export default function SocialMediaKit() {
             aria-selected={tab === 'resize'}
             onClick={() => setTab('resize')}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
-              tab === 'resize' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'
+              tab === 'resize' ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             <ImageIcon className="h-3.5 w-3.5" />
@@ -232,7 +232,7 @@ export default function SocialMediaKit() {
             aria-selected={tab === 'limits'}
             onClick={() => setTab('limits')}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
-              tab === 'limits' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'
+              tab === 'limits' ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             <MessageSquare className="h-3.5 w-3.5" />
@@ -244,7 +244,7 @@ export default function SocialMediaKit() {
             aria-selected={tab === 'utm'}
             onClick={() => setTab('utm')}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${
-              tab === 'utm' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300'
+              tab === 'utm' ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             <Link2 className="h-3.5 w-3.5" />

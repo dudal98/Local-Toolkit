@@ -117,8 +117,8 @@ function MatchTester() {
                   onClick={() => toggleFlag(flag)}
                   className={`h-9 w-9 rounded-lg border font-mono text-xs font-semibold transition-colors ${
                     active
-                      ? 'border-indigo-600 bg-indigo-600 text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   {flag}

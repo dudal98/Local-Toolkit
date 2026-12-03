@@ -177,7 +177,7 @@ export default function ImageWatermark() {
                   <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Posição</span>
                   <div className="grid w-28 grid-cols-3 gap-1">
                     {ANCHORS.map((a) => (
-                      <button key={a} type="button" aria-label={`Posição ${a}`} onClick={() => set('anchor', a)} className={`h-8 rounded border ${s.anchor === a ? 'border-ink bg-ink dark:border-lime dark:bg-lime' : 'border-slate-300 hover:bg-lime dark:border-slate-600'}`} />
+                      <button key={a} type="button" aria-label={`Posição ${a}`} onClick={() => set('anchor', a)} className={`h-8 rounded border ${s.anchor === a ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`} />
                     ))}
                   </div>
                 </div>

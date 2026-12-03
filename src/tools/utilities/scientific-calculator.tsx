@@ -79,12 +79,12 @@ function CalcView() {
               key={label + value}
               type="button"
               onClick={() => press(value)}
-              className={`rounded-lg border px-1 py-2 text-sm font-medium transition-colors ${
+              className={`nb-btn rounded-lg px-1 py-2 text-sm ${
                 value === 'EQ'
-                  ? 'border-ink bg-ink text-white hover:bg-ink-soft dark:border-lime dark:bg-lime dark:text-ink'
+                  ? 'bg-lime text-ink'
                   : /^\d$/.test(value) || value === ','
-                    ? 'border-slate-300 bg-white text-slate-900 hover:bg-lime hover:text-ink dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-lime hover:text-ink dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                    ? 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink'
+                    : 'bg-slate-100 text-ink hover:bg-lime dark:bg-slate-900 dark:text-slate-300 dark:hover:text-ink'
               }`}
             >
               {label}

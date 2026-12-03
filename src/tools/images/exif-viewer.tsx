@@ -45,7 +45,7 @@ export default function ExifViewer() {
       {items.length > 1 && (
         <div className="flex flex-wrap gap-2">
           {items.map((it, i) => (
-            <button key={i} type="button" onClick={() => setActive(i)} className={`rounded-lg border px-2.5 py-1 text-xs ${i === active ? 'border-ink bg-ink text-white dark:border-lime dark:bg-lime dark:text-ink' : 'border-slate-300 dark:border-slate-600'}`}>
+            <button key={i} type="button" onClick={() => setActive(i)} className={`rounded-lg border px-2.5 py-1 text-xs ${i === active ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}>
               {it.file.name}
             </button>
           ))}

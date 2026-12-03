@@ -173,7 +173,7 @@ export default function HashGenerator() {
           <div
             role="tablist"
             aria-label="Origem dos dados para hash"
-            className="inline-flex gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+            className="inline-flex flex-wrap gap-2"
           >
             <button
               type="button"
@@ -190,8 +190,8 @@ export default function HashGenerator() {
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 sourceMode === 'text'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                  ? 'nb-btn bg-lime text-ink'
+                  : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
               Texto
@@ -212,8 +212,8 @@ export default function HashGenerator() {
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 sourceMode === 'file'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                  ? 'nb-btn bg-lime text-ink'
+                  : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
               Arquivo

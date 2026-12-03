@@ -261,7 +261,7 @@ export default function TextDiff() {
               <div
                 role="tablist"
                 aria-label="Granularidade da comparação"
-                className="inline-flex gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+                className="inline-flex flex-wrap gap-2"
               >
                 {[
                   { id: 'lines' as const, label: 'Linhas' },
@@ -278,8 +278,8 @@ export default function TextDiff() {
                       onClick={() => setMode(item.id)}
                       className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
-                          ? 'bg-indigo-600 text-white shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                          ? 'nb-btn bg-lime text-ink'
+                          : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                       }`}
                     >
                       {item.label}
@@ -291,7 +291,7 @@ export default function TextDiff() {
               <div
                 role="group"
                 aria-label="Layout de visualização"
-                className="inline-flex rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+                className="inline-flex flex-wrap gap-2"
               >
                 <button
                   type="button"
@@ -299,8 +299,8 @@ export default function TextDiff() {
                   onClick={() => setViewLayout('split')}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     viewLayout === 'split'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   Lado a lado
@@ -311,8 +311,8 @@ export default function TextDiff() {
                   onClick={() => setViewLayout('unified')}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     viewLayout === 'unified'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   Unificado

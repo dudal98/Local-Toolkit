@@ -153,7 +153,7 @@ export default function PasswordGenerator() {
         <div
           role="tablist"
           aria-label="Modo do gerador de senhas"
-          className="inline-flex gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+          className="inline-flex flex-wrap gap-2"
         >
           <button
             type="button"
@@ -162,8 +162,8 @@ export default function PasswordGenerator() {
             onClick={() => setMode('password')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'password'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                ? 'nb-btn bg-lime text-ink'
+                : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             Senha Aleatória (CSPRNG)
@@ -175,8 +175,8 @@ export default function PasswordGenerator() {
             onClick={() => setMode('passphrase')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'passphrase'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                ? 'nb-btn bg-lime text-ink'
+                : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             Passphrase (Palavras)

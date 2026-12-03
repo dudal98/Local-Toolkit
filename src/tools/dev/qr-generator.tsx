@@ -258,8 +258,8 @@ function QrView() {
                 onClick={() => setEcl(level)}
                 className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                   ecl === level
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'nb-btn bg-lime text-ink'
+                    : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >
                 {ECL_LABELS[level]}

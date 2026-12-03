@@ -485,8 +485,8 @@ export default function SvgToImage() {
                   onClick={() => setScale(option)}
                   className={
                     scale === option
-                      ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                      : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
                   {option}x
@@ -512,8 +512,8 @@ export default function SvgToImage() {
                   onClick={() => setFormat(option.value)}
                   className={
                     format === option.value
-                      ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                      : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
                   {option.label}
@@ -552,8 +552,8 @@ export default function SvgToImage() {
                 onClick={() => setTransparentBg(true)}
                 className={
                   transparentBg
-                    ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                    : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
                 Transparente
@@ -563,8 +563,8 @@ export default function SvgToImage() {
                 onClick={() => setTransparentBg(false)}
                 className={
                   !transparentBg
-                    ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                    : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
                 Cor sólida

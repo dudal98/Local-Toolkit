@@ -270,7 +270,7 @@ export default function PdfEditor() {
                       onClick={() => setTool(t.id)}
                       aria-pressed={active}
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
-                        active ? 'border-ink bg-ink text-white dark:border-lime dark:bg-lime dark:text-ink' : 'border-slate-300 bg-white text-slate-800 hover:bg-lime dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
+                        active ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />

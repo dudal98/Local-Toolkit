@@ -206,8 +206,8 @@ export default function PdfSplit() {
                 }}
                 className={
                   mode === 'extract'
-                    ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                    : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
                 Extrair intervalo para um PDF
@@ -220,8 +220,8 @@ export default function PdfSplit() {
                 }}
                 className={
                   mode === 'split-all'
-                    ? 'rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white'
-                    : 'rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
                 Dividir todas as páginas em ZIP

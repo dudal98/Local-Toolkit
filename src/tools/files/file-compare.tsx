@@ -93,7 +93,7 @@ export default function FileCompare() {
                       key={r.start}
                       type="button"
                       onClick={() => setOffset(r.start)}
-                      className={`rounded border px-2 py-0.5 font-mono text-[11px] ${shown >= r.start && shown <= r.end ? 'border-ink bg-ink text-white dark:border-lime dark:bg-lime dark:text-ink' : 'border-slate-300 hover:bg-lime hover:text-ink dark:border-slate-600'}`}
+                      className={`rounded border px-2 py-0.5 font-mono text-[11px] ${shown >= r.start && shown <= r.end ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
                     >
                       0x{r.start.toString(16)}
                       {r.end > r.start ? `–0x${r.end.toString(16)}` : ''}

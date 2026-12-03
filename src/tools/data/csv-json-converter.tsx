@@ -223,7 +223,7 @@ export default function CsvJsonConverter() {
               <div
                 role="tablist"
                 aria-label="Direção da conversão"
-                className="inline-flex gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
+                className="inline-flex flex-wrap gap-2"
               >
                 <button
                   type="button"
@@ -232,8 +232,8 @@ export default function CsvJsonConverter() {
                   onClick={() => setDirection('csv-to-json')}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     direction === 'csv-to-json'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   CSV → JSON
@@ -245,8 +245,8 @@ export default function CsvJsonConverter() {
                   onClick={() => setDirection('json-to-csv')}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     direction === 'json-to-csv'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   JSON → CSV
@@ -417,7 +417,7 @@ export default function CsvJsonConverter() {
               <div
                 role="group"
                 aria-label="Modo de visualização"
-                className="inline-flex rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800"
+                className="inline-flex flex-wrap gap-2"
               >
                 <button
                   type="button"
@@ -425,8 +425,8 @@ export default function CsvJsonConverter() {
                   onClick={() => setViewMode('code')}
                   className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors ${
                     viewMode === 'code'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   <Code2 className="h-3.5 w-3.5" />
@@ -438,8 +438,8 @@ export default function CsvJsonConverter() {
                   onClick={() => setViewMode('table')}
                   className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors ${
                     viewMode === 'table'
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      ? 'nb-btn bg-lime text-ink'
+                      : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   <Table2 className="h-3.5 w-3.5" />

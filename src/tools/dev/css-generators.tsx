@@ -211,8 +211,8 @@ export default function CssGenerators() {
           onClick={() => setTab('gradient')}
           className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
             tab === 'gradient'
-              ? 'bg-indigo-600 text-white'
-              : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+              ? 'nb-btn bg-lime text-ink'
+              : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
           }`}
         >
           Gradiente CSS
@@ -224,8 +224,8 @@ export default function CssGenerators() {
           onClick={() => setTab('shadow')}
           className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
             tab === 'shadow'
-              ? 'bg-indigo-600 text-white'
-              : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+              ? 'nb-btn bg-lime text-ink'
+              : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
           }`}
         >
           Box Shadow
@@ -248,8 +248,8 @@ export default function CssGenerators() {
                     onClick={() => setGradientType('linear')}
                     className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                       gradientType === 'linear'
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        ? 'nb-btn bg-lime text-ink'
+                        : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                     }`}
                   >
                     Linear
@@ -260,8 +260,8 @@ export default function CssGenerators() {
                     onClick={() => setGradientType('radial')}
                     className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors ${
                       gradientType === 'radial'
-                        ? 'border-indigo-600 bg-indigo-600 text-white'
-                        : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        ? 'nb-btn bg-lime text-ink'
+                        : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                     }`}
                   >
                     Radial

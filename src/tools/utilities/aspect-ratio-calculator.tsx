@@ -126,8 +126,8 @@ export default function AspectRatioCalculator() {
             }}
             className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium ${
               lockRatio
-                ? 'border-indigo-600 bg-indigo-600 text-white'
-                : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                ? 'nb-btn bg-lime text-ink'
+                : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
             {lockRatio ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}

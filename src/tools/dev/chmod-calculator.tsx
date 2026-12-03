@@ -51,7 +51,7 @@ export default function ChmodCalculator() {
           <TextField label="Octal ou simbólico" value={input} onChange={onInput} placeholder="755 ou rwxr-xr-x" />
           <div className="flex flex-wrap items-end gap-2">
             {PRESETS.map((p) => (
-              <button key={p} type="button" onClick={() => apply(parseChmod(p))} className={`rounded-lg border px-2.5 py-1 font-mono text-xs ${octal === p ? 'border-ink bg-ink text-white dark:border-lime dark:bg-lime dark:text-ink' : 'border-slate-300 text-slate-700 hover:bg-lime hover:text-ink dark:border-slate-600 dark:text-slate-200'}`}>
+              <button key={p} type="button" onClick={() => apply(parseChmod(p))} className={`rounded-lg border px-2.5 py-1 font-mono text-xs ${octal === p ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}>
                 {p}
               </button>
             ))}

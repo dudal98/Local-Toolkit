@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { toDataURL as qrToDataURL, toString as qrToString } from 'qrcode';
-import { ChipGroup, CodeBlock, CopyButton, DownloadButton, ErrorNote, NumberField, Panel, TextField, downloadTextFile } from '../../components/ui';
+import { ChipGroup, CopyButton, DownloadButton, ErrorNote, NumberField, Panel, TextField, downloadTextFile } from '../../components/ui';
 import { downloadBlob } from '../../utils/file';
 import { buildPixPayload, validatePixInput, type PixKeyType } from '../../utils/pix';
 
@@ -116,7 +116,7 @@ export default function PixGenerator() {
       <ErrorNote message={validationError} />
 
       {payload && (
-        <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[300px_minmax(0,1fr)]">
           <Panel title="QR Code Pix">
             <div className="flex flex-col items-center gap-3">
               {pngUrl && <img src={pngUrl} alt="QR Code Pix" className="h-60 w-60 rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-800" />}
@@ -131,10 +131,16 @@ export default function PixGenerator() {
             </div>
           </Panel>
 
-          <Panel title="Pix Copia e Cola (BR Code)">
+          <Panel title="Pix Copia e Cola (BR Code)" className="min-w-0">
             <div className="space-y-3">
-              <CodeBlock code={payload} label="Payload EMV (campo 63 com CRC16-CCITT)" />
-              <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <div className="overflow-hidden rounded-xl border border-ink bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+                <div className="flex items-center justify-between bg-ink px-3 py-1.5 dark:bg-slate-900">
+                  <span className="text-xs font-medium text-lime">Payload EMV (campo 63 com CRC16-CCITT)</span>
+                  <CopyButton text={payload} />
+                </div>
+                <pre className="whitespace-pre-wrap break-all p-3 font-mono text-xs text-slate-800 dark:text-slate-200">{payload}</pre>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span>Gerado 100% localmente — sua chave não sai do navegador.</span>
                 <CopyButton text={payload} label="Copiar código Pix" />
               </div>

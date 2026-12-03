@@ -12,16 +12,18 @@ import {
   PaintBucket,
   Pencil,
   Pipette,
+  Plus,
   Redo2,
   RotateCw,
   Square,
   Trash2,
   Undo2,
+  X,
 } from 'lucide-react';
 import { DropZone } from '../../components/DropZone';
-import { ActionButton, CheckboxField, ChipGroup, ColorField, CopyButton, DownloadButton, ErrorNote, NumberField, Panel, SelectField, downloadTextFile } from '../../components/ui';
+import { ActionButton, CheckboxField, ChipGroup, ColorField, CopyButton, DownloadButton, ErrorNote, NumberField, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
 import { canvasToBlob, get2d, loadImageToCanvas, pixelsToCanvas } from '../../utils/canvas';
-import { paletteFromHex } from '../../utils/dither';
+import { paletteFromHex, parsePaletteText } from '../../utils/dither';
 import { downloadBlob } from '../../utils/file';
 import {
   PIXEL_PALETTES,
@@ -66,6 +68,21 @@ const TOOLS: ReadonlyArray<{ id: Tool; label: string; icon: typeof Pencil }> = [
 
 const SIZE_PRESETS = [8, 16, 24, 32, 48, 64];
 const DRAFT_KEY = 'local-toolkit:pixel-art-draft';
+const CUSTOM_PALETTE_KEY = 'local-toolkit:pixel-art-custom-palette';
+const DEFAULT_CUSTOM_PALETTE = ['#000000', '#ffffff', '#ff004d', '#ffa300', '#ffec27', '#00e436', '#29adff', '#83769c'];
+
+function loadCustomPalette(): string[] {
+  try {
+    const saved = window.localStorage.getItem(CUSTOM_PALETTE_KEY);
+    if (saved) {
+      const parsed = parsePaletteText(saved);
+      if (parsed.length) return parsed;
+    }
+  } catch {
+    // Ignorar se localStorage estiver bloqueado.
+  }
+  return DEFAULT_CUSTOM_PALETTE;
+}
 
 function loadInitialGrid(): Grid {
   try {
@@ -99,6 +116,8 @@ export default function PixelArtMaker() {
   const [symmetry, setSymmetry] = useState<Symmetry>('none');
   const [showGrid, setShowGrid] = useState(true);
   const [paletteId, setPaletteId] = useState(PIXEL_PALETTES[0].id);
+  const [customColors, setCustomColors] = useState<string[]>(loadCustomPalette);
+  const [customInput, setCustomInput] = useState(() => loadCustomPalette().join(' '));
   const [customW, setCustomW] = useState(grid.width);
   const [customH, setCustomH] = useState(grid.height);
   const [centerResize, setCenterResize] = useState(true);
@@ -114,7 +133,7 @@ export default function PixelArtMaker() {
   const activeColorRef = useRef<number>(hexToPacked(color));
   activeColorRef.current = hexToPacked(color);
 
-  // Salva rascunho localmente.
+  // Salva rascunho e paleta customizada localmente.
   useEffect(() => {
     try {
       window.localStorage.setItem(DRAFT_KEY, serializeGrid(grid));
@@ -122,6 +141,14 @@ export default function PixelArtMaker() {
       // Ignorar se armazenamento estiver cheio ou bloqueado.
     }
   }, [grid]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CUSTOM_PALETTE_KEY, customColors.join(' '));
+    } catch {
+      // Ignorar se armazenamento estiver bloqueado.
+    }
+  }, [customColors]);
 
   const pushHistory = useCallback((prev: Grid) => {
     setHistory((h) => [...h.slice(-49), prev]);
@@ -356,9 +383,31 @@ export default function PixelArtMaker() {
     }
   };
 
-  const activePalette = PIXEL_PALETTES.find((p) => p.id === paletteId) ?? PIXEL_PALETTES[0];
+  const activePaletteColors = useMemo(
+    () => (paletteId === 'custom' ? (customColors.length ? customColors : ['#000000']) : (PIXEL_PALETTES.find((p) => p.id === paletteId) ?? PIXEL_PALETTES[0]).colors),
+    [paletteId, customColors],
+  );
   const drawingColors = useMemo(() => usedColors(grid).slice(0, 16).map(packedToHex), [grid]);
   const svgCode = useMemo(() => gridToSvg(grid, Number(exportScale)), [grid, exportScale]);
+
+  const addColorToCustom = (hex: string) => {
+    const norm = hex.toLowerCase();
+    setPaletteId('custom');
+    setCustomColors((prev) => {
+      if (prev.includes(norm)) return prev;
+      const next = [...prev, norm];
+      setCustomInput(next.join(' '));
+      return next;
+    });
+  };
+
+  const removeCustomColor = (hex: string) => {
+    setCustomColors((prev) => {
+      const next = prev.filter((c) => c !== hex);
+      setCustomInput(next.join(' '));
+      return next;
+    });
+  };
 
   const applyResize = (w: number, h: number) => {
     setCustomW(w);
@@ -381,7 +430,7 @@ export default function PixelArtMaker() {
       const loaded = await loadImageToCanvas(f);
       const ctx = get2d(loaded.canvas);
       const imgData = ctx.getImageData(0, 0, loaded.width, loaded.height);
-      const pal = snapImportPalette ? paletteFromHex(activePalette.colors) : undefined;
+      const pal = snapImportPalette ? paletteFromHex(activePaletteColors) : undefined;
       commitGrid(pixelsToGrid(imgData, grid.width, grid.height, pal));
       loaded.canvas.width = 0;
     } catch (e) {
@@ -448,13 +497,25 @@ export default function PixelArtMaker() {
           </div>
 
           <div className="mt-4 space-y-2 border-t border-slate-200 pt-3 dark:border-slate-800">
-            <div className="flex gap-1.5">
-              <ActionButton variant="secondary" onClick={undo} disabled={history.length === 0} icon={<Undo2 className="h-3.5 w-3.5" />}>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={undo}
+                disabled={history.length === 0}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-ink bg-white px-2.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-lime disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink"
+              >
+                <Undo2 className="h-3.5 w-3.5 shrink-0" />
                 Desfazer
-              </ActionButton>
-              <ActionButton variant="secondary" onClick={redo} disabled={redoStack.length === 0} icon={<Redo2 className="h-3.5 w-3.5" />}>
+              </button>
+              <button
+                type="button"
+                onClick={redo}
+                disabled={redoStack.length === 0}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-ink bg-white px-2.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-lime disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink"
+              >
+                <Redo2 className="h-3.5 w-3.5 shrink-0" />
                 Refazer
-              </ActionButton>
+              </button>
             </div>
             <div className="flex flex-wrap gap-1.5">
               <button type="button" onClick={() => commitGrid(flipGrid(grid, 'h'))} title="Espelhar horizontal" aria-label="Espelhar horizontal" className="rounded-lg border border-slate-300 p-2 hover:bg-lime dark:border-slate-700">
@@ -508,19 +569,59 @@ export default function PixelArtMaker() {
         {/* Direita: paleta, tamanho e exportação */}
         <div className="space-y-4">
           <Panel title="Paleta">
-            <SelectField label="Paleta pronta" value={paletteId} onChange={setPaletteId} options={PIXEL_PALETTES.map((p) => ({ id: p.id, label: p.label }))} />
+            <SelectField
+              label="Paleta"
+              value={paletteId}
+              onChange={setPaletteId}
+              options={[...PIXEL_PALETTES.map((p) => ({ id: p.id, label: p.label })), { id: 'custom', label: 'Paleta customizada' }]}
+            />
             <div className="mt-3 grid grid-cols-8 gap-1">
-              {activePalette.colors.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-label={`Cor ${c}`}
-                  onClick={() => setColor(c)}
-                  className={`h-7 rounded border ${color.toLowerCase() === c.toLowerCase() ? 'ring-2 ring-ink ring-offset-1 dark:ring-lime' : 'border-slate-300 dark:border-slate-700'}`}
-                  style={{ backgroundColor: c }}
-                />
+              {activePaletteColors.map((c) => (
+                <div key={c} className="group relative">
+                  <button
+                    type="button"
+                    aria-label={`Cor ${c}`}
+                    onClick={() => setColor(c)}
+                    className={`block h-7 w-full rounded border ${color.toLowerCase() === c.toLowerCase() ? 'ring-2 ring-ink ring-offset-1 dark:ring-lime' : 'border-slate-300 dark:border-slate-700'}`}
+                    style={{ backgroundColor: c }}
+                  />
+                  {paletteId === 'custom' && (
+                    <button
+                      type="button"
+                      aria-label={`Remover ${c}`}
+                      onClick={() => removeCustomColor(c)}
+                      className="absolute -right-1 -top-1 hidden h-3.5 w-3.5 items-center justify-center rounded-full bg-ink text-white group-hover:flex dark:bg-lime dark:text-ink"
+                    >
+                      <X className="h-2.5 w-2.5" />
+                    </button>
+                  )}
+                </div>
               ))}
             </div>
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => addColorToCustom(color)}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-lime dark:border-slate-700 dark:text-slate-200 dark:hover:text-ink"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Salvar cor na customizada
+              </button>
+            </div>
+            {paletteId === 'custom' && (
+              <div className="mt-3 border-t border-slate-200 pt-2.5 dark:border-slate-800">
+                <TextField
+                  label="Cores em hex (ex.: #ff004d #ffa300)"
+                  value={customInput}
+                  onChange={(v) => {
+                    setCustomInput(v);
+                    const parsed = parsePaletteText(v);
+                    if (parsed.length) setCustomColors(parsed);
+                  }}
+                  placeholder="#000000 #ffffff #ff004d"
+                />
+              </div>
+            )}
             {drawingColors.length > 0 && (
               <div className="mt-3 border-t border-slate-200 pt-2 dark:border-slate-800">
                 <span className="mb-1 block text-xs text-slate-500">Cores no desenho</span>

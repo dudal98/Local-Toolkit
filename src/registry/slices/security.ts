@@ -62,4 +62,12 @@ export const SECURITY_TOOLS: ToolDefinition[] = [
     keywords: ['ssl', 'tls', 'certificado', 'x509', 'pem', 'crt', 'csr', 'asn1', 'sha256', 'san'],
     component: lazy(() => import('../../tools/security/cert-inspector')),
   },
+  {
+    id: 'image-steganography',
+    name: 'Esteganografia em Imagem (LSB)',
+    description: 'Oculte e extraia mensagens secretas (com senha opcional AES-256-GCM) dentro de imagens PNG sem alterar a aparência.',
+    category: 'security',
+    keywords: ['esteganografia', 'steganography', 'lsb', 'png', 'ocultar texto', 'segredo', 'aes'],
+    component: lazy(() => import('../../tools/security/image-steganography')),
+  },
 ];

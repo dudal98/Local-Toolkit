@@ -58,4 +58,20 @@ export const DATA_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['geojson', 'gpx', 'kml', 'mapa', 'gps', 'trilha', 'distância', 'haversine'],
     component: lazy(() => import('../../tools/data/geo-viewer')),
   },
+  {
+    id: 'xlsx-converter',
+    name: 'Conversor Excel (.xlsx) ↔ CSV / JSON',
+    description: 'Leia planilhas .xlsx localmente, visualize as abas em tabela e converta para CSV ou JSON (e vice-versa).',
+    category: 'data',
+    keywords: ['xlsx', 'excel', 'planilha', 'csv', 'json', 'converter'],
+    component: lazy(() => import('../../tools/data/xlsx-converter')),
+  },
+  {
+    id: 'chart-maker',
+    name: 'Gerador de Gráficos (Barras, Linhas & Pizza)',
+    description: 'Cole dados CSV e gere gráficos vetoriais limpos em SVG ou PNG com títulos e paletas personalizáveis.',
+    category: 'data',
+    keywords: ['gráfico', 'chart', 'barras', 'linhas', 'pizza', 'área', 'svg', 'png', 'csv'],
+    component: lazy(() => import('../../tools/data/chart-maker')),
+  },
 ];

@@ -186,4 +186,12 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['har', 'http archive', 'devtools', 'rede', 'network', 'requisições', 'headers'],
     component: lazy(() => import('../../tools/dev/har-inspector')),
   },
+  {
+    id: 'json-to-types',
+    name: 'Gerador de Tipos a partir de JSON',
+    description: 'Gere interfaces TypeScript, schemas Zod, dataclasses Python, structs Go ou SQL CREATE TABLE a partir de qualquer JSON.',
+    category: 'dev',
+    keywords: ['json', 'typescript', 'zod', 'python', 'go', 'sql', 'interface', 'schema', 'tipos'],
+    component: lazy(() => import('../../tools/dev/json-to-types')),
+  },
 ];

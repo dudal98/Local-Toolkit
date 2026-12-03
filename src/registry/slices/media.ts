@@ -130,4 +130,12 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     keywords: ['storyboard', 'folha de contatos', 'miniaturas', 'thumbnails', 'quadros', 'vídeo'],
     component: lazy(() => import('../../tools/media/video-storyboard')),
   },
+  {
+    id: 'audio-silence-splitter',
+    name: 'Divisor de Áudio por Silêncio',
+    description: 'Detecte pausas em gravações longas e fatie o áudio automaticamente em faixas WAV separadas dentro de um ZIP.',
+    category: 'media',
+    keywords: ['áudio', 'silêncio', 'cortar', 'dividir', 'fatiar', 'podcast', 'wav', 'zip'],
+    component: lazy(() => import('../../tools/media/audio-silence-splitter')),
+  },
 ];

@@ -20,4 +20,12 @@ export const BUSINESS_TOOLS: ToolDefinition[] = [
     keywords: ['margem', 'markup', 'lucro', 'comissao', 'salario', 'receita', 'breakeven', 'roas', 'roi', 'ctr', 'cpc', 'cpm', 'conversão', 'marketing', 'freelancer', 'freela', 'valor da hora', 'orçamento'],
     component: lazy(() => import('../../tools/business/margin-markup-calculator')),
   },
+  {
+    id: 'email-signature',
+    name: 'Gerador de Assinatura de E-mail HTML',
+    description: 'Crie assinaturas profissionais em HTML com foto/logo, links e cor de destaque para colar no Gmail ou Outlook.',
+    category: 'business',
+    keywords: ['assinatura', 'email', 'html', 'gmail', 'outlook', 'contato', 'negócios'],
+    component: lazy(() => import('../../tools/business/email-signature')),
+  },
 ];

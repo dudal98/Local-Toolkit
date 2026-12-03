@@ -1,6 +1,6 @@
 # Local Toolkit
 
-Suíte com 182 ferramentas que rodam 100% no navegador: imagens, PDF, mídia, dados, desenvolvimento, texto, design, segurança, arquivos, utilitários, negócios e redes sociais. Nada é enviado para servidor, não há telemetria e não há dependência de CDN: depois de instalado, funciona offline.
+Suíte com 183 ferramentas que rodam 100% no navegador: imagens, PDF, mídia, dados, desenvolvimento, texto, design, segurança, arquivos, utilitários, negócios e redes sociais. Nada é enviado para servidor, não há telemetria e não há dependência de CDN: depois de instalado, funciona offline.
 
 ## Usar direto no navegador
 

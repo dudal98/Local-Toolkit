@@ -226,4 +226,12 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['códigos', 'gerador', 'massa', 'cupom', 'voucher', 'serial', 'lote', 'máscara', 'aleatório'],
     component: lazy(() => import('../../tools/dev/bulk-code-generator')),
   },
+  {
+    id: 'payment-error-codes',
+    name: 'Erros de Cartão (Mercado Pago & PagBank)',
+    description: 'Consulte códigos de recusa, validação, status de recorrência e erros de API do Mercado Pago e PagBank/PagSeguro com mensagens prontas.',
+    category: 'dev',
+    keywords: ['mercado pago', 'pagseguro', 'pagbank', 'cartão', 'cc_rejected', '20001', '10000', 'recorrência', 'erro', 'pagamento'],
+    component: lazy(() => import('../../tools/dev/payment-error-codes')),
+  },
 ];

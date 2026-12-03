@@ -105,3 +105,13 @@ export function pointerToCanvas(
     y: Math.round(((clientY - box.top) / box.height) * canvas.height),
   };
 }
+
+/** Cria um canvas com os pixels de um buffer RGBA (aceita qualquer Uint8ClampedArray). */
+export function pixelsToCanvas(data: Uint8ClampedArray, width: number, height: number): HTMLCanvasElement {
+  const canvas = createCanvas(width, height);
+  const ctx = get2d(canvas);
+  const image = ctx.createImageData(width, height);
+  image.data.set(data);
+  ctx.putImageData(image, 0, 0);
+  return canvas;
+}

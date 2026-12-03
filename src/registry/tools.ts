@@ -17,7 +17,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'images',
     label: 'Imagens',
-    description: 'Conversão, compressão, redimensionamento, recorte e edição de imagens no navegador.',
+    description: 'Converter, comprimir, recortar e editar; marca d’água, bordas, ícones, EXIF, GIF e remoção de fundo.',
   },
   {
     id: 'pdf',

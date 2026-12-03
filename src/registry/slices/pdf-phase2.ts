@@ -154,4 +154,12 @@ export const PDF_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['html para pdf', 'converter html', 'imprimir', 'salvar como pdf', 'página web', 'relatório', 'pdf'],
     component: lazy(() => import('../../tools/pdf/html-to-pdf')),
   },
+  {
+    id: 'pdf-editor',
+    name: 'Editor de PDF (Escrever & Marcar)',
+    description: 'Escreva textos, destaque com marca-texto, desenhe, crie tarjas e insira imagens diretamente nas páginas do PDF.',
+    category: 'pdf',
+    keywords: ['editor de pdf', 'escrever no pdf', 'anotar', 'marca-texto', 'desenhar', 'texto', 'tarja', 'pdf'],
+    component: lazy(() => import('../../tools/pdf/pdf-editor')),
+  },
 ];

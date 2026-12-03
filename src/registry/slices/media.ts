@@ -99,6 +99,14 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/media/chiptune-maker')),
   },
   {
+    id: 'beat-maker',
+    name: 'Criador de Beats',
+    description: 'Monte batidas numa bateria eletrônica de 12 sons com swing, acentos, 4 kits e ritmos de exemplo, e exporte em WAV.',
+    category: 'media',
+    keywords: ['beat', 'batida', 'bateria eletrônica', 'drum machine', 'sequenciador', 'bumbo', 'caixa', 'chimbal', '808', 'trap', 'funk', 'house', 'hip hop', 'ritmo', 'wav'],
+    component: lazy(() => import('../../tools/media/beat-maker')),
+  },
+  {
     id: 'metronome',
     name: 'Metrônomo',
     description: 'Metrônomo preciso com compasso, subdivisões, acento e tap tempo.',

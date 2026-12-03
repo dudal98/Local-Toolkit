@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Play, Square, Trash2 } from 'lucide-react';
 import {
   ActionButton,
@@ -13,7 +13,7 @@ import {
   downloadTextFile,
 } from '../../components/ui';
 import { downloadBlob } from '../../utils/file';
-import { encodeWavPcm16 } from '../../utils/media';
+import { loopToWav, useLoopPlayer } from '../../utils/use-loop-player';
 import {
   CHANNELS,
   DRUMS,
@@ -63,26 +63,13 @@ const LOOPS: ReadonlyArray<{ id: string; label: string }> = [
 const slugify = (text: string) =>
   text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'musica-8bit';
 
-function toBuffer(ctx: AudioContext, samples: Float32Array): AudioBuffer {
-  const buffer = ctx.createBuffer(1, Math.max(1, samples.length), ctx.sampleRate);
-  buffer.getChannelData(0).set(samples);
-  return buffer;
-}
-
 export default function ChiptuneMaker() {
   const [song, setSong] = useState<Song>(() => demoSong('adventure'));
   const [active, setActive] = useState<ChannelId>('pulse1');
   const [bases, setBases] = useState(DEFAULT_BASE);
-  const [playing, setPlaying] = useState(false);
-  const [playhead, setPlayhead] = useState(-1);
   const [loops, setLoops] = useState('2');
   const [error, setError] = useState<string | null>(null);
 
-  const ctxRef = useRef<AudioContext | null>(null);
-  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
-  const startRef = useRef(0);
-  const durRef = useRef(0);
-  const rafRef = useRef(0);
   const paintRef = useRef<'add' | 'erase' | null>(null);
   const songRef = useRef(song);
   songRef.current = song;
@@ -92,100 +79,24 @@ export default function ChiptuneMaker() {
   const base = bases[active];
   const rows: Cell[] = isNoise ? DRUMS.map((d) => d.id) : Array.from({ length: ROWS }, (_, i) => base + ROWS - 1 - i);
 
-  const getCtx = () => {
-    ctxRef.current ??= new AudioContext();
-    if (ctxRef.current.state === 'suspended') void ctxRef.current.resume();
-    return ctxRef.current;
-  };
+  const { playing, playhead, play, stop, preview: playSound } = useLoopPlayer(song, renderSong, (s) => ({
+    seconds: songSeconds(s),
+    stepSeconds: stepSeconds(s.bpm),
+    steps: s.steps,
+  }));
 
-  /** Toca (ou troca o som tocando) a partir da posição atual do laço. */
-  const startLoop = useCallback((next: Song, keepPosition: boolean) => {
-    const ctx = getCtx();
-    const dur = songSeconds(next);
-    let offset = 0;
-    if (keepPosition && sourceRef.current && durRef.current > 0) {
-      const fraction = ((ctx.currentTime - startRef.current) % durRef.current) / durRef.current;
-      offset = fraction * dur;
-    }
-    sourceRef.current?.stop();
-    const src = ctx.createBufferSource();
-    src.buffer = toBuffer(ctx, renderSong(next, ctx.sampleRate));
-    src.loop = true;
-    src.connect(ctx.destination);
-    src.start(0, offset);
-    sourceRef.current = src;
-    startRef.current = ctx.currentTime - offset;
-    durRef.current = dur;
-  }, []);
-
-  const stop = useCallback(() => {
-    sourceRef.current?.stop();
-    sourceRef.current = null;
-    cancelAnimationFrame(rafRef.current);
-    setPlaying(false);
-    setPlayhead(-1);
-  }, []);
-
-  const play = () => {
-    startLoop(songRef.current, false);
-    setPlaying(true);
-    const tick = () => {
-      const ctx = ctxRef.current;
-      if (ctx && durRef.current > 0) {
-        const s = songRef.current;
-        const pos = (ctx.currentTime - startRef.current) % durRef.current;
-        setPlayhead(Math.floor(pos / stepSeconds(s.bpm)) % s.steps);
-      }
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-  };
-
-  // Editar enquanto toca: refaz o som sem perder o compasso.
+  // Pintar arrastando termina ao soltar o botão do mouse em qualquer lugar.
   useEffect(() => {
-    if (!playing) return;
-    const t = window.setTimeout(() => startLoop(song, true), 90);
-    return () => window.clearTimeout(t);
-  }, [song, playing, startLoop]);
-
-  // Espaço = tocar/parar (fora de campos de texto).
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
-      if (e.code !== 'Space' || el?.closest('input, textarea, select, button, [contenteditable]')) return;
-      e.preventDefault();
-      if (sourceRef.current) stop();
-      else document.getElementById('chiptune-play')?.click();
-    };
     const endPaint = () => (paintRef.current = null);
-    window.addEventListener('keydown', onKey);
     window.addEventListener('pointerup', endPaint);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerup', endPaint);
-    };
-  }, [stop]);
-
-  useEffect(
-    () => () => {
-      sourceRef.current?.stop();
-      cancelAnimationFrame(rafRef.current);
-      void ctxRef.current?.close();
-    },
-    [],
-  );
+    return () => window.removeEventListener('pointerup', endPaint);
+  }, []);
 
   const updateChannel = (patch: Partial<ChannelState>, id: ChannelId = active) =>
     setSong((s) => ({ ...s, channels: { ...s.channels, [id]: { ...s.channels[id], ...patch } } }));
 
-  const preview = (cell: Exclude<Cell, null>) => {
-    if (playing) return;
-    const ctx = getCtx();
-    const src = ctx.createBufferSource();
-    src.buffer = toBuffer(ctx, renderPreview(active, cell, songRef.current.channels[active], ctx.sampleRate));
-    src.connect(ctx.destination);
-    src.start();
-  };
+  const preview = (cell: Exclude<Cell, null>) =>
+    playSound((rate) => renderPreview(active, cell, songRef.current.channels[active], rate));
 
   const applyCell = (step: number, cell: Exclude<Cell, null>, mode: 'add' | 'erase') => {
     setSong((s) => {
@@ -206,14 +117,7 @@ export default function ChiptuneMaker() {
     if (mode === 'add') preview(cell);
   };
 
-  const exportWav = () => {
-    const rate = 44100;
-    const one = renderSong(song, rate);
-    const times = Number(loops);
-    const all = new Float32Array(one.length * times);
-    for (let i = 0; i < times; i++) all.set(one, i * one.length);
-    downloadBlob(new Blob([encodeWavPcm16([all], rate) as Uint8Array<ArrayBuffer>], { type: 'audio/wav' }), `${slugify(song.title)}.wav`);
-  };
+  const exportWav = () => downloadBlob(loopToWav(renderSong(song, 44100), Number(loops), 44100), `${slugify(song.title)}.wav`);
 
   const loadProject = (text: string) => {
     try {
@@ -248,7 +152,7 @@ export default function ChiptuneMaker() {
             onClick={() => (playing ? stop() : play())}
             icon={playing ? <Square className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           >
-            <span id="chiptune-play">{playing ? 'Parar' : 'Tocar'}</span>
+            {playing ? 'Parar' : 'Tocar'}
           </ActionButton>
           {DEMOS.map((d) => (
             <ActionButton key={d.id} variant="secondary" onClick={() => { setSong(demoSong(d.id)); setBases(DEFAULT_BASE); }}>

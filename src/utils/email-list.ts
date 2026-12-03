@@ -17,9 +17,19 @@ export interface EmailListReport {
   uniqueValid: string[];
   invalid: string[];
   typos: Array<{ original: string; suggestion: string }>;
+  excludedCount: number;
   freeCount: number;
   corpCount: number;
+  topDomains: Array<{ domain: string; count: number }>;
   items: EmailCleanItem[];
+}
+
+export interface EmailCleanOptions {
+  applyTypoFixes?: boolean;
+  /** Domínios ou trechos separados por vírgula, ponto e vírgula ou quebra de linha (ex.: "@cpf.com, noreply@"). */
+  excludeText?: string;
+  /** Remove e-mails cujo usuário (antes do @) contém apenas dígitos. */
+  excludeNumericLocal?: boolean;
 }
 
 const DOMAIN_TYPOS: Record<string, string> = {
@@ -61,7 +71,31 @@ const FREE_DOMAINS = new Set([
 
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;
 
-export function cleanEmailList(raw: string, applyTypoFixes = true): EmailListReport {
+export function parseExcludePatterns(raw: string): string[] {
+  return raw
+    .split(/[\s,;]+/)
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function matchesExclusion(email: string, domain: string, patterns: readonly string[]): boolean {
+  for (const p of patterns) {
+    if (p.startsWith('@')) {
+      const target = p.slice(1);
+      if (domain === target || domain.endsWith(`.${target}`)) return true;
+    } else if (email.includes(p)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function cleanEmailList(raw: string, optsOrFix: boolean | EmailCleanOptions = true): EmailListReport {
+  const opts: EmailCleanOptions = typeof optsOrFix === 'boolean' ? { applyTypoFixes: optsOrFix } : optsOrFix;
+  const applyTypoFixes = opts.applyTypoFixes ?? true;
+  const patterns = parseExcludePatterns(opts.excludeText ?? '');
+  const excludeNumericLocal = opts.excludeNumericLocal ?? false;
+
   const tokens = raw
     .split(/[\s,;<>()[\]"']+/)
     .map((s) => s.trim())
@@ -72,8 +106,10 @@ export function cleanEmailList(raw: string, applyTypoFixes = true): EmailListRep
   const invalid: string[] = [];
   const typos: Array<{ original: string; suggestion: string }> = [];
   const items: EmailCleanItem[] = [];
+  const domainCounts = new Map<string, number>();
   let freeCount = 0;
   let corpCount = 0;
+  let excludedCount = 0;
 
   for (const orig of tokens) {
     let norm = orig.toLowerCase();
@@ -90,13 +126,22 @@ export function cleanEmailList(raw: string, applyTypoFixes = true): EmailListRep
     }
 
     const valid = EMAIL_RE.test(norm);
-    const finalDomain = norm.slice(norm.lastIndexOf('@') + 1);
+    const finalAt = norm.lastIndexOf('@');
+    const finalLocal = norm.slice(0, finalAt);
+    const finalDomain = norm.slice(finalAt + 1);
+
+    if (valid && ((excludeNumericLocal && /^\d+$/.test(finalLocal)) || matchesExclusion(norm, finalDomain, patterns))) {
+      excludedCount++;
+      continue;
+    }
+
     const duplicate = valid && seen.has(norm);
     const isFreeProvider = FREE_DOMAINS.has(finalDomain);
 
     if (valid && !duplicate) {
       seen.add(norm);
       uniqueValid.push(norm);
+      domainCounts.set(finalDomain, (domainCounts.get(finalDomain) ?? 0) + 1);
       if (isFreeProvider) freeCount++;
       else corpCount++;
     } else if (!valid) {
@@ -106,13 +151,20 @@ export function cleanEmailList(raw: string, applyTypoFixes = true): EmailListRep
     items.push({ original: orig, normalized: norm, valid, duplicate, suggestion, domain: finalDomain, isFreeProvider });
   }
 
+  const topDomains = [...domainCounts.entries()]
+    .map(([domain, count]) => ({ domain, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 12);
+
   return {
     total: tokens.length,
     uniqueValid,
     invalid,
     typos,
+    excludedCount,
     freeCount,
     corpCount,
+    topDomains,
     items,
   };
 }

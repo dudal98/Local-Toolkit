@@ -51,6 +51,15 @@ describe('email-list', () => {
     expect(rep.invalid).toEqual(['invalido@']);
     expect(rep.freeCount).toBe(1);
     expect(rep.corpCount).toBe(1);
+
+    const filtered = cleanEmailList('123456@cpf.com, teste@cpf.com, real@empresa.com', {
+      excludeText: '@cpf.com',
+    });
+    expect(filtered.uniqueValid).toEqual(['real@empresa.com']);
+    expect(filtered.excludedCount).toBe(2);
+
+    const noDigits = cleanEmailList('123456@dominio.com, ana@dominio.com', { excludeNumericLocal: true });
+    expect(noDigits.uniqueValid).toEqual(['ana@dominio.com']);
   });
 });
 

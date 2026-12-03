@@ -190,7 +190,7 @@ export default function HashGenerator() {
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 sourceMode === 'text'
-                  ? 'nb-btn bg-lime text-ink'
+                  ? 'nb-btn nb-on bg-lime text-ink'
                   : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
@@ -212,7 +212,7 @@ export default function HashGenerator() {
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 sourceMode === 'file'
-                  ? 'nb-btn bg-lime text-ink'
+                  ? 'nb-btn nb-on bg-lime text-ink'
                   : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >

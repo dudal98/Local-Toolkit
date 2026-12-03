@@ -155,7 +155,7 @@ function BillView() {
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {[0, 10, 12, 15, 20].map((p) => (
-          <button key={p} type="button" onClick={() => setService(p)} className={`rounded-lg border px-2.5 py-1 text-xs ${service === p ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}>
+          <button key={p} type="button" onClick={() => setService(p)} className={`rounded-lg border px-2.5 py-1 text-xs ${service === p ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}>
             {p}%
           </button>
         ))}

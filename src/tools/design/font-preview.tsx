@@ -75,7 +75,7 @@ export default function FontPreview() {
     <div className="space-y-4">
       <Panel title="Suas fontes (ficam só neste navegador)">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Adicionar arquivos .ttf, .otf, .woff ou .woff2</span>
+          <span className="nb-label mb-1 block">Adicionar arquivos .ttf, .otf, .woff ou .woff2</span>
           <input type="file" multiple accept=".ttf,.otf,.woff,.woff2,font/*" onChange={(e) => addFiles(e.target.files)} className="block w-full text-xs text-slate-600 dark:text-slate-300" />
         </label>
         <ErrorNote message={error} />
@@ -88,7 +88,7 @@ export default function FontPreview() {
           <div className="grid gap-3 sm:grid-cols-4">
             <RangeField label="Tamanho" value={size} onChange={setSize} min={10} max={120} unit="px" />
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Peso</span>
+              <span className="nb-label mb-1 block">Peso</span>
               <select value={weight} onChange={(e) => setWeight(e.target.value)} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100">
                 {['100', '300', '400', '500', '600', '700', '900'].map((w) => (
                   <option key={w} value={w}>{w}</option>

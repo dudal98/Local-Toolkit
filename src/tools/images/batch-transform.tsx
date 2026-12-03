@@ -47,7 +47,7 @@ const ASPECTS = CROP_ASPECT_PRESETS.filter((p) => p.ratioW > 0);
 function AnchorPicker({ value, onChange }: { value: Anchor; onChange: (a: Anchor) => void }) {
   return (
     <div>
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Manter a parte</span>
+      <span className="nb-label mb-1 block">Manter a parte</span>
       <div className="grid w-28 grid-cols-3 gap-1">
         {ANCHORS.map((a) => (
           <button
@@ -56,7 +56,7 @@ function AnchorPicker({ value, onChange }: { value: Anchor; onChange: (a: Anchor
             aria-label={`Manter ${ANCHOR_LABEL[a]}`}
             aria-pressed={value === a}
             onClick={() => onChange(a)}
-            className={`h-8 rounded border ${value === a ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
+            className={`h-8 rounded border ${value === a ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
           />
         ))}
       </div>

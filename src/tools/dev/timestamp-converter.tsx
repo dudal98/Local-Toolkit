@@ -107,7 +107,7 @@ function TimestampView() {
 
       <Panel title="Data e hora local → Unix">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Escolha uma data (no fuso deste computador)</span>
+          <span className="nb-label mb-1 block">Escolha uma data (no fuso deste computador)</span>
           <input
             type="datetime-local"
             step={1}

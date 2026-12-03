@@ -28,7 +28,7 @@ function todayIso(): string {
 function DateInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+      <span className="nb-label mb-1 block">{label}</span>
       <input
         type="date"
         value={value}
@@ -108,7 +108,7 @@ export function AddDaysPanel() {
         <DateInput label="A partir de" value={start} onChange={setStart} />
         <NumberField label="Quantidade (negativo para voltar)" value={amount} onChange={setAmount} />
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Unidade</span>
+          <span className="nb-label mb-1 block">Unidade</span>
           <select
             value={unit}
             onChange={(e) => setUnit(e.target.value as typeof unit)}
@@ -233,7 +233,7 @@ export function WorldClockPanel() {
       </div>
       <div className="mt-4 flex flex-wrap items-end gap-2">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Adicionar fuso</span>
+          <span className="nb-label mb-1 block">Adicionar fuso</span>
           <select
             value={pick}
             onChange={(e) => setPick(e.target.value)}

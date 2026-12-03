@@ -145,7 +145,7 @@ export default function FileEncryption() {
             }}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               targetMode === 'file'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -162,7 +162,7 @@ export default function FileEncryption() {
             }}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               targetMode === 'text'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -180,7 +180,7 @@ export default function FileEncryption() {
             }}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               operation === 'encrypt'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -196,7 +196,7 @@ export default function FileEncryption() {
             }}
             className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               operation === 'decrypt'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -212,7 +212,7 @@ export default function FileEncryption() {
           <div className="sm:col-span-2">
             <label
               htmlFor="enc-password"
-              className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="nb-label mb-1 block"
             >
               Senha / Chave Secreta (PBKDF2-SHA256)
             </label>
@@ -230,7 +230,7 @@ export default function FileEncryption() {
             <div>
               <label
                 htmlFor="enc-iterations"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="nb-label mb-1 block"
               >
                 Iterações PBKDF2
               </label>

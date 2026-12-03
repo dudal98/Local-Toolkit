@@ -124,7 +124,7 @@ export default function VideoTrimmer() {
           <Panel title="Ajustes">
             <div className="space-y-4">
               <div>
-                <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Girar</span>
+                <span className="nb-label mb-1 block">Girar</span>
                 <ChipGroup
                   value={String(o.rotate) as '0' | '90' | '180' | '270'}
                   onChange={(v) => set('rotate', Number(v) as VideoTrimOptions['rotate'])}
@@ -143,7 +143,7 @@ export default function VideoTrimmer() {
                 options={SPEEDS.map((s) => ({ id: String(s), label: `${s}×` }))}
               />
               <div>
-                <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Recortar no formato</span>
+                <span className="nb-label mb-1 block">Recortar no formato</span>
                 <ChipGroup value={aspect} onChange={setAspect} options={ASPECTS} />
               </div>
               <SelectField

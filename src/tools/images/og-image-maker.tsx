@@ -161,7 +161,7 @@ export default function OgImageMaker() {
             <ColorField label="Cor 1" value={o.colorA} onChange={(v) => set('colorA', v)} />
             <ColorField label="Cor 2" value={o.colorB} onChange={(v) => set('colorB', v)} />
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Imagem de fundo (opcional)</span>
+              <span className="nb-label mb-1 block">Imagem de fundo (opcional)</span>
               <input type="file" accept="image/*" onChange={(e) => onBackground(e.target.files?.[0])} className="block w-full text-xs text-slate-600 dark:text-slate-300" />
             </label>
             {background && o.layout !== 'split' && (

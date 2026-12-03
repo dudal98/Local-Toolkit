@@ -232,7 +232,7 @@ export default function CsvJsonConverter() {
                   onClick={() => setDirection('csv-to-json')}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     direction === 'csv-to-json'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
@@ -245,7 +245,7 @@ export default function CsvJsonConverter() {
                   onClick={() => setDirection('json-to-csv')}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     direction === 'json-to-csv'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
@@ -425,7 +425,7 @@ export default function CsvJsonConverter() {
                   onClick={() => setViewMode('code')}
                   className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors ${
                     viewMode === 'code'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
@@ -438,7 +438,7 @@ export default function CsvJsonConverter() {
                   onClick={() => setViewMode('table')}
                   className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors ${
                     viewMode === 'table'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >

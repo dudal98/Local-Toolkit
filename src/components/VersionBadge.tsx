@@ -51,7 +51,7 @@ export function VersionBadge({ className = '' }: { className?: string }) {
         title="Ver novidades desta versão"
         aria-label={`Versão ${version}: ver novidades`}
         // Portal no body: a barra lateral usa transform, o que prenderia o "fixed" dentro dela.
-        className={`relative rounded-full border border-ink px-2 py-0.5 text-xs font-semibold tabular-nums text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:text-slate-200 dark:hover:border-lime dark:hover:text-ink ${className}`}
+        className={`relative rounded border-2 border-ink px-2 py-0.5 text-xs font-bold tabular-nums text-ink transition-colors hover:bg-lime dark:border-slate-50 dark:text-slate-200 dark:hover:border-lime dark:hover:text-ink ${className}`}
       >
         {version}
         {unseen && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-lime ring-2 ring-white dark:ring-slate-900" aria-hidden="true" />}

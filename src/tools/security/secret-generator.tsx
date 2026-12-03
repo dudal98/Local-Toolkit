@@ -168,7 +168,7 @@ export default function SecretGenerator() {
             onClick={() => setTab('tokens')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'tokens'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -181,7 +181,7 @@ export default function SecretGenerator() {
             onClick={() => setTab('keypair')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'keypair'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -194,7 +194,7 @@ export default function SecretGenerator() {
             onClick={() => setTab('totp')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'totp'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -232,7 +232,7 @@ export default function SecretGenerator() {
 
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label htmlFor="sec-enc" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="sec-enc" className="nb-label mb-1 block">
                   Codificação
                 </label>
                 <select
@@ -248,7 +248,7 @@ export default function SecretGenerator() {
                 </select>
               </div>
               <div>
-                <label htmlFor="sec-bytes" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="sec-bytes" className="nb-label mb-1 block">
                   Entropia ({byteLength} bytes)
                 </label>
                 <input
@@ -262,7 +262,7 @@ export default function SecretGenerator() {
                 />
               </div>
               <div>
-                <label htmlFor="sec-prefix" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="sec-prefix" className="nb-label mb-1 block">
                   Prefixo opcional
                 </label>
                 <input
@@ -339,7 +339,7 @@ export default function SecretGenerator() {
         <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-[220px] flex-1">
-              <label htmlFor="kp-alg" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="kp-alg" className="nb-label mb-1 block">
                 Algoritmo (Web Crypto)
               </label>
               <select
@@ -410,7 +410,7 @@ export default function SecretGenerator() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="sm:col-span-2">
-                <label htmlFor="totp-secret" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="totp-secret" className="nb-label mb-1 block">
                   Segredo Base32
                 </label>
                 <div className="flex gap-2">
@@ -432,7 +432,7 @@ export default function SecretGenerator() {
               </div>
 
               <div>
-                <label htmlFor="totp-alg" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="totp-alg" className="nb-label mb-1 block">
                   Algoritmo HMAC
                 </label>
                 <select
@@ -449,7 +449,7 @@ export default function SecretGenerator() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label htmlFor="totp-digits" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="totp-digits" className="nb-label mb-1 block">
                     Dígitos
                   </label>
                   <select
@@ -463,7 +463,7 @@ export default function SecretGenerator() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="totp-period" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="totp-period" className="nb-label mb-1 block">
                     Período (s)
                   </label>
                   <input
@@ -502,7 +502,7 @@ export default function SecretGenerator() {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="totp-issuer" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="totp-issuer" className="nb-label mb-1 block">
                   Emissor (Issuer)
                 </label>
                 <input
@@ -514,7 +514,7 @@ export default function SecretGenerator() {
                 />
               </div>
               <div>
-                <label htmlFor="totp-account" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="totp-account" className="nb-label mb-1 block">
                   Conta
                 </label>
                 <input

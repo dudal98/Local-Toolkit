@@ -81,7 +81,7 @@ export default function UuidGenerator() {
             <>
               <NumberField label="Tamanho" value={size} min={4} max={128} onChange={(v) => setSize(Math.max(4, Math.min(128, v)))} />
               <label className="block sm:col-span-2">
-                <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Alfabeto</span>
+                <span className="nb-label mb-1 block">Alfabeto</span>
                 <select
                   value={preset}
                   onChange={(e) => setPreset(e.target.value)}

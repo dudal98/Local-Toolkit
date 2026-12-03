@@ -174,10 +174,10 @@ export default function ImageWatermark() {
             {s.layout === 'single' ? (
               <div className="mt-4 flex flex-wrap items-end gap-6">
                 <div>
-                  <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Posição</span>
+                  <span className="nb-label mb-1 block">Posição</span>
                   <div className="grid w-28 grid-cols-3 gap-1">
                     {ANCHORS.map((a) => (
-                      <button key={a} type="button" aria-label={`Posição ${a}`} onClick={() => set('anchor', a)} className={`h-8 rounded border ${s.anchor === a ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`} />
+                      <button key={a} type="button" aria-label={`Posição ${a}`} onClick={() => set('anchor', a)} className={`h-8 rounded border ${s.anchor === a ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`} />
                     ))}
                   </div>
                 </div>

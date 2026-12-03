@@ -155,7 +155,7 @@ export default function App() {
                 </span>
               ) : null}
             </div>
-            <h1 className="flex items-center gap-4 text-3xl tracking-tight sm:text-4xl">
+            <h1 className="flex items-center gap-4 text-[clamp(28px,4vw,44px)]">
               <ToolIcon id={activeTool.id} category={activeTool.category} size="lg" />
               <span>{activeTool.name}</span>
             </h1>

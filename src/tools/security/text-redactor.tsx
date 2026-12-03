@@ -157,7 +157,7 @@ export default function TextRedactor() {
                 onClick={() => setCategories((prev) => ({ ...prev, [cat]: !prev[cat] }))}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                   active
-                    ? 'nb-btn bg-lime text-ink'
+                    ? 'nb-btn nb-on bg-lime text-ink'
                     : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >
@@ -178,7 +178,7 @@ export default function TextRedactor() {
           <div>
             <label
               htmlFor="pii-mode"
-              className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="nb-label mb-1 block"
             >
               Estilo de Redação
             </label>
@@ -199,7 +199,7 @@ export default function TextRedactor() {
             <div>
               <label
                 htmlFor="pii-label"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="nb-label mb-1 block"
               >
                 Texto do rótulo
               </label>
@@ -216,7 +216,7 @@ export default function TextRedactor() {
           <div>
             <label
               htmlFor="pii-terms"
-              className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+              className="nb-label mb-1 block"
             >
               Termos personalizados (separados por vírgula/linha)
             </label>

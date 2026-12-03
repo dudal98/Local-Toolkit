@@ -61,7 +61,7 @@ export default function UnitConverter() {
               onClick={() => handleSelectCategory(cat.id)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 categoryId === cat.id
-                  ? 'nb-btn bg-lime text-ink'
+                  ? 'nb-btn nb-on bg-lime text-ink'
                   : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
@@ -75,7 +75,7 @@ export default function UnitConverter() {
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid items-end gap-3 md:grid-cols-[1fr_1fr_auto_1fr]">
           <div>
-            <label htmlFor="uc-val" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="uc-val" className="nb-label mb-1 block">
               Valor
             </label>
             <input
@@ -89,7 +89,7 @@ export default function UnitConverter() {
           </div>
 
           <div>
-            <label htmlFor="uc-from" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="uc-from" className="nb-label mb-1 block">
               De
             </label>
             <select
@@ -116,7 +116,7 @@ export default function UnitConverter() {
           </button>
 
           <div>
-            <label htmlFor="uc-to" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="uc-to" className="nb-label mb-1 block">
               Para
             </label>
             <select

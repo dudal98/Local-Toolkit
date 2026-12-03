@@ -124,7 +124,7 @@ export default function MarginMarkupCalculator() {
               onClick={() => setTab(t.id as BizCalcTab)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 tab === t.id
-                  ? 'nb-btn bg-lime text-ink'
+                  ? 'nb-btn nb-on bg-lime text-ink'
                   : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
@@ -149,7 +149,7 @@ export default function MarginMarkupCalculator() {
                 onClick={() => setMmMode(m.id as typeof mmMode)}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
                   mmMode === m.id
-                    ? 'nb-btn bg-lime text-ink'
+                    ? 'nb-btn nb-on bg-lime text-ink'
                     : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >
@@ -160,7 +160,7 @@ export default function MarginMarkupCalculator() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="mm-cost" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="mm-cost" className="nb-label mb-1 block">
                 Custo do Produto/Serviço (R$)
               </label>
               <input
@@ -175,7 +175,7 @@ export default function MarginMarkupCalculator() {
 
             {mmMode === 'cost-price' && (
               <div>
-                <label htmlFor="mm-price" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="mm-price" className="nb-label mb-1 block">
                   Preço de Venda (R$)
                 </label>
                 <input
@@ -190,7 +190,7 @@ export default function MarginMarkupCalculator() {
             )}
             {mmMode === 'target-margin' && (
               <div>
-                <label htmlFor="mm-margin" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="mm-margin" className="nb-label mb-1 block">
                   Margem de Lucro Desejada (%)
                 </label>
                 <input
@@ -205,7 +205,7 @@ export default function MarginMarkupCalculator() {
             )}
             {mmMode === 'target-markup' && (
               <div>
-                <label htmlFor="mm-markup" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="mm-markup" className="nb-label mb-1 block">
                   Markup Desejado (%)
                 </label>
                 <input

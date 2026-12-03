@@ -34,7 +34,7 @@ export default function PaymentErrorCodes() {
           />
           <div className="flex flex-wrap gap-4">
             <div>
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Gateway</span>
+              <span className="nb-label mb-1 block">Gateway</span>
               <ChipGroup
                 value={provider}
                 onChange={setProvider}
@@ -46,7 +46,7 @@ export default function PaymentErrorCodes() {
               />
             </div>
             <div>
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Categoria</span>
+              <span className="nb-label mb-1 block">Categoria</span>
               <ChipGroup
                 value={category}
                 onChange={setCategory}

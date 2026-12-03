@@ -190,7 +190,7 @@ export default function ZipManager() {
             }}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'inspect'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -206,7 +206,7 @@ export default function ZipManager() {
             }}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               tab === 'create'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -373,7 +373,7 @@ export default function ZipManager() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label htmlFor="zip-out-name" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="zip-out-name" className="nb-label mb-1 block">
                   Nome do arquivo .zip
                 </label>
                 <input
@@ -385,7 +385,7 @@ export default function ZipManager() {
                 />
               </div>
               <div>
-                <label htmlFor="zip-level" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="zip-level" className="nb-label mb-1 block">
                   Nível de compressão ({compressionLevel})
                 </label>
                 <input

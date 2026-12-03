@@ -109,7 +109,7 @@ export default function MemeGenerator() {
         <Panel title="Imagem e textos">
           <div className="space-y-3">
             <label className="block">
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Sua imagem</span>
+              <span className="nb-label mb-1 block">Sua imagem</span>
               <input type="file" accept="image/*" onChange={(e) => onFile(e.target.files?.[0])} className="block w-full text-xs text-slate-600 dark:text-slate-300" />
             </label>
             <TextField label="Texto superior" value={o.top} onChange={(v) => set('top', v)} multiline rows={2} />

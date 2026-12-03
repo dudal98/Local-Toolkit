@@ -155,7 +155,7 @@ export default function ImagePhotoEditor() {
             <Panel title="Efeitos">
               <div className="space-y-3">
                 <div>
-                  <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Estilização</span>
+                  <span className="nb-label mb-1 block">Estilização</span>
                   <ChipGroup value={fx.stylize} onChange={(v) => setEffect('stylize', v)} options={STYLIZE} />
                 </div>
                 <RangeField label="Nitidez" value={fx.sharpen} min={0} max={100} unit="%" onChange={(v) => setEffect('sharpen', v)} />

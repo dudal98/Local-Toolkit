@@ -50,7 +50,7 @@ export default function EmailSignature() {
       </Panel>
 
       <Panel title="Prévia visual (como aparece no e-mail)">
-        <div className="rounded-xl border border-slate-200 bg-white p-5" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="nb-prose rounded-xl border border-slate-200 bg-white p-5" dangerouslySetInnerHTML={{ __html: html }} />
         <div className="mt-4 flex flex-wrap gap-2">
           <DownloadButton onClick={() => downloadTextFile(html, 'assinatura-email.html', 'text/html')}>Baixar .html</DownloadButton>
         </div>

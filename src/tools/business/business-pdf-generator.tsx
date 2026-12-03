@@ -198,7 +198,7 @@ export default function BusinessPdfGenerator() {
           </div>
 
           <div>
-            <label htmlFor="biz-issuer" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="biz-issuer" className="nb-label mb-1 block">
               Nome / Razão Social
             </label>
             <input
@@ -211,7 +211,7 @@ export default function BusinessPdfGenerator() {
           </div>
 
           <div>
-            <label htmlFor="biz-issuer-det" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="biz-issuer-det" className="nb-label mb-1 block">
               CNPJ / Endereço / Contato
             </label>
             <textarea
@@ -231,7 +231,7 @@ export default function BusinessPdfGenerator() {
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label htmlFor="biz-num" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="biz-num" className="nb-label mb-1 block">
                 Número
               </label>
               <input
@@ -243,7 +243,7 @@ export default function BusinessPdfGenerator() {
               />
             </div>
             <div>
-              <label htmlFor="biz-issue" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="biz-issue" className="nb-label mb-1 block">
                 Emissão
               </label>
               <input
@@ -255,7 +255,7 @@ export default function BusinessPdfGenerator() {
               />
             </div>
             <div>
-              <label htmlFor="biz-due" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="biz-due" className="nb-label mb-1 block">
                 {labels.dueLabel}
               </label>
               <input
@@ -269,7 +269,7 @@ export default function BusinessPdfGenerator() {
           </div>
 
           <div>
-            <label htmlFor="biz-client" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="biz-client" className="nb-label mb-1 block">
               Cliente / Destinatário
             </label>
             <input
@@ -282,7 +282,7 @@ export default function BusinessPdfGenerator() {
           </div>
 
           <div>
-            <label htmlFor="biz-client-det" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="biz-client-det" className="nb-label mb-1 block">
               Detalhes do Cliente
             </label>
             <textarea
@@ -370,7 +370,7 @@ export default function BusinessPdfGenerator() {
             {!isPackingSlip && (
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label htmlFor="biz-disc-mode" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="biz-disc-mode" className="nb-label mb-1 block">
                     Desconto
                   </label>
                   <select
@@ -384,7 +384,7 @@ export default function BusinessPdfGenerator() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="biz-disc-val" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="biz-disc-val" className="nb-label mb-1 block">
                     Valor Desconto
                   </label>
                   <input
@@ -398,7 +398,7 @@ export default function BusinessPdfGenerator() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="biz-tax" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="biz-tax" className="nb-label mb-1 block">
                     Imposto (%)
                   </label>
                   <input
@@ -415,7 +415,7 @@ export default function BusinessPdfGenerator() {
             )}
 
             <div>
-              <label htmlFor="biz-notes" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="biz-notes" className="nb-label mb-1 block">
                 Observações
               </label>
               <textarea

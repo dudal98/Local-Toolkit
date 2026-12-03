@@ -153,7 +153,7 @@ export default function WebcamPhoto() {
           <SelectField label="Filtro" value={filter} onChange={setFilter} options={FILTERS} />
           <SelectField label="Formato" value={format} onChange={setFormat} options={[{ id: 'image/jpeg', label: 'JPG (menor)' }, { id: 'image/png', label: 'PNG (sem perdas)' }]} />
           <div>
-            <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Temporizador</span>
+            <span className="nb-label mb-1 block">Temporizador</span>
             <ChipGroup value={delay} onChange={setDelay} options={[{ id: '0', label: 'Sem' }, { id: '3', label: '3 s' }, { id: '5', label: '5 s' }, { id: '10', label: '10 s' }]} />
           </div>
           <div className="flex flex-col justify-end gap-2 pb-1">

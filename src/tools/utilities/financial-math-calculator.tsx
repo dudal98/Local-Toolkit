@@ -102,7 +102,7 @@ export default function FinancialMathCalculator() {
               onClick={() => setTab(t.id as FinTab)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 tab === t.id
-                  ? 'nb-btn bg-lime text-ink'
+                  ? 'nb-btn nb-on bg-lime text-ink'
                   : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
               }`}
             >
@@ -117,7 +117,7 @@ export default function FinancialMathCalculator() {
           <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <div>
-                <label htmlFor="ci-p" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="ci-p" className="nb-label mb-1 block">
                   Aporte Inicial
                 </label>
                 <input
@@ -130,7 +130,7 @@ export default function FinancialMathCalculator() {
                 />
               </div>
               <div>
-                <label htmlFor="ci-m" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="ci-m" className="nb-label mb-1 block">
                   Aporte Mensal
                 </label>
                 <input
@@ -143,7 +143,7 @@ export default function FinancialMathCalculator() {
                 />
               </div>
               <div>
-                <label htmlFor="ci-r" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="ci-r" className="nb-label mb-1 block">
                   Taxa Anual (%)
                 </label>
                 <input
@@ -157,7 +157,7 @@ export default function FinancialMathCalculator() {
                 />
               </div>
               <div>
-                <label htmlFor="ci-y" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="ci-y" className="nb-label mb-1 block">
                   Prazo (anos)
                 </label>
                 <input
@@ -171,7 +171,7 @@ export default function FinancialMathCalculator() {
                 />
               </div>
               <div>
-                <label htmlFor="ci-c" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="ci-c" className="nb-label mb-1 block">
                   Capitalização
                 </label>
                 <select
@@ -252,7 +252,7 @@ export default function FinancialMathCalculator() {
             Regra dos 72 (Tempo para Dobrar o Capital)
           </h2>
           <div className="max-w-xs">
-            <label htmlFor="r72-rate" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="r72-rate" className="nb-label mb-1 block">
               Taxa de Retorno Anual (%)
             </label>
             <input
@@ -415,7 +415,7 @@ export default function FinancialMathCalculator() {
         <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label htmlFor="be-fixed" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="be-fixed" className="nb-label mb-1 block">
                 Custos Fixos (R$)
               </label>
               <input
@@ -427,7 +427,7 @@ export default function FinancialMathCalculator() {
               />
             </div>
             <div>
-              <label htmlFor="be-price" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="be-price" className="nb-label mb-1 block">
                 Preço Unitário (R$)
               </label>
               <input
@@ -439,7 +439,7 @@ export default function FinancialMathCalculator() {
               />
             </div>
             <div>
-              <label htmlFor="be-var" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="be-var" className="nb-label mb-1 block">
                 Custo Variável Unitário (R$)
               </label>
               <input

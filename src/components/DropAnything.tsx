@@ -123,7 +123,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
       }}
       onDrop={onDrop}
-      className={`relative overflow-hidden rounded-[2rem] border-2 border-ink p-6 shadow-[0_6px_0_0_#191A23] transition-colors sm:p-8 dark:border-lime dark:shadow-[0_6px_0_0_#B9FF66] ${
+      className={`relative overflow-hidden rounded border-2 border-ink p-6 shadow-[5px_5px_0_0_#0A0A0A] transition-colors sm:p-8 dark:border-lime dark:shadow-[5px_5px_0_0_#B9FF66] ${
         dragging ? 'bg-lime-soft dark:bg-slate-800' : 'bg-lime dark:bg-slate-900'
       }`}
       style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(25,26,35,0.06) 0 2px, transparent 2px 14px)' }}
@@ -135,7 +135,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
         type="button"
         onClick={() => input.current?.click()}
         aria-label="Escolher arquivo"
-        className="mb-5 flex h-16 w-16 -rotate-3 items-center justify-center rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_0_#191A23] transition-transform hover:rotate-0 dark:border-lime dark:bg-slate-950 dark:text-lime dark:shadow-[4px_4px_0_0_#B9FF66]"
+        className="mb-5 flex h-16 w-16 -rotate-3 items-center justify-center rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_0_#0A0A0A] transition-transform hover:rotate-0 dark:border-lime dark:bg-slate-950 dark:text-lime dark:shadow-[4px_4px_0_0_#B9FF66]"
       >
         <Plus className="h-8 w-8" />
       </button>
@@ -149,13 +149,13 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => input.current?.click()} className="rounded-xl bg-ink px-6 py-3 text-base font-bold text-white transition-colors hover:bg-ink-soft dark:bg-lime dark:text-ink">
+        <button type="button" onClick={() => input.current?.click()} className="nb-btn bg-ink px-6 py-3 text-base text-white dark:bg-lime dark:text-ink">
           Escolher arquivo
         </button>
         <button
           type="button"
           onClick={() => void pasteFromButton()}
-          className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-white px-5 py-2.5 text-base font-bold text-ink shadow-[3px_3px_0_0_#191A23] transition-transform hover:-translate-y-0.5 dark:border-slate-500 dark:bg-slate-950 dark:text-slate-100 dark:shadow-none"
+          className="nb-btn inline-flex items-center gap-2 bg-white px-5 py-2.5 text-base text-ink dark:bg-slate-950 dark:text-slate-100"
         >
           <ClipboardPaste className="h-5 w-5" /> Colar
           <kbd className="rounded border border-ink px-1.5 font-mono text-xs dark:border-slate-500">Ctrl</kbd>

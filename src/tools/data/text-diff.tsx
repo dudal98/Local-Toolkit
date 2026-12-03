@@ -278,7 +278,7 @@ export default function TextDiff() {
                       onClick={() => setMode(item.id)}
                       className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
-                          ? 'nb-btn bg-lime text-ink'
+                          ? 'nb-btn nb-on bg-lime text-ink'
                           : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                       }`}
                     >
@@ -299,7 +299,7 @@ export default function TextDiff() {
                   onClick={() => setViewLayout('split')}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     viewLayout === 'split'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
@@ -311,7 +311,7 @@ export default function TextDiff() {
                   onClick={() => setViewLayout('unified')}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     viewLayout === 'unified'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >

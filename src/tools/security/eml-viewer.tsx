@@ -122,7 +122,7 @@ export default function EmlViewer() {
                 </div>
               )}
               {cleanHtml && !showRawText ? (
-                <div className="overflow-auto rounded-xl border border-slate-200 bg-white p-4 text-slate-900" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
+                <div className="nb-prose overflow-auto rounded-xl border border-slate-200 bg-white p-4 text-slate-900" dangerouslySetInnerHTML={{ __html: cleanHtml }} />
               ) : (
                 <pre className="whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm dark:border-slate-800 dark:bg-slate-950">
                   {parsed.textBody || '(corpo vazio)'}

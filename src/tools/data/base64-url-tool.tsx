@@ -244,7 +244,7 @@ export default function Base64UrlTool() {
                     }}
                     className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'nb-btn bg-lime text-ink'
+                        ? 'nb-btn nb-on bg-lime text-ink'
                         : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                     }`}
                   >
@@ -266,7 +266,7 @@ export default function Base64UrlTool() {
                   onClick={() => setOperation('encode')}
                   className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                     operation === 'encode'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
@@ -278,7 +278,7 @@ export default function Base64UrlTool() {
                   onClick={() => setOperation('decode')}
                   className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
                     operation === 'decode'
-                      ? 'nb-btn bg-lime text-ink'
+                      ? 'nb-btn nb-on bg-lime text-ink'
                       : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
@@ -461,7 +461,7 @@ export default function Base64UrlTool() {
                 <div>
                   <label
                     htmlFor="decode-filename"
-                    className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300"
+                    className="nb-label mb-1 block"
                   >
                     Nome do arquivo de saída
                   </label>

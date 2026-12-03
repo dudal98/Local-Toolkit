@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ChevronDown, ChevronRight, Home, Lock, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, Home, Lock, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../registry/tools';
 import { VersionBadge } from './VersionBadge';
 import { CategoryIcon, ToolIcon } from './ToolIcon';
@@ -94,7 +94,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               onSelectTool(null);
               setSidebarOpen(false);
             }}
-            className="flex items-center gap-2 text-xl font-bold tracking-tight text-ink dark:text-white"
+            className="flex items-center gap-2 text-lg font-bold uppercase tracking-[-0.02em] text-ink dark:text-white"
           >
             <BrandMark />
             <span>Local Toolkit</span>
@@ -137,7 +137,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             }}
             className={`nb-btn mb-4 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm ${
               activeToolId === null
-                ? 'bg-lime text-ink'
+                ? 'nb-on bg-lime text-ink'
                 : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink'
             }`}
           >
@@ -167,9 +167,9 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
                     <span className="flex shrink-0 items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       <span>{catTools.length}</span>
                       {isExpanded ? (
-                        <ChevronDown className="h-3.5 w-3.5" />
+                        <ArrowDown className="h-3.5 w-3.5" strokeWidth={3} />
                       ) : (
-                        <ChevronRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={3} />
                       )}
                     </span>
                   </button>
@@ -214,7 +214,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
 
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b-2 border-ink bg-paper/95 px-4 py-3 backdrop-blur dark:border-slate-50 dark:bg-slate-950/95 lg:px-8">
+        <header className="sticky top-0 z-20 flex items-center justify-between min-h-[60px] border-b-2 border-ink bg-white px-4 py-2 dark:border-slate-50 dark:bg-slate-950 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"

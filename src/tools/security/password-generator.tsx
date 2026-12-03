@@ -162,7 +162,7 @@ export default function PasswordGenerator() {
             onClick={() => setMode('password')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'password'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -175,7 +175,7 @@ export default function PasswordGenerator() {
             onClick={() => setMode('passphrase')}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
               mode === 'passphrase'
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -348,7 +348,7 @@ export default function PasswordGenerator() {
               <div>
                 <label
                   htmlFor="pw-exclude"
-                  className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                  className="nb-label mb-1 block"
                 >
                   Excluir caracteres específicos
                 </label>
@@ -364,7 +364,7 @@ export default function PasswordGenerator() {
               <div>
                 <label
                   htmlFor="pw-batch"
-                  className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                  className="nb-label mb-1 block"
                 >
                   Quantidade em lote (1–20)
                 </label>
@@ -385,7 +385,7 @@ export default function PasswordGenerator() {
             <div>
               <label
                 htmlFor="pp-words"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="nb-label mb-1 block"
               >
                 Palavras ({wordCount})
               </label>
@@ -403,7 +403,7 @@ export default function PasswordGenerator() {
             <div>
               <label
                 htmlFor="pp-sep"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="nb-label mb-1 block"
               >
                 Separador
               </label>
@@ -424,7 +424,7 @@ export default function PasswordGenerator() {
             <div>
               <label
                 htmlFor="pp-batch"
-                className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300"
+                className="nb-label mb-1 block"
               >
                 Lote (1–20)
               </label>

@@ -420,7 +420,7 @@ export default function PixelArtMaker() {
                   onClick={() => setTool(t.id)}
                   aria-pressed={active}
                   className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium ${
-                    active ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
+                    active ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -434,7 +434,7 @@ export default function PixelArtMaker() {
             <ColorField label="Cor atual" value={color} onChange={setColor} />
             {(tool === 'pencil' || tool === 'eraser' || tool === 'line') && (
               <div>
-                <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Espessura</span>
+                <span className="nb-label mb-1 block">Espessura</span>
                 <ChipGroup value={String(brushSize)} onChange={(v) => setBrushSize(Number(v))} options={['1', '2', '3', '4'].map((n) => ({ id: n, label: `${n} px` }))} />
               </div>
             )}
@@ -607,7 +607,7 @@ export default function PixelArtMaker() {
                   type="button"
                   onClick={() => applyResize(n, n)}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
-                    grid.width === n && grid.height === n ? 'nb-btn bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
+                    grid.width === n && grid.height === n ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
                   {n}×{n}

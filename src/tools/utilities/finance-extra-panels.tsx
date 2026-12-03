@@ -98,7 +98,7 @@ export function LoanPanel() {
           <NumberField label="Valor financiado (R$)" value={principal} onChange={setPrincipal} min={0} step={0.01} />
           <NumberField label={rateKind === 'monthly' ? 'Juros ao mês (%)' : 'Juros ao ano (%)'} value={rate} onChange={setRate} min={0} step={0.01} />
           <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Taxa informada</span>
+            <span className="nb-label mb-1 block">Taxa informada</span>
             <select
               value={rateKind}
               onChange={(e) => setRateKind(e.target.value as 'monthly' | 'annual')}

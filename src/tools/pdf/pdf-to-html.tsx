@@ -79,7 +79,7 @@ export default function PdfToHtml() {
           </div>
           <div className="mt-3 max-h-[65vh] overflow-auto rounded border border-slate-200 p-4 dark:border-slate-700">
             {view === 'preview' ? (
-              <article className="prose prose-sm max-w-none dark:prose-invert [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:font-semibold [&_p]:my-2" dangerouslySetInnerHTML={{ __html: out.body }} />
+              <article className="nb-prose prose prose-sm max-w-none dark:prose-invert [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:font-semibold [&_p]:my-2" dangerouslySetInnerHTML={{ __html: out.body }} />
             ) : (
               <pre className="whitespace-pre-wrap break-words font-mono text-xs">{view === 'html' ? out.html : out.markdown}</pre>
             )}

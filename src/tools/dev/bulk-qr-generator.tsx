@@ -188,7 +188,7 @@ export default function BulkQrGenerator() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Formato</span>
+                <span className="nb-label mb-1 block">Formato</span>
                 <ChipGroup value={format} onChange={setFormat} options={[{ id: 'png', label: 'PNG (aceita logo)' }, { id: 'svg', label: 'SVG vetorial' }]} />
               </div>
               <SelectField

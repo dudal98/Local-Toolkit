@@ -152,20 +152,24 @@ import type { ToolCategoryId } from '../registry/types';
  * sombra dura e um ícone de traço por ferramenta.
  */
 
+/** Cores da paleta NeoBrutalism (vivas e pastéis), uma por categoria. */
 export const CATEGORY_COLORS: Record<ToolCategoryId, string> = {
-  images: '#7C8CE8',
-  pdf: '#F07A68',
-  media: '#E58CF5',
-  data: '#B9FF66',
-  dev: '#B7A6F2',
-  text: '#FFD966',
-  design: '#7EE0C3',
-  security: '#4FC3D9',
-  files: '#E2C391',
-  utilities: '#F4A259',
-  business: '#A0C4FF',
-  social: '#FF9EC7',
+  images: '#87CEEB',
+  pdf: '#FF6B35',
+  media: '#FF3EA5',
+  data: '#BAFCA2',
+  dev: '#C4A1FF',
+  text: '#FFDB58',
+  design: '#FFC0CB',
+  security: '#00C2CB',
+  files: '#FFA07A',
+  utilities: '#FFE600',
+  business: '#00C853',
+  social: '#7B2FBE',
 };
+
+/** Fundos escuros pedem ícone branco para manter o contraste. */
+const DARK_TILES = new Set(['#7B2FBE']);
 
 export const CATEGORY_ICONS: Record<ToolCategoryId, LucideIcon> = {
   images: Image,
@@ -387,9 +391,9 @@ export function toolIcon(id: string, category: ToolCategoryId): LucideIcon {
 }
 
 const SIZES = {
-  sm: { box: 'h-6 w-6 rounded-md border-[1.5px] shadow-[1.5px_1.5px_0_0_#191A23] dark:shadow-[1.5px_1.5px_0_0_#F3F3F3]', icon: 'h-3.5 w-3.5' },
-  md: { box: 'h-10 w-10 rounded-lg border-2 shadow-[2px_2px_0_0_#191A23] dark:shadow-[2px_2px_0_0_#F3F3F3]', icon: 'h-5 w-5' },
-  lg: { box: 'h-12 w-12 rounded-xl border-2 shadow-[3px_3px_0_0_#191A23] dark:shadow-[3px_3px_0_0_#F3F3F3]', icon: 'h-6 w-6' },
+  sm: { box: 'h-6 w-6 rounded-sm border-[2px] shadow-[2px_2px_0_0_#0A0A0A] dark:shadow-[2px_2px_0_0_#FFFEF0]', icon: 'h-3.5 w-3.5' },
+  md: { box: 'h-10 w-10 rounded border-[3px] shadow-[3px_3px_0_0_#0A0A0A] dark:shadow-[3px_3px_0_0_#FFFEF0]', icon: 'h-5 w-5' },
+  lg: { box: 'h-12 w-12 rounded border-[3px] shadow-[4px_4px_0_0_#0A0A0A] dark:shadow-[4px_4px_0_0_#FFFEF0]', icon: 'h-6 w-6' },
 } as const;
 
 export function IconTile({
@@ -408,9 +412,9 @@ export function IconTile({
     <span
       aria-hidden="true"
       style={{ backgroundColor: color }}
-      className={`inline-flex shrink-0 items-center justify-center border-ink text-ink dark:border-slate-50 ${s.box} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center border-ink dark:border-slate-50 ${DARK_TILES.has(color) ? 'text-white' : 'text-ink'} ${s.box} ${className}`}
     >
-      <Icon className={s.icon} strokeWidth={2.25} />
+      <Icon className={s.icon} strokeWidth={2.5} />
     </span>
   );
 }

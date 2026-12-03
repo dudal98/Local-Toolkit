@@ -47,7 +47,7 @@ export default function ChartMaker() {
         <Panel title="Aparência">
           <div className="space-y-3">
             <div>
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Tipo de gráfico</span>
+              <span className="nb-label mb-1 block">Tipo de gráfico</span>
               <ChipGroup
                 value={type}
                 onChange={setType}

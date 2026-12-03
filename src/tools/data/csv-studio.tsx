@@ -253,7 +253,7 @@ export default function CsvStudio() {
               <SelectField label="Delimitador de saída" value={outDelim} onChange={setOutDelim} options={DELIMS.filter((d): d is { id: Exclude<Delim, 'auto'>; label: string } => d.id !== 'auto')} />
             </div>
             <div className="mt-3">
-              <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Colunas a manter</span>
+              <span className="nb-label mb-1 block">Colunas a manter</span>
               <div className="flex flex-wrap gap-3">
                 {parsed.headers.map((h, i) => (
                   <CheckboxField key={i} label={h} checked={!hidden.includes(i)} onChange={(on) => setHidden((prev) => (on ? prev.filter((x) => x !== i) : [...prev, i]))} />
@@ -314,7 +314,7 @@ export default function CsvStudio() {
             </div>
             {op === 'merge' && (
               <div className="mt-3">
-                <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Colunas a juntar (na ordem do arquivo)</span>
+                <span className="nb-label mb-1 block">Colunas a juntar (na ordem do arquivo)</span>
                 <div className="flex flex-wrap gap-3">
                   {parsed.headers.map((h, i) => (
                     <CheckboxField key={i} label={h} checked={mergeCols.includes(i)} onChange={(on) => setMergeCols((prev) => (on ? [...prev, i] : prev.filter((x) => x !== i)))} />

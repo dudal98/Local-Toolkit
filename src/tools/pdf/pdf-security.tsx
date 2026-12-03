@@ -14,7 +14,7 @@ function PasswordInput({ label, value, onChange, autoComplete }: { label: string
   const [visible, setVisible] = useState(false);
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+      <span className="nb-label mb-1 block">{label}</span>
       <span className="flex gap-2">
         <input
           type={visible ? 'text' : 'password'}

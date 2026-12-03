@@ -82,7 +82,7 @@ export default function SocialLineBreak() {
       <Panel title="Texto estilizado (Unicode)">
         <div className="grid gap-3 sm:grid-cols-[1fr_200px]">
           <label className="block">
-            <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Texto</span>
+            <span className="nb-label mb-1 block">Texto</span>
             <input
               type="text"
               value={styleText}

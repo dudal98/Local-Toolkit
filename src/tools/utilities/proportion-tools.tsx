@@ -101,7 +101,7 @@ function RuleView() {
         <NumberField label="então C" value={c} onChange={setC} />
         <span className="pb-2 text-slate-500">→</span>
         <div>
-          <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">corresponde a X</span>
+          <span className="nb-label mb-1 block">corresponde a X</span>
           <div className="rounded-lg border border-ink bg-lime px-3 py-2 font-mono font-bold text-ink">{r.value !== null ? n(r.value) : '—'}</div>
         </div>
       </div>

@@ -6,9 +6,9 @@ import { takePendingFiles } from '../utils/drop-router';
 
 export function Panel({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`nb-card p-5 ${className}`}>
+    <div className={`nb-card p-6 ${className}`}>
       {title && (
-        <h2 className="mb-4 w-fit rounded-md border-2 border-ink bg-lime px-2 py-0.5 text-sm font-bold text-ink">{title}</h2>
+        <h2 className="nb-tag mb-4 w-fit">{title}</h2>
       )}
       {children}
     </div>
@@ -16,7 +16,7 @@ export function Panel({ title, children, className = '' }: { title?: string; chi
 }
 
 const inputClass =
-  'w-full rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-shadow focus:shadow-hard-sm dark:border-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-lime dark:focus:shadow-hard-lime';
+  'w-full min-w-0 rounded border-2 border-ink bg-white px-4 py-2.5 text-[15px] font-medium text-slate-900 outline-none focus:bg-paper dark:border-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900';
 
 export function TextField({
   label,
@@ -35,7 +35,7 @@ export function TextField({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+      <span className="nb-label mb-1 block">{label}</span>
       {multiline ? (
         <textarea
           value={value}
@@ -68,7 +68,7 @@ export function NumberField({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+      <span className="nb-label mb-1 block">{label}</span>
       <input
         type="number"
         value={Number.isFinite(value) ? value : ''}
@@ -101,7 +101,7 @@ export function RangeField({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 flex justify-between text-xs font-medium text-slate-700 dark:text-slate-300">
+      <span className="nb-label mb-1 flex justify-between">
         <span>{label}</span>
         <span className="tabular-nums text-slate-500">
           {value}
@@ -124,7 +124,7 @@ export function RangeField({
 export function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+      <span className="nb-label mb-1 block">{label}</span>
       <span className="flex items-center gap-2">
         <input
           type="color"
@@ -151,7 +151,7 @@ export function SelectField<T extends string>({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">{label}</span>
+      <span className="nb-label mb-1 block">{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value as T)} className={inputClass}>
         {options.map((o) => (
           <option key={o.id} value={o.id}>
@@ -191,7 +191,7 @@ export function ChipGroup<T extends string>({
           onClick={() => onChange(o.id)}
           className={`nb-btn rounded-lg px-3 py-1.5 text-xs ${
             value === o.id
-              ? 'bg-lime text-ink'
+              ? 'nb-on bg-lime text-ink'
               : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
           }`}
         >

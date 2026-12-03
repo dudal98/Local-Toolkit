@@ -101,7 +101,7 @@ export default function AspectRatioCalculator() {
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="grid items-end gap-3 sm:grid-cols-[1fr_auto_1fr]">
           <div>
-            <label htmlFor="ar-w" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="ar-w" className="nb-label mb-1 block">
               Largura (px)
             </label>
             <input
@@ -126,7 +126,7 @@ export default function AspectRatioCalculator() {
             }}
             className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium ${
               lockRatio
-                ? 'nb-btn bg-lime text-ink'
+                ? 'nb-btn nb-on bg-lime text-ink'
                 : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
             }`}
           >
@@ -135,7 +135,7 @@ export default function AspectRatioCalculator() {
           </button>
 
           <div>
-            <label htmlFor="ar-h" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            <label htmlFor="ar-h" className="nb-label mb-1 block">
               Altura (px)
             </label>
             <input

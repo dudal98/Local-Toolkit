@@ -54,4 +54,12 @@ export const SECURITY_TOOLS: ToolDefinition[] = [
     keywords: ['ssh', 'chave ssh', 'ssh-keygen', 'ed25519', 'rsa', 'openssh', 'github', 'authorized_keys', 'id_rsa'],
     component: lazy(() => import('../../tools/security/ssh-key-generator')),
   },
+  {
+    id: 'cert-inspector',
+    name: 'Inspetor de Certificados SSL / PEM',
+    description: 'Decodifique certificados X.509 (.pem/.crt) e CSRs localmente: emissor, titular, SANs, validade e impressão digital SHA-256.',
+    category: 'security',
+    keywords: ['ssl', 'tls', 'certificado', 'x509', 'pem', 'crt', 'csr', 'asn1', 'sha256', 'san'],
+    component: lazy(() => import('../../tools/security/cert-inspector')),
+  },
 ];

@@ -58,4 +58,12 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     keywords: ['px', 'rem', 'viewport', 'vw', 'grid', 'dpi', 'ppi', 'proporção áurea', 'espaçamento'],
     component: lazy(() => import('../../tools/design/design-calculators')),
   },
+  {
+    id: 'svg-optimizer',
+    name: 'Otimizador de SVG',
+    description: 'Reduza o tamanho de arquivos SVG removendo comentários, metadados de editores, grupos vazios e arredondando coordenadas.',
+    category: 'design',
+    keywords: ['svg', 'otimizar', 'minificar', 'svgo', 'comprimir', 'data uri', 'vetor'],
+    component: lazy(() => import('../../tools/design/svg-optimizer')),
+  },
 ];

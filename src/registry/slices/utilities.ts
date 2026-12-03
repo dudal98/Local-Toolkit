@@ -101,4 +101,28 @@ export const UTILITIES_TOOLS: ToolDefinition[] = [
     keywords: ['horas', 'banco de horas', 'ponto', 'jornada', 'somar horas', 'hora extra', 'hora de saída', 'horas decimais', 'calculadora de horas'],
     component: lazy(() => import('../../tools/utilities/hours-calculator')),
   },
+  {
+    id: 'pix-generator',
+    name: 'Gerador de Pix (Copia e Cola & QR)',
+    description: 'Crie códigos Pix Copia e Cola e QR Code estático (BR Code) com valor, descrição e txid, 100% offline.',
+    category: 'utilities',
+    keywords: ['pix', 'qr code', 'copia e cola', 'br code', 'emv', 'pagamento', 'crc16'],
+    component: lazy(() => import('../../tools/utilities/pix-generator')),
+  },
+  {
+    id: 'boleto-validator',
+    name: 'Leitor & Validador de Boleto',
+    description: 'Valide a linha digitável (47/48 dígitos) ou código de barras, confira valor e vencimento (pós-2025) e gere o código ITF-25 em SVG.',
+    category: 'utilities',
+    keywords: ['boleto', 'linha digitável', 'código de barras', 'febraban', 'vencimento', 'itf-25', 'arrecadação'],
+    component: lazy(() => import('../../tools/utilities/boleto-validator')),
+  },
+  {
+    id: 'br-docs-generator',
+    name: 'Gerador & Validador de Documentos BR',
+    description: 'Gere e valide CPF, CNPJ, PIS/NIT, CNS, RENAVAM, Placa Mercosul e números de cartão (Luhn) para desenvolvimento e testes.',
+    category: 'utilities',
+    keywords: ['cpf', 'cnpj', 'pis', 'cns', 'renavam', 'placa', 'mercosul', 'luhn', 'validador', 'qa'],
+    component: lazy(() => import('../../tools/utilities/br-docs-generator')),
+  },
 ];

@@ -53,13 +53,13 @@ export function Home({ onSelectTool }: HomeProps) {
       {/* Hero */}
       <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 rounded border-2 border-ink bg-lime px-3.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm">
+          <div className="inline-flex items-center gap-2 rounded border-2 border-ink bg-lime px-3.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
             <Lock className="h-3.5 w-3.5" />
             100% Client-Side · Funciona Offline
           </div>
           <h1 className="text-[clamp(40px,6vw,72px)]">
             Local{' '}
-            <span className="inline-block rounded border-2 border-ink bg-lime px-3 pb-1 pt-2 text-ink shadow-hard dark:border-slate-50 dark:shadow-hard-light">
+            <span className="inline-block rounded border-2 border-ink bg-lime px-3 pb-1 pt-2 text-ink shadow-hard dark:border-slate-100 dark:shadow-hard-light">
               Toolkit
             </span>
             <span className="mt-6 block text-2xl font-medium normal-case leading-snug tracking-normal text-slate-600 dark:text-slate-300 sm:text-3xl">
@@ -93,7 +93,7 @@ export function Home({ onSelectTool }: HomeProps) {
           { value: '0', label: 'uploads' },
           { value: '100%', label: 'offline' },
         ].map((s) => (
-          <div key={s.label} className="flex items-baseline gap-2 rounded border-2 border-ink bg-ink px-4 py-4 text-white shadow-hard dark:border-slate-50 dark:shadow-hard-light">
+          <div key={s.label} className="flex items-baseline gap-2 rounded border-2 border-ink bg-ink px-4 py-4 text-white shadow-hard dark:border-slate-100 dark:shadow-hard-light">
             <span className="text-4xl font-bold tabular-nums text-lime">{s.value}</span>
             <span className="text-xs font-bold uppercase tracking-[0.08em] text-white/80">{s.label}</span>
           </div>
@@ -183,7 +183,7 @@ function ToolCard({ tool, index, onSelect }: { tool: ToolDefinition; index: numb
         <ToolIcon id={tool.id} category={tool.category} size="lg" />
         <span className="flex items-center gap-2">
           <span className="font-mono text-xs font-bold tracking-[0.08em] text-slate-500 dark:text-slate-400">{String(index + 1).padStart(2, '0')}</span>
-          <span className="flex h-8 w-8 items-center justify-center rounded border-2 border-ink bg-white text-ink group-hover:bg-lime dark:border-slate-50 dark:bg-slate-800 dark:text-slate-50 dark:group-hover:text-ink">
+          <span className="flex h-8 w-8 items-center justify-center rounded border-2 border-ink bg-white text-ink group-hover:bg-lime dark:border-slate-100 dark:bg-slate-800 dark:text-slate-50 dark:group-hover:text-ink">
             <ArrowRight className="h-4 w-4" strokeWidth={3} />
           </span>
         </span>
@@ -201,14 +201,14 @@ function HeroArt() {
       <svg viewBox="0 0 400 400" className="h-full w-full text-ink dark:text-slate-100">
         <ellipse cx="200" cy="200" rx="170" ry="70" fill="none" stroke="currentColor" strokeWidth="2" transform="rotate(-25 200 200)" />
         <ellipse cx="200" cy="200" rx="150" ry="55" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="6 8" transform="rotate(20 200 200)" />
-        <circle cx="200" cy="200" r="92" fill="#B9FF66" stroke="#0A0A0A" strokeWidth="3" />
-        <rect x="160" y="190" width="80" height="62" rx="12" fill="#0A0A0A" />
-        <path d="M174 190v-18a26 26 0 0 1 52 0v18" fill="none" stroke="#0A0A0A" strokeWidth="10" strokeLinecap="round" />
+        <circle cx="200" cy="200" r="92" fill="#B9FF66" stroke="#0F0F0F" strokeWidth="3" />
+        <rect x="160" y="190" width="80" height="62" rx="12" fill="#0F0F0F" />
+        <path d="M174 190v-18a26 26 0 0 1 52 0v18" fill="none" stroke="#0F0F0F" strokeWidth="10" strokeLinecap="round" />
         <circle cx="200" cy="216" r="8" fill="#B9FF66" />
         <rect x="197" y="218" width="6" height="18" rx="3" fill="#B9FF66" />
         <path d="M70 70c2 18 7 27 16 31l20 3-20 3c-9 4-14 13-16 31-2-18-7-27-16-31l-20-3 20-3c9-4 14-13 16-31Z" fill="currentColor" />
-        <path d="M330 290c1.5 13 5 20 12 23l15 2-15 2c-7 3-10.5 10-12 23-1.5-13-5-20-12-23l-15-2 15-2c7-3 10.5-10 12-23Z" fill="#B9FF66" stroke="#0A0A0A" strokeWidth="2" />
-        <circle cx="338" cy="96" r="22" fill="#0A0A0A" />
+        <path d="M330 290c1.5 13 5 20 12 23l15 2-15 2c-7 3-10.5 10-12 23-1.5-13-5-20-12-23l-15-2 15-2c7-3 10.5-10 12-23Z" fill="#B9FF66" stroke="#0F0F0F" strokeWidth="2" />
+        <circle cx="338" cy="96" r="22" fill="#0F0F0F" />
         <path d="M329 96l6 6 12-12" fill="none" stroke="#B9FF66" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="62" cy="300" r="18" fill="none" stroke="currentColor" strokeWidth="2" />
         <circle cx="62" cy="300" r="6" fill="currentColor" />

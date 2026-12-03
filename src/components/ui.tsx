@@ -16,7 +16,7 @@ export function Panel({ title, children, className = '' }: { title?: string; chi
 }
 
 const inputClass =
-  'w-full min-w-0 rounded border-2 border-ink bg-white px-4 py-2.5 text-[15px] font-medium text-slate-900 outline-none focus:bg-paper dark:border-slate-50 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900';
+  'w-full min-w-0 rounded border-2 border-ink bg-white px-4 py-2.5 text-[15px] font-medium text-slate-900 outline-none focus:bg-paper dark:border-slate-100 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-900';
 
 export function TextField({
   label,

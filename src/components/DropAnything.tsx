@@ -123,7 +123,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
       }}
       onDrop={onDrop}
-      className={`relative overflow-hidden rounded border-2 border-ink p-6 shadow-[5px_5px_0_0_#0A0A0A] transition-colors sm:p-8 dark:border-lime dark:shadow-[5px_5px_0_0_#B9FF66] ${
+      className={`relative overflow-hidden rounded border-2 border-ink p-6 shadow-[5px_5px_0_0_#0F0F0F] transition-colors sm:p-8 dark:border-lime dark:shadow-[5px_5px_0_0_#B9FF66] ${
         dragging ? 'bg-lime-soft dark:bg-slate-800' : 'bg-lime dark:bg-slate-900'
       }`}
       style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(25,26,35,0.06) 0 2px, transparent 2px 14px)' }}
@@ -135,7 +135,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
         type="button"
         onClick={() => input.current?.click()}
         aria-label="Escolher arquivo"
-        className="mb-5 flex h-16 w-16 -rotate-3 items-center justify-center rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_0_#0A0A0A] transition-transform hover:rotate-0 dark:border-lime dark:bg-slate-950 dark:text-lime dark:shadow-[4px_4px_0_0_#B9FF66]"
+        className="mb-5 flex h-16 w-16 -rotate-3 items-center justify-center rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_0_#0F0F0F] transition-transform hover:rotate-0 dark:border-lime dark:bg-slate-950 dark:text-lime dark:shadow-[4px_4px_0_0_#B9FF66]"
       >
         <Plus className="h-8 w-8" />
       </button>
@@ -179,7 +179,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
       {note && <p className="mt-3 text-sm font-medium text-ink dark:text-amber-300">{note}</p>}
 
       {result && (
-        <div className="relative mt-6 rounded-2xl border-2 border-ink bg-white p-4 text-ink dark:border-slate-50 dark:bg-slate-950 dark:text-slate-100 shadow-hard-sm dark:shadow-hard-light-sm">
+        <div className="relative mt-6 rounded-2xl border-2 border-ink bg-white p-4 text-ink dark:border-slate-100 dark:bg-slate-950 dark:text-slate-100 shadow-hard-sm dark:shadow-hard-light-sm">
           <button type="button" aria-label="Limpar" onClick={() => setResult(null)} className="absolute right-3 top-3 rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800">
             <X className="h-4 w-4" />
           </button>

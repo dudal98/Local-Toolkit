@@ -73,7 +73,7 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
                 <button
                   type="button"
                   onClick={this.handleRetry}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-xs font-medium text-white hover:bg-ink-soft dark:bg-lime dark:text-ink"
+                  className="nb-btn inline-flex items-center gap-1.5 bg-lime px-3.5 py-2 text-xs text-ink"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Tentar novamente
@@ -81,7 +81,7 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
                 <button
                   type="button"
                   onClick={this.handleBackHome}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="nb-btn inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-xs text-ink hover:bg-lime dark:bg-slate-900 dark:text-slate-200 dark:hover:text-ink"
                 >
                   <HomeIcon className="h-3.5 w-3.5" />
                   Voltar para o início
@@ -149,7 +149,7 @@ export default function App() {
               {activeCategory ? (
                 <span
                   style={{ backgroundColor: CATEGORY_COLORS[activeCategory.id] }}
-                  className="rounded-lg border-2 border-ink px-2.5 py-0.5 text-[11px] font-bold text-ink dark:border-slate-50"
+                  className="rounded-lg border-2 border-ink px-2.5 py-0.5 text-[11px] font-bold text-ink dark:border-slate-100"
                 >
                   {activeCategory.label}
                 </span>

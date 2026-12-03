@@ -366,10 +366,10 @@ export default function TextRedactor() {
               return (
                 <label
                   key={m.id}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
+                  className={`nb-btn inline-flex cursor-pointer items-center gap-2 px-2.5 py-1.5 text-xs font-medium ${
                     checked
-                      ? 'border-indigo-200 bg-indigo-50/70 text-slate-800 dark:border-indigo-900/60 dark:bg-indigo-950/30 dark:text-slate-200'
-                      : 'border-slate-200 bg-slate-50 text-slate-400 line-through dark:border-slate-800 dark:bg-slate-950'
+                      ? 'bg-lime text-ink'
+                      : 'bg-white text-slate-500 line-through dark:bg-slate-900 dark:text-slate-400'
                   }`}
                 >
                   <input

@@ -391,9 +391,9 @@ export function toolIcon(id: string, category: ToolCategoryId): LucideIcon {
 }
 
 const SIZES = {
-  sm: { box: 'h-6 w-6 rounded-sm border-[2px] shadow-[2px_2px_0_0_#0A0A0A] dark:shadow-[2px_2px_0_0_#FFFEF0]', icon: 'h-3.5 w-3.5' },
-  md: { box: 'h-10 w-10 rounded border-[3px] shadow-[3px_3px_0_0_#0A0A0A] dark:shadow-[3px_3px_0_0_#FFFEF0]', icon: 'h-5 w-5' },
-  lg: { box: 'h-12 w-12 rounded border-[3px] shadow-[4px_4px_0_0_#0A0A0A] dark:shadow-[4px_4px_0_0_#FFFEF0]', icon: 'h-6 w-6' },
+  sm: { box: 'h-6 w-6 rounded-sm border-[2px] shadow-[2px_2px_0_0_#0F0F0F] dark:shadow-[2px_2px_0_0_#F7F4DC]', icon: 'h-3.5 w-3.5' },
+  md: { box: 'h-10 w-10 rounded border-[3px] shadow-[3px_3px_0_0_#0F0F0F] dark:shadow-[3px_3px_0_0_#F7F4DC]', icon: 'h-5 w-5' },
+  lg: { box: 'h-12 w-12 rounded border-[3px] shadow-[4px_4px_0_0_#0F0F0F] dark:shadow-[4px_4px_0_0_#F7F4DC]', icon: 'h-6 w-6' },
 } as const;
 
 export function IconTile({
@@ -412,7 +412,7 @@ export function IconTile({
     <span
       aria-hidden="true"
       style={{ backgroundColor: color }}
-      className={`inline-flex shrink-0 items-center justify-center border-ink dark:border-slate-50 ${DARK_TILES.has(color) ? 'text-white' : 'text-ink'} ${s.box} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center border-ink dark:border-slate-100 ${DARK_TILES.has(color) ? 'text-white' : 'text-ink'} ${s.box} ${className}`}
     >
       <Icon className={s.icon} strokeWidth={2.5} />
     </span>

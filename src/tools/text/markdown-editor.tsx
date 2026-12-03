@@ -158,7 +158,7 @@ export default function MarkdownEditor() {
                   title={label}
                   aria-label={label}
                   onClick={run}
-                  className="rounded p-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="nb-btn bg-white p-1.5 text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink"
                 >
                   <Icon className="h-4 w-4" />
                 </button>

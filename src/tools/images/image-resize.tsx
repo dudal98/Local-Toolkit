@@ -516,10 +516,10 @@ export default function ImageResize() {
                 aria-pressed={lockAspect}
                 onClick={() => setLockAspect((prev) => !prev)}
                 title={lockAspect ? 'Proporção travada' : 'Proporção livre'}
-                className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors ${
+                className={`nb-btn inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-3 text-xs ${
                   lockAspect
-                    ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:border-indigo-500 dark:bg-indigo-950/40 dark:text-indigo-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                    ? 'bg-lime text-ink'
+                    : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >
                 {lockAspect ? <Lock className="h-4 w-4" /> : <Unlock className="h-4 w-4" />}

@@ -8,7 +8,7 @@
 
 /*
  * NeoBrutalism Design System.
- * Regras fixas: borda 3px #0A0A0A, raio máximo 4px e sombra dura deslocada (sem desfoque).
+ * Regras fixas: borda 3px #0F0F0F, raio máximo 4px e sombra dura deslocada (sem desfoque).
  * Fundo papel #FFFEF0; destaque principal verde-limão #B9FF66.
  * As ferramentas usam a escala "indigo" como cor de destaque: no claro ela é o preto,
  * no escuro é o verde-limão.
@@ -20,12 +20,12 @@
     --accent-200: 211 255 163;
     --accent-300: 185 255 102;
     --accent-400: 143 209 63;
-    --accent-500: 10 10 10;
-    --accent-600: 10 10 10;
+    --accent-500: 15 15 15;
+    --accent-600: 15 15 15;
     --accent-700: 38 38 38;
-    --accent-800: 10 10 10;
-    --accent-900: 10 10 10;
-    --accent-950: 10 10 10;
+    --accent-800: 15 15 15;
+    --accent-900: 15 15 15;
+    --accent-950: 15 15 15;
     color-scheme: light;
   }
   .dark {
@@ -71,10 +71,10 @@
   }
   ::selection {
     background: #b9ff66;
-    color: #0a0a0a;
+    color: #0f0f0f;
   }
   :focus-visible {
-    outline: 3px solid #0a0a0a;
+    outline: 3px solid #0f0f0f;
     outline-offset: 4px;
   }
   .dark :focus-visible {
@@ -84,7 +84,7 @@
   input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):focus,
   select:focus,
   textarea:focus {
-    box-shadow: 4px 4px 0 0 #0a0a0a;
+    box-shadow: 4px 4px 0 0 #0f0f0f;
   }
   .dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']):focus,
   .dark select:focus,
@@ -94,7 +94,7 @@
   input[type='checkbox'],
   input[type='radio'],
   input[type='range'] {
-    accent-color: #0a0a0a;
+    accent-color: #0f0f0f;
   }
   .dark input[type='checkbox'],
   .dark input[type='radio'],
@@ -107,7 +107,7 @@
 .dark .bg-indigo-600,
 .dark .bg-indigo-500,
 .dark .hover\:bg-indigo-700:hover {
-  color: #0a0a0a;
+  color: #0f0f0f;
 }
 
 /*
@@ -118,37 +118,37 @@
 .border.border-slate-200,
 .border.border-slate-300 {
   border-width: 3px;
-  border-color: #0a0a0a;
+  border-color: #0f0f0f;
 }
 .dark .border.border-ink,
 .dark .border.border-slate-200,
 .dark .border.border-slate-300 {
-  border-color: #fffef0;
+  border-color: #f7f4dc;
 }
 /* Botões escuros das ferramentas: variante "Dark" com sombra dura e efeito de pressionar. */
 button.bg-indigo-600,
 a.bg-indigo-600,
 label.bg-indigo-600 {
-  border: 3px solid #0a0a0a;
+  border: 3px solid #0f0f0f;
   border-radius: 4px;
-  box-shadow: 5px 5px 0 0 #0a0a0a;
+  box-shadow: 5px 5px 0 0 #0f0f0f;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 .dark button.bg-indigo-600,
 .dark a.bg-indigo-600,
 .dark label.bg-indigo-600 {
-  border-color: #fffef0;
-  box-shadow: 5px 5px 0 0 #fffef0;
+  border-color: #f7f4dc;
+  box-shadow: 5px 5px 0 0 #f7f4dc;
 }
 
 @layer components {
   /* Selo de título: verde, borda 3px e sombra curta (estilo "hero badge"). */
   .pz-tag {
-    @apply inline-block rounded border-2 border-ink bg-lime px-3 py-1 text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm;
+    @apply inline-block rounded border-2 border-ink bg-lime px-3 py-1 text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm;
   }
   .pz-card {
-    @apply rounded border-2 border-ink shadow-hard dark:border-slate-50 dark:shadow-hard-light;
+    @apply rounded border-2 border-ink shadow-hard dark:border-slate-100 dark:shadow-hard-light;
   }
   /* Etiqueta de seção: texto branco sobre pílula preta, caixa alta espaçada. */
   .nb-tag {
@@ -160,21 +160,33 @@ label.bg-indigo-600 {
   }
   /* Card padrão: superfície branca, borda 3px, sombra 5px. */
   .nb-card {
-    @apply rounded border-2 border-ink bg-white shadow-hard dark:border-slate-50 dark:bg-slate-900 dark:shadow-hard-light;
+    @apply rounded border-2 border-ink bg-white shadow-hard dark:border-slate-100 dark:bg-slate-900 dark:shadow-hard-light;
   }
   /* Botão com efeito físico de pressionar. */
   .nb-btn {
-    @apply rounded border-2 border-ink font-bold tracking-[0.02em] shadow-hard dark:border-slate-50 dark:shadow-hard-light;
+    @apply rounded border-2 border-ink font-bold tracking-[0.02em] shadow-hard dark:border-slate-100 dark:shadow-hard-light;
   }
 }
 
 /*
- * Estado ativo/selecionado: além do verde, o botão fica "afundado" (sem sombra),
- * para o estado não depender só da cor.
+ * Botões com contorno (ícones, ações secundárias) também levam sombra dura.
+ * Selecionado ou não, todo botão mantém a sombra; o estado ativo muda só o fundo.
  */
-.nb-btn.nb-on {
-  transform: translate(5px, 5px);
-  box-shadow: 0 0 0 0 #0a0a0a !important;
+button.border.border-ink,
+button.border.border-slate-200,
+button.border.border-slate-300,
+label.border.border-ink,
+label.border.border-slate-200,
+label.border.border-slate-300 {
+  box-shadow: 3px 3px 0 0 #0f0f0f;
+}
+.dark button.border.border-ink,
+.dark button.border.border-slate-200,
+.dark button.border.border-slate-300,
+.dark label.border.border-ink,
+.dark label.border.border-slate-200,
+.dark label.border.border-slate-300 {
+  box-shadow: 3px 3px 0 0 #f7f4dc;
 }
 
 /* Movimento só em dispositivos com ponteiro e sem preferência por movimento reduzido. */
@@ -189,23 +201,23 @@ label.bg-indigo-600 {
       background-color 0.1s ease;
   }
   /* Botões: no hover já começam a afundar... */
-  .nb-btn:not(:disabled):not(.nb-on):hover,
+  .nb-btn:not(:disabled):hover,
   button.bg-indigo-600:not(:disabled):hover,
   label.bg-indigo-600:hover {
     transform: translate(2px, 2px);
-    box-shadow: 3px 3px 0 0 #0a0a0a;
+    box-shadow: 3px 3px 0 0 #0f0f0f;
   }
-  .dark .nb-btn:not(:disabled):not(.nb-on):hover,
+  .dark .nb-btn:not(:disabled):hover,
   .dark button.bg-indigo-600:not(:disabled):hover,
   .dark label.bg-indigo-600:hover {
-    box-shadow: 3px 3px 0 0 #fffef0;
+    box-shadow: 3px 3px 0 0 #f7f4dc;
   }
   /* ...e no clique ficam totalmente pressionados. */
   .nb-btn:not(:disabled):active,
   button.bg-indigo-600:not(:disabled):active,
   label.bg-indigo-600:active {
     transform: translate(5px, 5px);
-    box-shadow: 0 0 0 0 #0a0a0a;
+    box-shadow: 0 0 0 0 #0f0f0f;
   }
   /* Cards fazem o oposto: sobem para a esquerda e a sombra cresce. */
   .nb-press {
@@ -215,9 +227,9 @@ label.bg-indigo-600 {
   }
   .nb-press:hover {
     transform: translate(-3px, -3px);
-    box-shadow: 8px 8px 0 0 #0a0a0a;
+    box-shadow: 8px 8px 0 0 #0f0f0f;
   }
   .dark .nb-press:hover {
-    box-shadow: 8px 8px 0 0 #fffef0;
+    box-shadow: 8px 8px 0 0 #f7f4dc;
   }
 }

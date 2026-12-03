@@ -60,7 +60,7 @@ export function DropZone({
           : 'border-ink bg-white hover:bg-lime/20 dark:border-slate-400 dark:bg-slate-900 dark:hover:border-lime'
       }`}
     >
-      <span className="mb-3 flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm">
+      <span className="mb-3 flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
         <Upload className="h-6 w-6" strokeWidth={2.25} />
       </span>
       <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{label}</p>

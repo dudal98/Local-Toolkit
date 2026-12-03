@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../registry/tools';
+import { VersionBadge } from './VersionBadge';
 import type { ToolCategoryId } from '../registry/types';
 
 interface LayoutProps {
@@ -134,6 +135,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             <BrandMark />
             <span>Local Toolkit</span>
           </button>
+          <VersionBadge className="mr-auto ml-2" />
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
@@ -264,6 +266,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               Processamento exclusivamente no navegador · Sem servidor ou telemetria
             </span>
             <span className="text-sm font-medium sm:hidden">Local Toolkit</span>
+            <VersionBadge className="lg:hidden" />
           </div>
           <button
             type="button"

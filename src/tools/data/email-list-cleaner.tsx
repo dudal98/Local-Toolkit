@@ -22,7 +22,8 @@ export default function EmailListCleaner() {
     [raw, fixTypos, excludeText, excludeNumericLocal],
   );
   const cleanText = report.uniqueValid.join('\n');
-  const cleanCsv = ['email,tipo', ...report.items.filter((i) => i.valid && !i.duplicate).map((i) => `${i.normalized},${i.isFreeProvider ? 'gratuito' : 'corporativo'}`)].join('\n');
+  // CSV só com a coluna de e-mail (a classificação corporativo/gratuito fica apenas na tela).
+  const cleanCsv = ['email', ...report.uniqueValid].join('\n');
 
   const addExcludeDomain = (domain: string) => {
     const tag = `@${domain}`;

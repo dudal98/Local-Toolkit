@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Clock } from 'lucide-react';
-import { ActionButton, CopyButton, ErrorNote, Panel, SelectField, TextField } from '../../components/ui';
+import { ActionButton, ChipGroup, CopyButton, ErrorNote, Panel, SelectField, TextField } from '../../components/ui';
+import { AddDaysPanel, BusinessDaysPanel, DateDiffPanel, DurationPanel, WorldClockPanel } from './date-calculators';
 import { COMMON_TIME_ZONES, formatTimestamp, parseTimestampInput, type TimestampUnit } from '../../utils/dev-tools';
 
 type UnitChoice = 'auto' | TimestampUnit;
@@ -14,7 +15,7 @@ const UNIT_LABEL: Record<string, string> = {
   date: 'data',
 };
 
-export default function TimestampConverter() {
+function TimestampView() {
   const [input, setInput] = useState('1700000000');
   const [unit, setUnit] = useState<UnitChoice>('auto');
   const [zone, setZone] = useState('America/Sao_Paulo');
@@ -123,6 +124,34 @@ export default function TimestampConverter() {
           </div>
         )}
       </Panel>
+    </div>
+  );
+}
+
+type View = 'timestamp' | 'diff' | 'add' | 'business' | 'world' | 'duration';
+
+export default function TimestampConverter() {
+  const [view, setView] = useState<View>('timestamp');
+  return (
+    <div className="space-y-4">
+      <ChipGroup
+        value={view}
+        onChange={setView}
+        options={[
+          { id: 'timestamp', label: 'Timestamp Unix' },
+          { id: 'diff', label: 'Diferença entre datas' },
+          { id: 'add', label: 'Somar dias' },
+          { id: 'business', label: 'Dias úteis e feriados' },
+          { id: 'world', label: 'Relógio mundial' },
+          { id: 'duration', label: 'Duração' },
+        ]}
+      />
+      {view === 'timestamp' && <TimestampView />}
+      {view === 'diff' && <DateDiffPanel />}
+      {view === 'add' && <AddDaysPanel />}
+      {view === 'business' && <BusinessDaysPanel />}
+      {view === 'world' && <WorldClockPanel />}
+      {view === 'duration' && <DurationPanel />}
     </div>
   );
 }

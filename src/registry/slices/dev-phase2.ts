@@ -37,9 +37,9 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'timestamp-converter',
     name: 'Conversor de Timestamp Unix',
-    description: 'Converta epoch em segundos, ms, µs ou ns para datas ISO, fusos horários e de volta.',
+    description: 'Converta timestamps Unix e calcule diferença entre datas, dias úteis com feriados, somar dias, duração e relógio mundial.',
     category: 'dev',
-    keywords: ["timestamp", "unix", "epoch", "data", "iso 8601", "fuso horário"],
+    keywords: ["timestamp", "unix", "epoch", "data", "iso 8601", "fuso horário", "diferença entre datas", "dias úteis", "feriados", "somar dias", "duração", "relógio mundial"],
     component: lazy(() => import('../../tools/dev/timestamp-converter')),
   },
   {

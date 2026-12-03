@@ -6,18 +6,18 @@ export const BUSINESS_TOOLS: ToolDefinition[] = [
     id: 'business-pdf-generator',
     name: 'Gerador de Documentos PDF (Fatura & Recibo)',
     description:
-      'Gere faturas, recibos, orçamentos, romaneios e relatórios de despesas em PDF A4 offline.',
+      'Gere faturas, recibos, orçamentos, pedidos de compra, faturas proforma, notas de crédito, faturas por horas, romaneios e relatórios de despesas em PDF.',
     category: 'business',
-    keywords: ['fatura', 'invoice', 'recibo', 'orcamento', 'romaneio', 'despesas', 'pdf'],
+    keywords: ['fatura', 'invoice', 'recibo', 'orcamento', 'pedido de compra', 'proforma', 'nota de crédito', 'horas', 'romaneio', 'despesas', 'pdf'],
     component: lazy(() => import('../../tools/business/business-pdf-generator')),
   },
   {
     id: 'margin-markup-calculator',
     name: 'Calculadora de Margem, Markup & Negócios',
     description:
-      'Calcule margem de lucro, markup, ponto de equilíbrio, projeção de receita, comissão e salário.',
+      'Calcule margem de lucro, markup, ponto de equilíbrio, projeção de receita, comissão, salário e métricas de marketing (ROAS, CTR, CPC, CPM).',
     category: 'business',
-    keywords: ['margem', 'markup', 'lucro', 'comissao', 'salario', 'receita', 'breakeven'],
+    keywords: ['margem', 'markup', 'lucro', 'comissao', 'salario', 'receita', 'breakeven', 'roas', 'roi', 'ctr', 'cpc', 'cpm', 'conversão', 'marketing'],
     component: lazy(() => import('../../tools/business/margin-markup-calculator')),
   },
 ];

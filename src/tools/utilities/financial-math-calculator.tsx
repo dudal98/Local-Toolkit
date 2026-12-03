@@ -9,8 +9,9 @@ import {
   percentOf,
   whatPercentOf,
 } from '../../utils/utilities';
+import { CagrPanel, DiscountTaxPanel, InflationPanel, LoanPanel, SavingsGoalPanel, SimpleInterestPanel, WeightedPercentilePanel } from './finance-extra-panels';
 
-type FinTab = 'compound' | 'rule72' | 'percentage' | 'stats' | 'breakeven';
+type FinTab = 'compound' | 'simple' | 'loan' | 'inflation' | 'savings' | 'cagr' | 'rule72' | 'percentage' | 'discount' | 'stats' | 'weighted' | 'breakeven';
 
 const BRL = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
@@ -81,9 +82,16 @@ export default function FinancialMathCalculator() {
         >
           {[
             { id: 'compound', label: 'Juros Compostos' },
+            { id: 'simple', label: 'Juros Simples' },
+            { id: 'loan', label: 'Financiamento (Price/SAC)' },
+            { id: 'inflation', label: 'Inflação' },
+            { id: 'savings', label: 'Meta de Poupança' },
+            { id: 'cagr', label: 'CAGR' },
             { id: 'rule72', label: 'Regra dos 72' },
             { id: 'percentage', label: 'Porcentagem & Delta' },
+            { id: 'discount', label: 'Desconto & Impostos' },
             { id: 'stats', label: 'Estatística Descritiva' },
+            { id: 'weighted', label: 'Média Ponderada & Percentil' },
             { id: 'breakeven', label: 'Ponto de Equilíbrio' },
           ].map((t) => (
             <button
@@ -468,6 +476,14 @@ export default function FinancialMathCalculator() {
           )}
         </div>
       )}
+
+      {tab === 'simple' && <SimpleInterestPanel />}
+      {tab === 'loan' && <LoanPanel />}
+      {tab === 'inflation' && <InflationPanel />}
+      {tab === 'savings' && <SavingsGoalPanel />}
+      {tab === 'cagr' && <CagrPanel />}
+      {tab === 'discount' && <DiscountTaxPanel />}
+      {tab === 'weighted' && <WeightedPercentilePanel />}
     </div>
   );
 }

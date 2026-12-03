@@ -9,7 +9,11 @@ export type BusinessTemplateId =
   | 'receipt'
   | 'quote'
   | 'packing-slip'
-  | 'expense-report';
+  | 'expense-report'
+  | 'purchase-order'
+  | 'proforma'
+  | 'credit-note'
+  | 'hourly-invoice';
 
 export type BusinessCurrency = 'BRL' | 'USD' | 'EUR';
 export type DiscountMode = 'percent' | 'fixed';
@@ -58,7 +62,44 @@ export const BUSINESS_TEMPLATES: ReadonlyArray<{
   { id: 'quote', title: 'Orçamento', pdfHeading: 'ORÇAMENTO', description: 'Proposta comercial com validade e valores detalhados.' },
   { id: 'packing-slip', title: 'Romaneio (Packing Slip)', pdfHeading: 'ROMANEIO DE ENVIO', description: 'Lista de conferência de volumes e quantidades expedidas.' },
   { id: 'expense-report', title: 'Relatório de Despesas', pdfHeading: 'RELATÓRIO DE DESPESAS', description: 'Prestação de contas e reembolsos corporativos.' },
+  { id: 'purchase-order', title: 'Pedido de Compra', pdfHeading: 'PEDIDO DE COMPRA', description: 'Pedido formal a um fornecedor, com itens, valores e prazo de entrega.' },
+  { id: 'proforma', title: 'Fatura Proforma', pdfHeading: 'FATURA PROFORMA', description: 'Prévia da cobrança antes da venda, sem valor fiscal.' },
+  { id: 'credit-note', title: 'Nota de Crédito', pdfHeading: 'NOTA DE CRÉDITO', description: 'Crédito ou devolução de valores já cobrados ao cliente.' },
+  { id: 'hourly-invoice', title: 'Fatura por Horas', pdfHeading: 'FATURA DE SERVIÇOS', description: 'Cobrança de serviços por horas trabalhadas e valor da hora.' },
 ];
+
+export interface BusinessTemplateLabels {
+  /** Rótulo da segunda data (vencimento, validade, entrega...). */
+  dueLabel: string;
+  /** Título do bloco da outra parte. */
+  partyLabel: string;
+  qtyLabel: string;
+  unitLabel: string;
+  totalLabel: string;
+  /** Frase fixa impressa antes das observações, quando houver. */
+  legalNote?: string;
+}
+
+/** Textos que mudam conforme o modelo, usados no PDF e na tela. */
+export function businessTemplateLabels(id: BusinessTemplateId): BusinessTemplateLabels {
+  const base: BusinessTemplateLabels = { dueLabel: 'Vencimento', partyLabel: 'DESTINATÁRIO / CLIENTE', qtyLabel: 'QTD.', unitLabel: 'UNITÁRIO', totalLabel: 'TOTAL:' };
+  switch (id) {
+    case 'quote':
+      return { ...base, dueLabel: 'Validade' };
+    case 'expense-report':
+      return { ...base, partyLabel: 'COLABORADOR / CENTRO DE CUSTO' };
+    case 'purchase-order':
+      return { ...base, dueLabel: 'Entrega até', partyLabel: 'FORNECEDOR', totalLabel: 'TOTAL DO PEDIDO:' };
+    case 'proforma':
+      return { ...base, dueLabel: 'Validade', legalNote: 'Documento proforma, sem valor fiscal. A cobrança definitiva será emitida após a confirmação.' };
+    case 'credit-note':
+      return { ...base, dueLabel: 'Fatura de origem', partyLabel: 'CREDITADO A', totalLabel: 'TOTAL CREDITADO:' };
+    case 'hourly-invoice':
+      return { ...base, qtyLabel: 'HORAS', unitLabel: 'VALOR/HORA' };
+    default:
+      return base;
+  }
+}
 
 export function formatBusinessCurrency(amount: number, currency: BusinessCurrency): string {
   const safe = Number.isFinite(amount) ? amount : 0;
@@ -241,6 +282,7 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
   const templateMeta =
     BUSINESS_TEMPLATES.find((t) => t.id === input.template) ?? BUSINESS_TEMPLATES[0]!;
   const isPackingSlip = input.template === 'packing-slip';
+  const labels = businessTemplateLabels(input.template);
   const totals = computeBusinessTotals(
     input.items,
     input.discountMode,
@@ -330,7 +372,7 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
   );
   if (input.dueDate) {
     drawRightText(
-      `${input.template === 'quote' ? 'Validade' : 'Vencimento'}: ${input.dueDate}`,
+      `${labels.dueLabel}: ${input.dueDate}`,
       pageWidth - marginX,
       cursorY - 43,
       9,
@@ -350,7 +392,7 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
 
   // Recipient block
   drawText(
-    input.template === 'expense-report' ? 'COLABORADOR / CENTRO DE CUSTO' : 'DESTINATÁRIO / CLIENTE',
+    labels.partyLabel,
     marginX,
     cursorY,
     8,
@@ -381,10 +423,10 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
     const textY = cursorY - 10;
     drawText('DESCRIÇÃO', marginX + 8, textY, 8.5, fontBold, muted);
     if (isPackingSlip) {
-      drawRightText('QTD.', pageWidth - marginX - 8, textY, 8.5, fontBold, muted);
+      drawRightText(labels.qtyLabel, pageWidth - marginX - 8, textY, 8.5, fontBold, muted);
     } else {
-      drawRightText('QTD.', marginX + contentWidth - 190, textY, 8.5, fontBold, muted);
-      drawRightText('UNITÁRIO', marginX + contentWidth - 95, textY, 8.5, fontBold, muted);
+      drawRightText(labels.qtyLabel, marginX + contentWidth - 190, textY, 8.5, fontBold, muted);
+      drawRightText(labels.unitLabel, marginX + contentWidth - 95, textY, 8.5, fontBold, muted);
       drawRightText('SUBTOTAL', pageWidth - marginX - 8, textY, 8.5, fontBold, muted);
     }
     cursorY -= 26;
@@ -497,14 +539,15 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
       borderColor: primary,
       borderWidth: 0.8,
     });
-    drawText('TOTAL:', labelX, cursorY + 2, 10.5, fontBold, primary);
+    drawText(labels.totalLabel, labelX, cursorY + 2, 10.5, fontBold, primary);
     drawRightText(formatBusinessCurrency(totals.total, input.currency), valX, cursorY + 2, 11, fontBold, primary);
     cursorY -= 26;
   }
 
   // Notes
-  if (input.notes && input.notes.trim().length > 0) {
-    const noteLines = wrapPdfLines(input.notes, contentWidth - 16, fontRegular, 9);
+  const notesText = [labels.legalNote, input.notes?.trim()].filter(Boolean).join('\n');
+  if (notesText.length > 0) {
+    const noteLines = wrapPdfLines(notesText, contentWidth - 16, fontRegular, 9);
     ensureSpace(noteLines.length * 12 + 30, false);
     cursorY -= 8;
     drawText('OBSERVAÇÕES', marginX, cursorY, 8.5, fontBold, muted);

@@ -24,9 +24,9 @@ export const UTILITIES_TOOLS: ToolDefinition[] = [
     id: 'financial-math-calculator',
     name: 'Calculadoras Financeiras & Estatística',
     description:
-      'Juros compostos, Regra dos 72, porcentagem/delta, estatística descritiva e ponto de equilíbrio.',
+      'Juros simples e compostos, financiamento Price e SAC, inflação, meta de poupança, CAGR, desconto e impostos, percentil, média ponderada e ponto de equilíbrio.',
     category: 'utilities',
-    keywords: ['juros', 'compostos', 'regra 72', 'porcentagem', 'estatistica', 'media', 'mediana'],
+    keywords: ['juros', 'compostos', 'juros simples', 'financiamento', 'price', 'sac', 'amortização', 'inflação', 'poupança', 'cagr', 'desconto', 'imposto', 'percentil', 'média ponderada', 'regra 72', 'porcentagem', 'estatistica', 'media', 'mediana'],
     component: lazy(() => import('../../tools/utilities/financial-math-calculator')),
   },
 ];

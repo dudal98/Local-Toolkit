@@ -10,8 +10,9 @@ import {
   type SalaryPeriod,
 } from '../../utils/business';
 import { calculateBreakEven } from '../../utils/utilities';
+import MarketingMetricsPanel from './marketing-metrics-panel';
 
-type BizCalcTab = 'margin' | 'breakeven' | 'revenue' | 'commission' | 'salary';
+type BizCalcTab = 'margin' | 'breakeven' | 'revenue' | 'commission' | 'salary' | 'marketing';
 
 const BRL = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
@@ -111,6 +112,7 @@ export default function MarginMarkupCalculator() {
             { id: 'revenue', label: 'Projeção de Receita' },
             { id: 'commission', label: 'Comissão (Fixa/Escalonada)' },
             { id: 'salary', label: 'Conversor de Salário' },
+            { id: 'marketing', label: 'Marketing (ROAS, CTR, CPC)' },
           ].map((t) => (
             <button
               key={t.id}
@@ -429,6 +431,8 @@ export default function MarginMarkupCalculator() {
           )}
         </div>
       )}
+
+      {tab === 'marketing' && <MarketingMetricsPanel />}
     </div>
   );
 }

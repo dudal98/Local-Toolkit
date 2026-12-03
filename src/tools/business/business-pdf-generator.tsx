@@ -2,6 +2,7 @@ import { useMemo, useState, type ChangeEvent } from 'react';
 import { AlertCircle, Download, FileText, Plus, Trash2, Upload } from 'lucide-react';
 import {
   BUSINESS_TEMPLATES,
+  businessTemplateLabels,
   computeBusinessTotals,
   formatBusinessCurrency,
   generateBusinessPdf,
@@ -98,6 +99,9 @@ export default function BusinessPdfGenerator() {
   };
 
   const isPackingSlip = template === 'packing-slip';
+  const labels = businessTemplateLabels(template);
+  const qtyName = labels.qtyLabel === 'HORAS' ? 'Horas' : 'Quantidade';
+  const unitName = labels.unitLabel === 'VALOR/HORA' ? 'Valor da hora' : 'Valor unitário';
 
   return (
     <div className="space-y-4">
@@ -128,7 +132,7 @@ export default function BusinessPdfGenerator() {
           </div>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {BUSINESS_TEMPLATES.map((tpl) => (
             <button
               key={tpl.id}
@@ -252,7 +256,7 @@ export default function BusinessPdfGenerator() {
             </div>
             <div>
               <label htmlFor="biz-due" className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">
-                {template === 'quote' ? 'Validade' : 'Vencimento'}
+                {labels.dueLabel}
               </label>
               <input
                 id="biz-due"
@@ -296,7 +300,7 @@ export default function BusinessPdfGenerator() {
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-            Itens do Documento ({items.length})
+            {template === 'hourly-invoice' ? 'Serviços e horas' : 'Itens do Documento'} ({items.length})
           </h2>
           <button
             type="button"
@@ -323,7 +327,8 @@ export default function BusinessPdfGenerator() {
               />
               <input
                 type="number"
-                aria-label="Quantidade"
+                aria-label={qtyName}
+                placeholder={qtyName}
                 min={0}
                 step="any"
                 value={item.quantity}
@@ -334,7 +339,8 @@ export default function BusinessPdfGenerator() {
                 <>
                   <input
                     type="number"
-                    aria-label="Valor unitário"
+                    aria-label={unitName}
+                    placeholder={unitName}
                     min={0}
                     step="0.01"
                     value={item.unitPrice}

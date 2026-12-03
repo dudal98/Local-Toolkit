@@ -204,9 +204,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     id: 'qr-generator',
     name: 'Gerador de QR Code',
-    description: 'Crie QR Codes offline e baixe em SVG ou PNG.',
+    description: 'Crie QR Codes (texto, Wi-Fi, contato) e códigos de barras EAN-13, UPC-A e Code 128 em SVG ou PNG.',
     category: 'dev',
-    keywords: ['qrcode', 'qr', 'svg', 'png'],
+    keywords: ['qrcode', 'qr', 'svg', 'png', 'wifi', 'vcard', 'contato', 'código de barras', 'ean-13', 'upc', 'code 128'],
     component: lazy(() => import('../tools/dev/qr-generator')),
   },
   {

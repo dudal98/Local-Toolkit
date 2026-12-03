@@ -22,6 +22,9 @@ import {
   type QrErrorCorrectionLevel,
 } from '../../utils/dev';
 import { downloadBlob } from '../../utils/file';
+import { ChipGroup } from '../../components/ui';
+import BarcodeView from './barcode-view';
+import QrPresetForms from './qr-presets';
 
 const ECL_LABELS: Record<QrErrorCorrectionLevel, string> = {
   L: 'L (7%)',
@@ -42,7 +45,7 @@ function dataUrlToBlob(dataUrl: string): Blob {
   return new Blob([bytes], { type: mime });
 }
 
-export default function QrGenerator() {
+function QrView() {
   const [text, setText] = useState('https://exemplo.com.br');
   const [ecl, setEcl] = useState<QrErrorCorrectionLevel>(DEFAULT_QR_OPTIONS.errorCorrectionLevel);
   const [size, setSize] = useState<number>(DEFAULT_QR_OPTIONS.width);
@@ -238,6 +241,8 @@ export default function QrGenerator() {
             </button>
           </div>
         </div>
+
+        <QrPresetForms onText={setText} />
 
         {/* Correção de erro */}
         <div className="space-y-2">
@@ -499,6 +504,23 @@ export default function QrGenerator() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+export default function QrGenerator() {
+  const [mode, setMode] = useState<'qr' | 'barcode'>('qr');
+  return (
+    <div className="space-y-4">
+      <ChipGroup
+        value={mode}
+        onChange={setMode}
+        options={[
+          { id: 'qr', label: 'QR Code' },
+          { id: 'barcode', label: 'Código de barras (EAN-13, UPC-A, Code 128)' },
+        ]}
+      />
+      {mode === 'qr' ? <QrView /> : <BarcodeView />}
     </div>
   );
 }

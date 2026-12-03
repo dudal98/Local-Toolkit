@@ -5,9 +5,9 @@ export const DATA_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'csv-studio',
     name: 'CSV Studio',
-    description: 'Visualize, analise colunas, remova duplicados e linhas vazias, ordene e exporte CSV.',
+    description: 'Visualize, analise, limpe, valide, filtre, divida e junte colunas, gere SQL, tabelas Markdown e gráficos a partir de CSV.',
     category: 'data',
-    keywords: ["csv", "planilha", "limpar", "duplicados", "analisar", "colunas", "excel"],
+    keywords: ["csv", "planilha", "limpar", "duplicados", "analisar", "colunas", "excel", "validar", "filtrar", "dividir coluna", "juntar colunas", "sql", "insert", "markdown", "gráfico", "chart"],
     component: lazy(() => import('../../tools/data/csv-studio')),
   },
   {
@@ -21,9 +21,9 @@ export const DATA_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'json-studio',
     name: 'JSON Studio',
-    description: 'Formate e valide JSON, gere JSON Schema, compare dois JSON e consulte caminhos.',
+    description: 'Formate e valide JSON, gere JSON Schema, TypeScript e SQL, compare, consulte caminhos, achate e escape strings.',
     category: 'data',
-    keywords: ["json", "schema", "diff", "comparar", "formatar", "validar", "jsonpath"],
+    keywords: ["json", "schema", "diff", "comparar", "formatar", "validar", "jsonpath", "flatten", "achatar", "escape", "typescript", "interface", "sql", "insert"],
     component: lazy(() => import('../../tools/data/json-studio')),
   },
   {

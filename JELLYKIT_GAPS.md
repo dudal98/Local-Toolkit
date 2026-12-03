@@ -43,7 +43,7 @@ A diferença de contagem é sobretudo de **granularidade**: o Jellykit publica u
 
 ### Onda 3A: ampliar ferramentas existentes (sem dependências novas)
 
-> **Progresso:** bloco 3A-1 concluído em 02/12/2026: `text-transforms` (linhas, localizar e substituir, extrair, repetições, path/case), `social-line-break` (cursiva, bolhas, versalete, tachado, sublinhado, de cabeça para baixo e texto fancy → simples) e a ferramenta nova `encoders` (entidades HTML, hex/binário/octal/decimal, Base32, ROT13/ROT47, Morse, pontos de código Unicode, bases numéricas). Próximo: 3A-2 (`json-studio` / `csv-studio`).
+> **Progresso:** bloco 3A-1 concluído em 02/12/2026: `text-transforms` (linhas, localizar e substituir, extrair, repetições, path/case), `social-line-break` (cursiva, bolhas, versalete, tachado, sublinhado, de cabeça para baixo e texto fancy → simples) e a ferramenta nova `encoders` (entidades HTML, hex/binário/octal/decimal, Base32, ROT13/ROT47, Morse, pontos de código Unicode, bases numéricas). Bloco 3A-2 concluído em 02/12/2026: `json-studio` (achatar/desachatar, escapar string, JSON → TypeScript, JSON → SQL) e `csv-studio` (dividir, juntar e filtrar colunas, validar, Markdown e texto alinhado, CSV → SQL, gráfico SVG). Próximo: 3A-3 (filtros de imagem e mockups).
 
 Ganho alto com pouco código, reaproveitando a interface e os utilitários atuais.
 

@@ -22,7 +22,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'pdf',
     label: 'PDFs',
-    description: 'Juntar, dividir, converter, organizar, comprimir e proteger PDFs localmente.',
+    description: 'Juntar, dividir, converter, comprimir e proteger; ler, assinar, numerar, comparar e inspecionar PDFs.',
   },
   {
     id: 'media',

@@ -154,4 +154,20 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['ler qr code', 'leitor', 'scanner', 'qr reader', 'código de barras', 'pix', 'wifi', 'câmera', 'decodificar'],
     component: lazy(() => import('../../tools/dev/qr-reader')),
   },
+  {
+    id: 'web-playground',
+    name: 'Editor HTML, CSS & JS ao Vivo',
+    description: 'Escreva HTML, CSS e JavaScript e veja o resultado na hora, com console, modelos e prévia de celular, isolado e sem internet.',
+    category: 'dev',
+    keywords: ['playground', 'editor html', 'css', 'javascript', 'codepen', 'ao vivo', 'prévia', 'live preview', 'sandbox'],
+    component: lazy(() => import('../../tools/dev/web-playground')),
+  },
+  {
+    id: 'js-console',
+    name: 'Console JavaScript',
+    description: 'Rode trechos de JavaScript com await e veja a saída do console formatada, num ambiente isolado.',
+    category: 'dev',
+    keywords: ['javascript', 'console', 'executar código', 'repl', 'js', 'node', 'testar código', 'sandbox'],
+    component: lazy(() => import('../../tools/dev/js-console')),
+  },
 ];

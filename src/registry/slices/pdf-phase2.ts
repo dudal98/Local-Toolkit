@@ -146,4 +146,12 @@ export const PDF_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['pdf para html', 'pdf para markdown', 'converter', 'extrair texto', 'md', 'html', 'pdf'],
     component: lazy(() => import('../../tools/pdf/pdf-to-html')),
   },
+  {
+    id: 'html-to-pdf',
+    name: 'HTML para PDF',
+    description: 'Transforme HTML (colado ou em arquivo, com imagens e CSS) em PDF com tamanho de papel, orientação e margens.',
+    category: 'pdf',
+    keywords: ['html para pdf', 'converter html', 'imprimir', 'salvar como pdf', 'página web', 'relatório', 'pdf'],
+    component: lazy(() => import('../../tools/pdf/html-to-pdf')),
+  },
 ];

@@ -19,6 +19,7 @@
     "dompurify": "^3.5.1",
     "gifenc": "^1.0.3",
     "js-yaml": "^4.1.0",
+    "jsqr": "^1.4.0",
     "jszip": "^3.10.1",
     "lucide-react": "^0.469.0",
     "marked": "^18.4.0",

@@ -27,7 +27,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'media',
     label: 'Áudio & Vídeo',
-    description: 'Conversão, corte, extração de quadros, GIFs e visualização de áudio 100% offline.',
+    description: 'Converter, cortar e visualizar; gravar tela, webcam e voz, gerar sons, metrônomo e inspetor de vídeo.',
   },
   {
     id: 'data',

@@ -146,4 +146,12 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ["código","imagem","screenshot","print","snippet","realce","syntax","png","carbon"],
     component: lazy(() => import('../../tools/dev/code-to-image')),
   },
+  {
+    id: 'qr-reader',
+    name: 'Leitor de QR Code & Código de Barras',
+    description: 'Leia QR Codes e códigos de barras pela câmera, por imagem ou colando um print, com Pix, Wi‑Fi e alerta de links suspeitos.',
+    category: 'dev',
+    keywords: ['ler qr code', 'leitor', 'scanner', 'qr reader', 'código de barras', 'pix', 'wifi', 'câmera', 'decodificar'],
+    component: lazy(() => import('../../tools/dev/qr-reader')),
+  },
 ];

@@ -50,4 +50,12 @@ export const TEXT_TOOLS: ToolDefinition[] = [
     keywords: ['markdown', 'md', 'sumário', 'toc', 'índice', 'links', 'âncoras', 'formatar', 'html para markdown', 'readme'],
     component: lazy(() => import('../../tools/text/markdown-tools')),
   },
+  {
+    id: 'markdown-obsidian-guide',
+    name: 'Guia Markdown & Obsidian + Wikilinks',
+    description: 'Cola rápida de sintaxe Obsidian (links internos, callouts, tabelas, LaTeX) e conversor de [[wikilinks]] para Markdown.',
+    category: 'text',
+    keywords: ['obsidian', 'markdown', 'wikilink', 'callout', 'guia', 'sintaxe', 'notas'],
+    component: lazy(() => import('../../tools/text/markdown-obsidian-guide')),
+  },
 ];

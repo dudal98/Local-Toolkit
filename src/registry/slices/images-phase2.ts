@@ -250,4 +250,12 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['gif', 'editor de gif', 'quadros', 'velocidade', 'reverso', 'boomerang', 'legenda', 'otimizar gif'],
     component: lazy(() => import('../../tools/images/gif-editor')),
   },
+  {
+    id: 'image-vectorizer',
+    name: 'Vetorizador de Imagem (PNG/JPG → SVG)',
+    description: 'Converta logos, ícones e ilustrações em SVG vetorial localmente com redução de cores e suavização de curvas.',
+    category: 'images',
+    keywords: ['vetorizar', 'svg', 'png para svg', 'jpg para svg', 'trace', 'vetor', 'logo'],
+    component: lazy(() => import('../../tools/images/image-vectorizer')),
+  },
 ];

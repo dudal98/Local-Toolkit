@@ -194,4 +194,28 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['json', 'typescript', 'zod', 'python', 'go', 'sql', 'interface', 'schema', 'tipos'],
     component: lazy(() => import('../../tools/dev/json-to-types')),
   },
+  {
+    id: 'bulk-qr-generator',
+    name: 'Gerador de QR Code em Lote (Cores & Logo)',
+    description: 'Gere vários QR Codes de uma vez com cores personalizadas e logo central, baixando tudo em PNG ou SVG num ZIP.',
+    category: 'dev',
+    keywords: ['qr code', 'lote', 'bulk', 'logo', 'cores', 'zip', 'png', 'svg'],
+    component: lazy(() => import('../../tools/dev/bulk-qr-generator')),
+  },
+  {
+    id: 'hex-generator',
+    name: 'Gerador de Códigos Hexadecimais em Lote',
+    description: 'Gere códigos hexadecimais criptográficos (32 a 512 bits) em lote com prefixo 0x ou separadores.',
+    category: 'dev',
+    keywords: ['hex', 'hexadecimal', 'aleatório', 'chave', 'token', 'csprng', 'lote'],
+    component: lazy(() => import('../../tools/dev/hex-generator')),
+  },
+  {
+    id: 'html-guide',
+    name: 'Guia Rápido de HTML5 & Tags Semânticas',
+    description: 'Referência interativa de HTML5 com exemplos copiáveis de estrutura, semântica, mídia, tabelas e formulários.',
+    category: 'dev',
+    keywords: ['html', 'html5', 'guia', 'tags', 'semântica', 'formulário', 'tabela', 'referência'],
+    component: lazy(() => import('../../tools/dev/html-guide')),
+  },
 ];

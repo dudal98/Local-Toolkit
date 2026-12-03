@@ -195,15 +195,15 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
                     type="button"
                     onClick={() => toggleCategory(cat.id)}
                     aria-expanded={isExpanded}
-                    className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-sm font-medium text-ink hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+                    className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-sm font-medium text-ink hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
                   >
-                    <span className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-md bg-lime text-ink">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-lime text-ink">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
-                      <span>{cat.label}</span>
+                      <span className="truncate">{cat.label}</span>
                     </span>
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    <span className="flex shrink-0 items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       <span>{catTools.length}</span>
                       {isExpanded ? (
                         <ChevronDown className="h-3.5 w-3.5" />
@@ -253,7 +253,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90 lg:px-8">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -262,16 +262,16 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="hidden text-sm text-slate-600 dark:text-slate-400 sm:inline">
+            <span className="hidden truncate text-sm text-slate-600 dark:text-slate-400 sm:inline">
               Processamento exclusivamente no navegador · Sem servidor ou telemetria
             </span>
             <span className="text-sm font-medium sm:hidden">Local Toolkit</span>
-            <VersionBadge className="lg:hidden" />
+            <VersionBadge className="shrink-0 lg:hidden" />
           </div>
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
-            className="inline-flex items-center gap-2 rounded-lg border border-ink px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:text-slate-100 dark:hover:border-lime dark:hover:text-ink"
+            className="ml-3 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-ink px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:text-slate-100 dark:hover:border-lime dark:hover:text-ink"
             aria-label="Alternar tema"
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

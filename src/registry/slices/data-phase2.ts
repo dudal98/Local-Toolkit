@@ -50,4 +50,12 @@ export const DATA_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ["mock", "dados de teste", "fake", "cpf", "cnpj", "seed", "fixture"],
     component: lazy(() => import('../../tools/data/mock-data-generator')),
   },
+  {
+    id: 'geo-viewer',
+    name: 'Visualizador & Conversor GeoJSON / GPX / KML',
+    description: 'Veja o traçado em SVG offline, calcule distância (km) e elevação e converta entre GeoJSON, GPX e CSV.',
+    category: 'data',
+    keywords: ['geojson', 'gpx', 'kml', 'mapa', 'gps', 'trilha', 'distância', 'haversine'],
+    component: lazy(() => import('../../tools/data/geo-viewer')),
+  },
 ];

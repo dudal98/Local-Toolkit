@@ -218,4 +218,28 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['pdf', 'extrair imagens', 'embutidas', 'fotos', 'jpeg', 'png', 'zip'],
     component: lazy(() => import('../../tools/images/pdf-images')),
   },
+  {
+    id: 'image-auto-trim',
+    name: 'Recorte Automático de Margens',
+    description: 'Detecte e remova bordas transparentes, brancas ou da cor dos cantos em uma ou várias imagens de uma vez.',
+    category: 'images',
+    keywords: ['trim', 'auto-trim', 'bordas', 'margem', 'recorte automático', 'transparente', 'lote'],
+    component: lazy(() => import('../../tools/images/image-auto-trim')),
+  },
+  {
+    id: 'image-histogram',
+    name: 'Histograma RGB & Exposição',
+    description: 'Analise o histograma de vermelho, verde, azul e luminância e destaque áreas estouradas ou escuras no limite.',
+    category: 'images',
+    keywords: ['histograma', 'rgb', 'exposição', 'luminância', 'altas luzes', 'sombras', 'fotografia'],
+    component: lazy(() => import('../../tools/images/image-histogram')),
+  },
+  {
+    id: 'image-blend',
+    name: 'Mesclador de Imagens (Blend Modes)',
+    description: 'Combine duas imagens com modos de mesclagem (Multiply, Screen, Overlay, Difference…) e opacidade ajustável.',
+    category: 'images',
+    keywords: ['mesclar', 'blend', 'multiply', 'screen', 'overlay', 'dupla exposição', 'sobrepor'],
+    component: lazy(() => import('../../tools/images/image-blend')),
+  },
 ];

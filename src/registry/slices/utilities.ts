@@ -125,4 +125,12 @@ export const UTILITIES_TOOLS: ToolDefinition[] = [
     keywords: ['cpf', 'cnpj', 'pis', 'cns', 'renavam', 'placa', 'mercosul', 'luhn', 'validador', 'qa'],
     component: lazy(() => import('../../tools/utilities/br-docs-generator')),
   },
+  {
+    id: 'clt-calculator',
+    name: 'Calculadora CLT (Salário, Férias & 13º)',
+    description: 'Calcule salário líquido com INSS e IRRF (simplificado ou legal), férias com 1/3 e abono, e parcelas do 13º salário.',
+    category: 'utilities',
+    keywords: ['clt', 'salário líquido', 'inss', 'irrf', 'férias', '13º', 'décimo terceiro', 'fgts'],
+    component: lazy(() => import('../../tools/utilities/clt-calculator')),
+  },
 ];

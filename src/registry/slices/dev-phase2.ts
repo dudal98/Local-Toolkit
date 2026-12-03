@@ -170,4 +170,20 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
     keywords: ['javascript', 'console', 'executar código', 'repl', 'js', 'node', 'testar código', 'sandbox'],
     component: lazy(() => import('../../tools/dev/js-console')),
   },
+  {
+    id: 'env-inspector',
+    name: 'Inspetor & Comparador de .env',
+    description: 'Analise variáveis de ambiente, compare com .env.example, gere modelo sem segredos e converta para JSON ou Docker.',
+    category: 'dev',
+    keywords: ['env', 'dotenv', '.env', 'variáveis de ambiente', 'docker', 'comparar'],
+    component: lazy(() => import('../../tools/dev/env-inspector')),
+  },
+  {
+    id: 'har-inspector',
+    name: 'Inspetor de .har (HTTP Archive)',
+    description: 'Analise arquivos .har do DevTools localmente: requisições, status, tempos, cabeçalhos e payloads sem vazar tokens.',
+    category: 'dev',
+    keywords: ['har', 'http archive', 'devtools', 'rede', 'network', 'requisições', 'headers'],
+    component: lazy(() => import('../../tools/dev/har-inspector')),
+  },
 ];

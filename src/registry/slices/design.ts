@@ -66,4 +66,12 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     keywords: ['svg', 'otimizar', 'minificar', 'svgo', 'comprimir', 'data uri', 'vetor'],
     component: lazy(() => import('../../tools/design/svg-optimizer')),
   },
+  {
+    id: 'meta-tags-generator',
+    name: 'Gerador de Meta Tags (SEO & Open Graph)',
+    description: 'Monte meta tags de SEO, Open Graph e Twitter/X com prévia visual no Google e ao compartilhar links.',
+    category: 'design',
+    keywords: ['seo', 'meta tags', 'open graph', 'og', 'twitter card', 'whatsapp', 'html'],
+    component: lazy(() => import('../../tools/design/meta-tags-generator')),
+  },
 ];

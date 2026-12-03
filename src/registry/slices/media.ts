@@ -106,4 +106,28 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     keywords: ['inspetor', 'informações do vídeo', 'codec', 'fps', 'bitrate', 'resolução', 'mediainfo', 'mp4', 'mov', 'metadados'],
     component: lazy(() => import('../../tools/media/video-inspector')),
   },
+  {
+    id: 'video-audio-tools',
+    name: 'Áudio do Vídeo (Extrair, Silenciar & Trocar)',
+    description: 'Remova o áudio de um vídeo sem reencodar, extraia a faixa em MP3/WAV/M4A ou troque a trilha sonora.',
+    category: 'media',
+    keywords: ['vídeo', 'áudio', 'silenciar', 'mudo', 'extrair áudio', 'trocar áudio', 'mp3', 'wav', 'ffmpeg'],
+    component: lazy(() => import('../../tools/media/video-audio-tools')),
+  },
+  {
+    id: 'video-joiner-speed',
+    name: 'Juntar Vídeos & Velocidade / Reverso',
+    description: 'Concatene vários clipes em um único MP4 ou acelere, desacelere (câmera lenta) e inverta vídeos.',
+    category: 'media',
+    keywords: ['juntar vídeos', 'concatenar', 'velocidade', 'timelapse', 'câmera lenta', 'reverso', 'ffmpeg'],
+    component: lazy(() => import('../../tools/media/video-joiner-speed')),
+  },
+  {
+    id: 'video-storyboard',
+    name: 'Storyboard / Folha de Contatos de Vídeo',
+    description: 'Gere uma grade de miniaturas distribuídas ao longo do vídeo com o tempo (mm:ss) estampado em cada quadro.',
+    category: 'media',
+    keywords: ['storyboard', 'folha de contatos', 'miniaturas', 'thumbnails', 'quadros', 'vídeo'],
+    component: lazy(() => import('../../tools/media/video-storyboard')),
+  },
 ];

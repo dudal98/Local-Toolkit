@@ -67,32 +67,7 @@ const TOOLS: ReadonlyArray<{ id: Tool; label: string; icon: typeof Pencil }> = [
 ];
 
 const SIZE_PRESETS = [8, 16, 24, 32, 48, 64];
-const DRAFT_KEY = 'local-toolkit:pixel-art-draft';
-const CUSTOM_PALETTE_KEY = 'local-toolkit:pixel-art-custom-palette';
 const DEFAULT_CUSTOM_PALETTE = ['#000000', '#ffffff', '#ff004d', '#ffa300', '#ffec27', '#00e436', '#29adff', '#83769c'];
-
-function loadCustomPalette(): string[] {
-  try {
-    const saved = window.localStorage.getItem(CUSTOM_PALETTE_KEY);
-    if (saved) {
-      const parsed = parsePaletteText(saved);
-      if (parsed.length) return parsed;
-    }
-  } catch {
-    // Ignorar se localStorage estiver bloqueado.
-  }
-  return DEFAULT_CUSTOM_PALETTE;
-}
-
-function loadInitialGrid(): Grid {
-  try {
-    const saved = window.localStorage.getItem(DRAFT_KEY);
-    if (saved) return deserializeGrid(saved);
-  } catch {
-    // Sem localStorage ou rascunho inválido: começar com grade limpa.
-  }
-  return createGrid(16, 16);
-}
 
 function previewPoints(tool: Tool, a: Point, b: Point, brushSize: number, filled: boolean): Point[] {
   if (tool === 'line') {
@@ -105,7 +80,7 @@ function previewPoints(tool: Tool, a: Point, b: Point, brushSize: number, filled
 }
 
 export default function PixelArtMaker() {
-  const [grid, setGrid] = useState<Grid>(loadInitialGrid);
+  const [grid, setGrid] = useState<Grid>(() => createGrid(16, 16));
   const [history, setHistory] = useState<Grid[]>([]);
   const [redoStack, setRedoStack] = useState<Grid[]>([]);
   const [tool, setTool] = useState<Tool>('pencil');
@@ -116,8 +91,8 @@ export default function PixelArtMaker() {
   const [symmetry, setSymmetry] = useState<Symmetry>('none');
   const [showGrid, setShowGrid] = useState(true);
   const [paletteId, setPaletteId] = useState(PIXEL_PALETTES[0].id);
-  const [customColors, setCustomColors] = useState<string[]>(loadCustomPalette);
-  const [customInput, setCustomInput] = useState(() => loadCustomPalette().join(' '));
+  const [customColors, setCustomColors] = useState<string[]>(DEFAULT_CUSTOM_PALETTE);
+  const [customInput, setCustomInput] = useState(() => DEFAULT_CUSTOM_PALETTE.join(' '));
   const [customW, setCustomW] = useState(grid.width);
   const [customH, setCustomH] = useState(grid.height);
   const [centerResize, setCenterResize] = useState(true);
@@ -132,23 +107,6 @@ export default function PixelArtMaker() {
   const lastCell = useRef<Point | null>(null);
   const activeColorRef = useRef<number>(hexToPacked(color));
   activeColorRef.current = hexToPacked(color);
-
-  // Salva rascunho e paleta customizada localmente.
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(DRAFT_KEY, serializeGrid(grid));
-    } catch {
-      // Ignorar se armazenamento estiver cheio ou bloqueado.
-    }
-  }, [grid]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(CUSTOM_PALETTE_KEY, customColors.join(' '));
-    } catch {
-      // Ignorar se armazenamento estiver bloqueado.
-    }
-  }, [customColors]);
 
   const pushHistory = useCallback((prev: Grid) => {
     setHistory((h) => [...h.slice(-49), prev]);
@@ -563,7 +521,7 @@ export default function PixelArtMaker() {
               style={{ imageRendering: 'pixelated' }}
             />
           </div>
-          <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Clique esquerdo pinta · clique direito apaga · Ctrl+Z desfaz · o rascunho fica salvo só no seu navegador.</p>
+          <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">Clique esquerdo pinta · clique direito apaga · Ctrl+Z desfaz · nada é armazenado ao sair ou recarregar.</p>
         </Panel>
 
         {/* Direita: paleta, tamanho e exportação */}

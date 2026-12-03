@@ -59,12 +59,28 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/media/video-trimmer')),
   },
   {
+    id: 'audio-denoiser',
+    name: 'Remover Ruído do Áudio',
+    description: 'Tire chiado, vento, ventilador e barulho de fundo de gravações de voz e vídeos com IA que roda no seu navegador.',
+    category: 'media',
+    keywords: ['remover ruído', 'tirar chiado', 'barulho de fundo', 'noise', 'denoise', 'limpar áudio', 'rnnoise', 'podcast', 'reunião', 'áudio do whatsapp', 'ia', 'voz'],
+    component: lazy(() => import('../../tools/media/audio-denoiser')),
+  },
+  {
     id: 'audio-transcriber',
     name: 'Transcrever Áudio e Vídeo',
     description: 'Transforme fala em texto e gere legendas SRT/VTT com IA (Whisper) rodando no seu navegador, sem enviar o arquivo.',
     category: 'media',
     keywords: ['transcrever', 'transcrição', 'legenda', 'srt', 'vtt', 'whisper', 'fala para texto', 'speech to text', 'ia', 'áudio para texto', 'reunião', 'entrevista', 'podcast', 'áudio do whatsapp'],
     component: lazy(() => import('../../tools/media/audio-transcriber')),
+  },
+  {
+    id: 'video-subtitles',
+    name: 'Legenda no Vídeo',
+    description: 'Gere legendas com IA (ou abra um SRT), edite o texto e o estilo e grave a legenda dentro do vídeo, no jeito de Reels e TikTok.',
+    category: 'media',
+    keywords: ['legenda', 'legendar vídeo', 'embutir legenda', 'queimar legenda', 'burn subtitles', 'srt', 'vtt', 'reels', 'tiktok', 'shorts', 'whisper', 'ia', 'caption'],
+    component: lazy(() => import('../../tools/media/video-subtitles')),
   },
   {
     id: 'video-compressor',

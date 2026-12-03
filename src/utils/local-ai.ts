@@ -68,3 +68,24 @@ export function progressTracker(onProgress: (p: DownloadProgress) => void) {
     onProgress({ ratio: total ? loaded / total : 0, loadedBytes: loaded, totalBytes: total });
   };
 }
+
+type OrtModule = typeof import('onnxruntime-web/webgpu');
+let ortPromise: Promise<OrtModule> | null = null;
+
+/** ONNX Runtime direto (para modelos que não passam pela transformers.js), apontado para o motor do próprio site. */
+export function loadOrt(): Promise<OrtModule> {
+  ortPromise ??= import('onnxruntime-web/webgpu')
+    .then((ort) => {
+      ort.env.wasm.wasmPaths = { mjs: absolute(ortMjsUrl), wasm: absolute(ortWasmUrl) };
+      ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+      return ort;
+    })
+    .catch((e) => {
+      ortPromise = null;
+      throw e;
+    });
+  return ortPromise;
+}
+
+/** Endereço de um arquivo de modelo hospedado no próprio site. */
+export const modelUrl = (path: string) => absolute(`${import.meta.env.BASE_URL}ai/models/${path}`);

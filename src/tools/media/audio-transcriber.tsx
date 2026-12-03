@@ -4,21 +4,7 @@ import { DropZone } from '../../components/DropZone';
 import { ActionButton, CheckboxField, ChipGroup, CopyButton, ErrorNote, Panel, SelectField, downloadTextFile } from '../../components/ui';
 import { formatBytes, stripExtension } from '../../utils/file';
 import { formatTimecode } from '../../utils/media';
-import { bytesToBlob, decodeAudioFile, runFfmpegJob } from '../../utils/media-browser';
-import { LANGUAGES, WHISPER_MODELS, to16kMono, toPlainText, toSrt, toTimestampedText, toVtt, transcribe, type Segment, type WhisperModelId } from '../../utils/transcribe';
-
-/** Decodifica pelo navegador; se não der (MKV, AVI, alguns MOV), extrai o áudio com FFmpeg. */
-async function readSamples(file: File, onStatus: (s: string) => void): Promise<Float32Array> {
-  try {
-    const a = await decodeAudioFile(file);
-    return await to16kMono(a.channels, a.sampleRate);
-  } catch {
-    onStatus('Extraindo o áudio com FFmpeg…');
-    const wav = await runFfmpegJob(file, file.name, 'wav', (i, o) => ['-i', i, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', '-y', o]);
-    const a = await decodeAudioFile(bytesToBlob(wav, 'audio/wav'));
-    return to16kMono(a.channels, a.sampleRate);
-  }
-}
+import { LANGUAGES, WHISPER_MODELS, readSpeechSamples, toPlainText, toSrt, toTimestampedText, toVtt, transcribe, type Segment, type WhisperModelId } from '../../utils/transcribe';
 
 export default function AudioTranscriber() {
   const [file, setFile] = useState<File | null>(null);
@@ -57,7 +43,7 @@ export default function AudioTranscriber() {
     const t0 = performance.now();
     try {
       setStatus('Lendo o áudio…');
-      const samples = await readSamples(file, setStatus);
+      const samples = await readSpeechSamples(file, setStatus);
       setStatus('Preparando a IA…');
       const result = await transcribe(samples, {
         model,

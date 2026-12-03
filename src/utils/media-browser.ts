@@ -137,3 +137,46 @@ export function captureVideoFrame(video: HTMLVideoElement, width = video.videoWi
 export function bytesToBlob(bytes: Uint8Array, type: string): Blob {
   return new Blob([bytes.slice()], { type });
 }
+
+/**
+ * Como runFfmpegJob, mas com vários arquivos de entrada (vídeo + áudio, imagens de
+ * legenda, listas do concat…). Os nomes são os usados no FS virtual do FFmpeg.
+ */
+export async function runFfmpegFiles(
+  inputs: ReadonlyArray<{ name: string; data: Blob | Uint8Array | string }>,
+  outputName: string,
+  args: string[],
+  onProgress?: (ratio: number) => void,
+): Promise<Uint8Array> {
+  const progressHandler = ({ progress }: { progress: number }) => onProgress?.(Math.max(0, Math.min(1, progress)));
+  const ffmpeg = await loadFFmpeg();
+  const logs: string[] = [];
+  const logHandler = ({ message }: { message: string }) => {
+    logs.push(message);
+    if (logs.length > 40) logs.shift();
+  };
+  ffmpeg.on('progress', progressHandler);
+  ffmpeg.on('log', logHandler);
+  let failed = false;
+  try {
+    for (const input of inputs) {
+      await ffmpeg.writeFile(input.name, typeof input.data === 'string' ? input.data : await toUint8Array(input.data));
+    }
+    const code = await ffmpeg.exec(args);
+    if (code !== 0) {
+      const hint = logs.filter((l) => /error|invalid|not found|unknown/i.test(l)).slice(-2).join(' · ');
+      throw new Error(`O FFmpeg não conseguiu processar o arquivo${hint ? `: ${hint}` : '.'}`);
+    }
+    const data = await ffmpeg.readFile(outputName);
+    if (typeof data === 'string') throw new Error('Saída inesperada do FFmpeg.');
+    return data;
+  } catch (err) {
+    failed = true;
+    throw err;
+  } finally {
+    ffmpeg.off('progress', progressHandler);
+    ffmpeg.off('log', logHandler);
+    if (failed) await terminateFFmpeg().catch(() => undefined);
+    else for (const name of [...inputs.map((i) => i.name), outputName]) await ffmpeg.deleteFile(name).catch(() => undefined);
+  }
+}

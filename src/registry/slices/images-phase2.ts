@@ -139,6 +139,14 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/images/ai-background-remover')),
   },
   {
+    id: 'face-blur',
+    name: 'Desfocar Rostos',
+    description: 'A IA acha os rostos da foto sozinha e você escolhe desfocar, pixelizar, cobrir com tarja ou emoji, tudo no seu navegador.',
+    category: 'images',
+    keywords: ['desfocar rosto', 'borrar rosto', 'esconder rosto', 'anonimizar', 'privacidade', 'pixelizar rosto', 'blur face', 'lgpd', 'criança', 'emoji no rosto', 'ia'],
+    component: lazy(() => import('../../tools/images/face-blur')),
+  },
+  {
     id: 'photo-collage',
     name: 'Colagem de Fotos',
     description: 'Monte colagens com até 16 fotos em modelos prontos para feed, Stories ou impressão, ajustando o enquadramento de cada foto.',

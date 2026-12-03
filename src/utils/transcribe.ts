@@ -4,6 +4,7 @@
  * sempre no trecho mais silencioso perto do fim, para não cortar palavras ao meio.
  */
 import { loadTransformers, progressTracker, type DownloadProgress } from './local-ai';
+import { bytesToBlob, decodeAudioFile, runFfmpegJob } from './media-browser';
 
 export const SAMPLE_RATE = 16000;
 
@@ -196,4 +197,17 @@ export async function transcribe(samples: Float32Array, o: TranscribeOptions): P
     o.onPartial?.(segments, i + 1, windows.length);
   }
   return segments;
+}
+
+/** Lê a fala de um áudio ou vídeo em 16 kHz mono. Se o navegador não decodificar (MKV, AVI…), extrai com FFmpeg. */
+export async function readSpeechSamples(file: File, onStatus: (s: string) => void): Promise<Float32Array> {
+  try {
+    const a = await decodeAudioFile(file);
+    return await to16kMono(a.channels, a.sampleRate);
+  } catch {
+    onStatus('Extraindo o áudio com FFmpeg…');
+    const wav = await runFfmpegJob(file, file.name, 'wav', (i, o) => ['-i', i, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', '-y', o]);
+    const a = await decodeAudioFile(bytesToBlob(wav, 'audio/wav'));
+    return to16kMono(a.channels, a.sampleRate);
+  }
 }

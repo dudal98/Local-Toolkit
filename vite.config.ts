@@ -199,29 +199,38 @@ const AI_MODELS: Record<string, string[]> = {
   'onnx-community/whisper-tiny': WHISPER_FILES,
   'onnx-community/whisper-base': WHISPER_FILES,
 };
+/** Modelos que não estão no Hugging Face: caminho em ai/models → endereço de origem (usado só no build). */
+const AI_EXTRA: Record<string, string> = {
+  // UltraFace (licença MIT), do repositório oficial de modelos ONNX.
+  'ultraface/version-RFB-640.onnx': 'https://github.com/onnx/models/raw/main/validated/vision/body_analysis/ultraface/models/version-RFB-640.onnx',
+};
 const AI_CACHE = fileURLToPath(new URL('./node_modules/.cache/local-toolkit-ai/', import.meta.url));
+
+/** Cada arquivo de modelo: caminho relativo em ai/models e endereço de origem. */
+function aiSources(): Array<{ rel: string; url: string }> {
+  const list: Array<{ rel: string; url: string }> = [];
+  for (const [repo, files] of Object.entries(AI_MODELS)) for (const f of files) list.push({ rel: `${repo}/${f}`, url: `https://huggingface.co/${repo}/resolve/main/${f}` });
+  for (const [rel, url] of Object.entries(AI_EXTRA)) list.push({ rel, url });
+  return list;
+}
 
 /** Todos os arquivos servidos em `ai/` → caminho no disco. */
 function aiFileMap(): Map<string, string> {
-  const map = new Map<string, string>();
-  for (const [repo, files] of Object.entries(AI_MODELS)) for (const f of files) map.set(`ai/models/${repo}/${f}`, join(AI_CACHE, repo, f));
-  return map;
+  return new Map(aiSources().map(({ rel }) => [`ai/models/${rel}`, join(AI_CACHE, rel)]));
 }
 
 let aiDownload: Promise<void> | null = null;
 function ensureAiModels(): Promise<void> {
   aiDownload ??= (async () => {
-    for (const [repo, files] of Object.entries(AI_MODELS)) {
-      for (const f of files) {
-        const dest = join(AI_CACHE, repo, f);
-        if (existsSync(dest)) continue;
-        console.log(`[ia-local] baixando ${repo}/${f}…`);
-        const res = await fetch(`https://huggingface.co/${repo}/resolve/main/${f}`);
-        if (!res.ok) throw new Error(`[ia-local] falha ao baixar ${repo}/${f}: HTTP ${res.status}`);
-        mkdirSync(dirname(dest), { recursive: true });
-        writeFileSync(`${dest}.part`, Buffer.from(await res.arrayBuffer()));
-        renameSync(`${dest}.part`, dest);
-      }
+    for (const { rel, url } of aiSources()) {
+      const dest = join(AI_CACHE, rel);
+      if (existsSync(dest)) continue;
+      console.log(`[ia-local] baixando ${rel}…`);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`[ia-local] falha ao baixar ${rel}: HTTP ${res.status}`);
+      mkdirSync(dirname(dest), { recursive: true });
+      writeFileSync(`${dest}.part`, Buffer.from(await res.arrayBuffer()));
+      renameSync(`${dest}.part`, dest);
     }
   })().catch((e) => {
     aiDownload = null;

@@ -42,17 +42,6 @@ export function loadTransformers(): Promise<TransformersModule> {
   return modulePromise;
 }
 
-/** WebGPU acelera muito quando existe; senão usa WebAssembly (mais lento, funciona em todo lugar). */
-export async function pickDevice(): Promise<'webgpu' | 'wasm'> {
-  const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
-  if (!gpu) return 'wasm';
-  try {
-    return (await gpu.requestAdapter()) ? 'webgpu' : 'wasm';
-  } catch {
-    return 'wasm';
-  }
-}
-
 export interface DownloadProgress {
   /** 0–1 somando todos os arquivos conhecidos até agora. */
   ratio: number;

@@ -2,7 +2,7 @@
  * Remover fundo com IA (modelo MODNet, licença Apache-2.0, ~26 MB), rodando no navegador.
  * O modelo devolve uma máscara (0 = fundo, 255 = pessoa); o resto é ajuste e composição.
  */
-import { loadTransformers, pickDevice, progressTracker, type DownloadProgress } from './local-ai';
+import { loadTransformers, progressTracker, type DownloadProgress } from './local-ai';
 
 export const BG_MODEL = 'Xenova/modnet';
 
@@ -60,16 +60,12 @@ let segmenter: Promise<Segmenter> | null = null;
 
 async function createSegmenter(onProgress?: (p: DownloadProgress) => void): Promise<Segmenter> {
   const t = await loadTransformers();
-  const progress_callback = onProgress ? progressTracker(onProgress) : undefined;
-  const make = (device: 'webgpu' | 'wasm') =>
-    t.pipeline('background-removal', BG_MODEL, { dtype: 'fp32', device, progress_callback } as never) as unknown as Promise<Segmenter>;
-  const device = await pickDevice();
-  try {
-    return await make(device);
-  } catch (e) {
-    if (device === 'wasm') throw e;
-    return make('wasm');
-  }
+  // Sempre no processador (WASM): na placa de vídeo (WebGPU) o MODNet devolve uma máscara corrompida.
+  return t.pipeline('background-removal', BG_MODEL, {
+    dtype: 'fp32',
+    device: 'wasm',
+    progress_callback: onProgress ? progressTracker(onProgress) : undefined,
+  } as never) as unknown as Promise<Segmenter>;
 }
 
 /** Calcula a máscara (um byte por pixel) para a imagem do canvas. */

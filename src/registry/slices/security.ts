@@ -38,4 +38,12 @@ export const SECURITY_TOOLS: ToolDefinition[] = [
     keywords: ['secret', 'token', 'api key', 'totp', '2fa', 'ecdsa', 'rsa', 'ed25519', 'pem', 'jwk'],
     component: lazy(() => import('../../tools/security/secret-generator')),
   },
+  {
+    id: 'pin-generator',
+    name: 'Gerador de PIN',
+    description: 'Gere PINs aleatórios evitando sequências e números populares, e teste se o seu PIN é previsível.',
+    category: 'security',
+    keywords: ['pin', 'senha numérica', 'código', 'cartão', 'aleatório', 'segurança'],
+    component: lazy(() => import('../../tools/security/pin-generator')),
+  },
 ];

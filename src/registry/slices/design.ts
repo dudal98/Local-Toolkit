@@ -42,4 +42,20 @@ export const DESIGN_TOOLS: ToolDefinition[] = [
     keywords: ['glassmorphism', 'border radius', 'blob', 'botão', 'css', 'gerador', 'ui'],
     component: lazy(() => import('../../tools/design/css-ui-generators')),
   },
+  {
+    id: 'css-effects',
+    name: 'Sombra de Texto, Neumorfismo & Neo-brutalismo',
+    description: 'Gere text-shadow em camadas, cartões neumórficos e botões neo-brutalistas com prévia e CSS pronto.',
+    category: 'design',
+    keywords: ['text-shadow', 'sombra', 'neumorfismo', 'neumorphism', 'neo-brutalismo', 'brutalism', 'css'],
+    component: lazy(() => import('../../tools/design/css-effects')),
+  },
+  {
+    id: 'design-calculators',
+    name: 'Calculadoras de Design (rem, Grid, DPI)',
+    description: 'Converta px, rem, vw e vh, gere clamp(), calcule grids, escalas de espaçamento, proporção áurea, DPI e PPI.',
+    category: 'design',
+    keywords: ['px', 'rem', 'viewport', 'vw', 'grid', 'dpi', 'ppi', 'proporção áurea', 'espaçamento'],
+    component: lazy(() => import('../../tools/design/design-calculators')),
+  },
 ];

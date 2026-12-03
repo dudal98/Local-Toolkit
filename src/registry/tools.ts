@@ -47,17 +47,17 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'design',
     label: 'Design & Tipografia',
-    description: 'Cores, contraste WCAG, paletas, fontes locais, gradientes e geradores visuais CSS.',
+    description: 'Cores, contraste WCAG, paletas, fontes, geradores CSS e calculadoras de rem, grid e DPI.',
   },
   {
     id: 'security',
     label: 'Segurança & Privacidade',
-    description: 'Senhas seguras, criptografia AES-GCM, redação de PII e geração de segredos.',
+    description: 'Senhas e PINs seguros, criptografia AES-GCM, redação de PII e geração de segredos.',
   },
   {
     id: 'files',
     label: 'Arquivos',
-    description: 'Inspeção de magic bytes, criação/extração de ZIP e roteamento inteligente de arquivos.',
+    description: 'Magic bytes, ZIP, renomear em lote, duplicados, comparar arquivos e analisar pastas.',
   },
   {
     id: 'utilities',
@@ -72,7 +72,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'social',
     label: 'Redes Sociais',
-    description: 'Tamanhos de imagem por rede social, limites de caracteres e limpeza de links UTM.',
+    description: 'Tamanhos de imagem, limites de caracteres, threads, hashtags e limpeza de links UTM.',
   },
 ];
 

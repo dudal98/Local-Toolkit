@@ -11,4 +11,12 @@ export const SOCIAL_TOOLS: ToolDefinition[] = [
     keywords: ['social', 'instagram', 'youtube', 'tiktok', 'utm', 'safe zone', 'caracteres'],
     component: lazy(() => import('../../tools/social/social-media-kit')),
   },
+  {
+    id: 'thread-hashtags',
+    name: 'Divisor de Threads & Hashtags',
+    description: 'Divida textos longos em posts numerados para X, Threads, Bluesky e Mastodon e formate hashtags.',
+    category: 'social',
+    keywords: ['thread', 'fio', 'twitter', 'x', 'threads', 'bluesky', 'hashtag', 'dividir'],
+    component: lazy(() => import('../../tools/social/thread-hashtags')),
+  },
 ];

@@ -2,7 +2,7 @@
  * Helpers de mídia para o navegador: decodificação via Web Audio, execução isolada
  * de comandos FFmpeg (WASM local) e captura de quadros de vídeo.
  */
-import { loadFFmpeg, toUint8Array } from './ffmpeg';
+import { loadFFmpeg, terminateFFmpeg, toUint8Array } from './ffmpeg';
 import { safeMediaExtension } from './media';
 
 export interface DecodedAudio {
@@ -55,6 +55,7 @@ export async function runFfmpegJob(
     if (logs.length > 40) logs.shift();
   };
   ffmpeg.on('log', logHandler);
+  let failed = false;
   try {
     await ffmpeg.writeFile(inPath, await toUint8Array(input));
     const code = await ffmpeg.exec(buildArgs(inPath, outPath));
@@ -65,11 +66,20 @@ export async function runFfmpegJob(
     const data = await ffmpeg.readFile(outPath);
     if (typeof data === 'string') throw new Error('Saída inesperada do FFmpeg.');
     return data;
+  } catch (err) {
+    // Depois de uma falha o WebAssembly pode ficar num estado inválido; recarrega na próxima vez.
+    failed = true;
+    throw err;
   } finally {
     ffmpeg.off('progress', progressHandler);
     ffmpeg.off('log', logHandler);
-    await ffmpeg.deleteFile(inPath).catch(() => undefined);
-    await ffmpeg.deleteFile(outPath).catch(() => undefined);
+    if (failed) {
+      // Encerrar o worker já descarta os arquivos; um worker travado talvez nem responda.
+      await terminateFFmpeg().catch(() => undefined);
+    } else {
+      await ffmpeg.deleteFile(inPath).catch(() => undefined);
+      await ffmpeg.deleteFile(outPath).catch(() => undefined);
+    }
   }
 }
 

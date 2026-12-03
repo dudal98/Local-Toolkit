@@ -29,10 +29,18 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
   {
     id: 'audio-trimmer',
     name: 'Cortador de Áudio',
-    description: 'Corte trechos, aplique fade in/out, ajuste o volume e exporte em MP3 ou WAV.',
+    description: 'Corte trechos, mude velocidade, andamento e tom, inverta, converta para mono, remova silêncios e ajuste o volume.',
     category: 'media',
-    keywords: ['cortar áudio', 'trim', 'fade', 'volume', 'normalizar', 'toque', 'mp3', 'wav'],
+    keywords: ['cortar áudio', 'trim', 'fade', 'volume', 'normalizar', 'toque', 'velocidade', 'tempo', 'tom', 'pitch', 'inverter', 'reverso', 'mono', 'silêncio', 'mp3', 'wav'],
     component: lazy(() => import('../../tools/media/audio-trimmer')),
+  },
+  {
+    id: 'audio-joiner',
+    name: 'Juntar Áudios',
+    description: 'Junte vários áudios em um só, na ordem que quiser, com silêncio ou crossfade entre eles.',
+    category: 'media',
+    keywords: ['juntar áudio', 'unir', 'mesclar', 'concatenar', 'crossfade', 'merge', 'mp3', 'wav'],
+    component: lazy(() => import('../../tools/media/audio-joiner')),
   },
   {
     id: 'media-converter',
@@ -45,9 +53,9 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
   {
     id: 'video-trimmer',
     name: 'Cortador de Vídeo',
-    description: 'Corte, gire, acelere ou desacelere vídeos e remova o áudio, tudo no navegador.',
+    description: 'Corte, recorte (16:9, 9:16, 1:1), reduza a resolução, comprima, gire, mude a velocidade e remova o áudio.',
     category: 'media',
-    keywords: ['cortar vídeo', 'trim', 'girar', 'velocidade', 'mudo', 'mp4', 'vídeo'],
+    keywords: ['cortar vídeo', 'trim', 'recortar', 'crop', 'redimensionar', 'comprimir', 'reduzir tamanho', 'girar', 'velocidade', 'mudo', 'mp4', 'vídeo'],
     component: lazy(() => import('../../tools/media/video-trimmer')),
   },
   {

@@ -475,11 +475,54 @@ export interface VideoTrimOptions {
   mute: boolean;
   /** Copia streams sem reencodar (rápido, corte no keyframe mais próximo). */
   fastCopy: boolean;
+  /** Recorte da imagem, em pixels do vídeo original. */
+  crop?: CropRect | null;
+  /** Altura final (a largura acompanha a proporção). Nunca amplia. */
+  height?: number | null;
+  /** Qualidade H.264: 18 (alta) a 35 (arquivo pequeno). Padrão 23. */
+  crf?: number;
+  /** Bitrate do áudio em kbps. Padrão 128. */
+  audioKbps?: number;
+}
+
+export interface CropRect {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+const even = (v: number) => Math.max(2, Math.floor(v / 2) * 2);
+
+/**
+ * Maior retângulo com a proporção pedida que cabe no vídeo, centralizado.
+ * Dimensões pares, como o H.264 exige.
+ */
+export function computeCropRect(srcWidth: number, srcHeight: number, aspectW: number, aspectH: number): CropRect {
+  if (!(srcWidth > 0 && srcHeight > 0 && aspectW > 0 && aspectH > 0)) return { x: 0, y: 0, width: even(srcWidth || 2), height: even(srcHeight || 2) };
+  const target = aspectW / aspectH;
+  let width = srcWidth;
+  let height = srcWidth / target;
+  if (height > srcHeight) {
+    height = srcHeight;
+    width = srcHeight * target;
+  }
+  width = even(Math.min(width, srcWidth));
+  height = even(Math.min(height, srcHeight));
+  return { x: Math.floor((srcWidth - width) / 4) * 2, y: Math.floor((srcHeight - height) / 4) * 2, width, height };
+}
+
+/** Tamanho final depois de recortar e reduzir (para mostrar antes de processar). */
+export function videoOutputSize(srcWidth: number, srcHeight: number, crop: CropRect | null | undefined, height: number | null | undefined): { width: number; height: number } {
+  const w = crop ? crop.width : srcWidth;
+  const h = crop ? crop.height : srcHeight;
+  if (!height || height >= h || h <= 0) return { width: even(w), height: even(h) };
+  return { width: even((w * height) / h), height: even(height) };
 }
 
 export function buildVideoTrimArgs(input: string, output: string, o: VideoTrimOptions): string[] {
   const args = ['-ss', o.start.toFixed(3), '-to', o.end.toFixed(3), '-i', input];
-  const reencode = !o.fastCopy || o.rotate !== 0 || o.speed !== 1;
+  const reencode = !o.fastCopy || o.rotate !== 0 || o.speed !== 1 || !!o.crop || !!o.height || o.crf !== undefined;
   if (!reencode) {
     args.push('-c', 'copy');
     if (o.mute) args.push('-an');
@@ -488,6 +531,8 @@ export function buildVideoTrimArgs(input: string, output: string, o: VideoTrimOp
   }
   // -ss/-to antes de -i são tempos da entrada: corte preciso ao reencodar.
   const vf: string[] = [];
+  if (o.crop) vf.push(`crop=${even(o.crop.width)}:${even(o.crop.height)}:${Math.max(0, Math.round(o.crop.x))}:${Math.max(0, Math.round(o.crop.y))}`);
+  if (o.height) vf.push(`scale=-2:'min(${even(o.height)},ih)'`);
   if (o.rotate === 90) vf.push('transpose=1');
   if (o.rotate === 180) vf.push('transpose=1,transpose=1');
   if (o.rotate === 270) vf.push('transpose=2');
@@ -495,8 +540,9 @@ export function buildVideoTrimArgs(input: string, output: string, o: VideoTrimOp
   if (vf.length) args.push('-vf', vf.join(','));
   if (o.mute) args.push('-an');
   else if (o.speed !== 1) args.push('-af', buildAtempoChain(o.speed).join(','));
-  args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p');
-  if (!o.mute) args.push('-c:a', 'aac', '-b:a', '128k');
+  const crf = Math.max(0, Math.min(51, Math.round(o.crf ?? 23)));
+  args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(crf), '-pix_fmt', 'yuv420p');
+  if (!o.mute) args.push('-c:a', 'aac', '-b:a', `${o.audioKbps ?? 128}k`);
   args.push('-movflags', '+faststart', '-y', output);
   return args;
 }

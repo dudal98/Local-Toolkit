@@ -5,6 +5,7 @@ import { ActionButton, CheckboxField, DownloadButton, ErrorNote, Panel, NumberFi
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { buildConvertArgs, computePeaks, editChannels, encodeWavPcm16, formatTimecode, mixToMono } from '../../utils/media';
 import { bytesToBlob, decodeAudioFile, runFfmpegJob, type DecodedAudio } from '../../utils/media-browser';
+import { DEFAULT_AUDIO_EFFECTS, applyAudioEffects, hasAudioEffects, type AudioEffects } from '../../utils/audio-fx';
 
 type OutFormat = 'wav' | 'mp3';
 const W = 1200;
@@ -20,6 +21,8 @@ export default function AudioTrimmer() {
   const [gainDb, setGainDb] = useState(0);
   const [normalize, setNormalize] = useState(false);
   const [format, setFormat] = useState<OutFormat>('mp3');
+  const [fx, setFx] = useState<AudioEffects>(DEFAULT_AUDIO_EFFECTS);
+  const setFxKey = <K extends keyof AudioEffects>(k: K, v: AudioEffects[K]) => setFx((p) => ({ ...p, [k]: v }));
   const [playing, setPlaying] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -87,8 +90,11 @@ export default function AudioTrimmer() {
     else setEnd(Math.min(audio?.duration ?? t, Math.max(t, start + 0.01)));
   };
 
-  const edited = () =>
-    audio ? editChannels(audio.channels, audio.sampleRate, { start, end, fadeIn, fadeOut, gainDb, normalize }) : [];
+  const edited = () => {
+    if (!audio) return [];
+    const cut = editChannels(audio.channels, audio.sampleRate, { start, end, fadeIn, fadeOut, gainDb, normalize });
+    return hasAudioEffects(fx) ? applyAudioEffects(cut, audio.sampleRate, fx) : cut;
+  };
 
   function stop() {
     sourceRef.current?.stop();
@@ -96,9 +102,13 @@ export default function AudioTrimmer() {
     setPlaying(false);
   }
 
-  const play = () => {
+  const play = async () => {
     if (!audio) return;
     if (playing) return stop();
+    if (hasAudioEffects(fx)) {
+      setBusy('Aplicando efeitos…');
+      await new Promise((r) => setTimeout(r, 30)); // deixa a mensagem aparecer antes do cálculo
+    }
     const ctx = ctxRef.current ?? new AudioContext();
     ctxRef.current = ctx;
     const chans = edited();
@@ -110,6 +120,7 @@ export default function AudioTrimmer() {
     src.onended = () => setPlaying(false);
     src.start();
     sourceRef.current = src;
+    setBusy(null);
     setPlaying(true);
   };
 
@@ -118,8 +129,9 @@ export default function AudioTrimmer() {
     setError(null);
     try {
       setBusy('Processando…');
+      await new Promise((r) => setTimeout(r, 30));
       const wav = encodeWavPcm16(edited(), audio.sampleRate);
-      const base = `${stripExtension(file.name)}-cortado`;
+      const base = `${stripExtension(file.name)}-${hasAudioEffects(fx) ? 'editado' : 'cortado'}`;
       if (format === 'wav') {
         downloadBlob(bytesToBlob(wav, 'audio/wav'), `${base}.wav`);
       } else {
@@ -152,10 +164,35 @@ export default function AudioTrimmer() {
               <NumberField label="Início (s)" value={Math.round(start * 100) / 100} min={0} step={0.01} onChange={(t) => setStart(Math.max(0, Math.min(t, end - 0.01)))} />
               <NumberField label="Fim (s)" value={Math.round(end * 100) / 100} min={0} step={0.01} onChange={(t) => setEnd(Math.min(audio.duration, Math.max(t, start + 0.01)))} />
               <div className="flex items-end">
-                <ActionButton variant="secondary" icon={playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />} onClick={play}>
+                <ActionButton variant="secondary" icon={playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />} onClick={() => void play()} disabled={!!busy}>
                   {playing ? 'Parar' : 'Ouvir resultado'}
                 </ActionButton>
               </div>
+            </div>
+          </Panel>
+
+          <Panel title="Efeitos">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <RangeField label="Velocidade (muda o tom junto)" value={fx.speed} onChange={(v) => setFxKey('speed', v)} min={0.5} max={2} step={0.05} unit="×" />
+              <RangeField label="Andamento (mantém o tom)" value={fx.tempo} onChange={(v) => setFxKey('tempo', v)} min={0.5} max={2} step={0.05} unit="×" />
+              <RangeField label="Tom (mantém a duração)" value={fx.pitch} onChange={(v) => setFxKey('pitch', v)} min={-12} max={12} step={1} unit=" semitons" />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-4">
+              <CheckboxField label="Tocar de trás para frente" checked={fx.reverse} onChange={(v) => setFxKey('reverse', v)} />
+              {audio.channels.length > 1 && <CheckboxField label="Converter estéreo em mono" checked={fx.mono} onChange={(v) => setFxKey('mono', v)} />}
+              <CheckboxField label="Remover silêncios" checked={fx.removeSilence} onChange={(v) => setFxKey('removeSilence', v)} />
+            </div>
+            {fx.removeSilence && (
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <RangeField label="Considerar silêncio abaixo de" value={fx.silenceThresholdDb} onChange={(v) => setFxKey('silenceThresholdDb', v)} min={-70} max={-20} step={1} unit=" dB" />
+                <RangeField label="Pausas com pelo menos" value={fx.minSilence} onChange={(v) => setFxKey('minSilence', v)} min={0.2} max={3} step={0.1} unit=" s" />
+              </div>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <ActionButton variant="secondary" onClick={() => setFx(DEFAULT_AUDIO_EFFECTS)} disabled={!hasAudioEffects(fx)}>
+                Limpar efeitos
+              </ActionButton>
+              <p className="text-xs text-slate-500">Os efeitos valem para o trecho selecionado e entram no “Ouvir resultado” e na exportação.</p>
             </div>
           </Panel>
 

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, ArrowRight, Home, Lock, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, Clock, Home, Lock, Menu, Moon, Search, Star, Sun, X } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../registry/tools';
 import { VersionBadge } from './VersionBadge';
 import { CategoryIcon, ToolIcon } from './ToolIcon';
-import type { ToolCategoryId } from '../registry/types';
+import type { ToolCategoryId, ToolDefinition } from '../registry/types';
+import { matchesSearch } from '../utils/search';
+import { clearRecents, useToolPrefs } from '../utils/tool-prefs';
 
 interface LayoutProps {
   activeToolId: string | null;
@@ -59,15 +61,34 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
   }, []);
 
   const filteredTools = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return TOOLS;
-    return TOOLS.filter(
-      (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.description.toLowerCase().includes(q) ||
-        t.keywords.some((k) => k.toLowerCase().includes(q)),
-    );
+    if (!query.trim()) return TOOLS;
+    return TOOLS.filter((t) => matchesSearch(t, query));
   }, [query]);
+
+  const { favorites, recents } = useToolPrefs();
+  const byId = useMemo(() => new Map(TOOLS.map((t) => [t.id, t])), []);
+  const favoriteTools = favorites.map((id) => byId.get(id)).filter((t): t is ToolDefinition => Boolean(t));
+  const recentTools = recents.map((id) => byId.get(id)).filter((t): t is ToolDefinition => Boolean(t));
+
+  const toolLink = (tool: ToolDefinition) => (
+    <li key={tool.id}>
+      <button
+        type="button"
+        onClick={() => {
+          onSelectTool(tool.id);
+          setSidebarOpen(false);
+        }}
+        className={`flex w-full items-center gap-2 rounded-lg border-2 px-2 py-1 text-left text-sm transition-colors ${
+          activeToolId === tool.id
+            ? 'border-ink bg-lime font-bold text-ink shadow-hard-sm'
+            : 'border-transparent text-slate-700 hover:border-ink hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:border-slate-100 dark:hover:bg-slate-800 dark:hover:text-white'
+        }`}
+      >
+        <ToolIcon id={tool.id} category={tool.category} size="sm" />
+        <span className="truncate">{tool.name}</span>
+      </button>
+    </li>
+  );
 
   const isSearching = query.trim().length > 0;
 
@@ -146,6 +167,35 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             Início ({TOOLS.length} ferramentas)
           </button>
 
+          {!isSearching && favoriteTools.length > 0 ? (
+            <section aria-label="Favoritas" className="mb-4">
+              <h2 className="nb-label mb-1 flex items-center gap-1.5 px-2 normal-case">
+                <Star className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <span className="uppercase">Favoritas</span>
+              </h2>
+              <ul className="space-y-0.5">{favoriteTools.map(toolLink)}</ul>
+            </section>
+          ) : null}
+
+          {!isSearching && recentTools.length > 0 ? (
+            <section aria-label="Recentes" className="mb-4">
+              <div className="mb-1 flex items-center justify-between px-2">
+                <h2 className="nb-label flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5" strokeWidth={2.5} />
+                  Recentes
+                </h2>
+                <button
+                  type="button"
+                  onClick={clearRecents}
+                  className="text-[11px] font-bold text-slate-500 underline-offset-2 hover:underline dark:text-slate-400"
+                >
+                  Limpar
+                </button>
+              </div>
+              <ul className="space-y-0.5">{recentTools.map(toolLink)}</ul>
+            </section>
+          ) : null}
+
           {filteredTools.length === 0 ? (
             <p className="px-2 py-4 text-center text-xs text-slate-500">Nenhuma ferramenta encontrada.</p>
           ) : (
@@ -176,25 +226,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
                   </button>
                   {isExpanded ? (
                     <ul className="ml-5 mt-1 space-y-0.5 border-l-2 border-ink pl-2 dark:border-slate-500">
-                      {catTools.map((tool) => (
-                        <li key={tool.id}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onSelectTool(tool.id);
-                              setSidebarOpen(false);
-                            }}
-                            className={`flex w-full items-center gap-2 rounded-lg border-2 px-2 py-1 text-left text-sm transition-colors ${
-                              activeToolId === tool.id
-                                ? 'border-ink bg-lime font-bold text-ink shadow-hard-sm'
-                                : 'border-transparent text-slate-700 hover:border-ink hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:border-slate-100 dark:hover:bg-slate-800 dark:hover:text-white'
-                            }`}
-                          >
-                            <ToolIcon id={tool.id} category={tool.category} size="sm" />
-                            <span className="truncate">{tool.name}</span>
-                          </button>
-                        </li>
-                      ))}
+                      {catTools.map(toolLink)}
                     </ul>
                   ) : null}
                 </div>

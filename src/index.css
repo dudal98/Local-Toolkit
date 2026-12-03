@@ -189,6 +189,16 @@ label.border.border-slate-300 {
   box-shadow: 3px 3px 0 0 #f7f4dc;
 }
 
+/*
+ * Opção selecionada: além do verde, um ✓ antes do texto, para o estado não
+ * depender só da cor (botões sem texto, como as grades de posição, também ganham o ✓).
+ */
+.nb-btn.nb-on::before {
+  content: '✓';
+  margin-right: 0.35em;
+  font-weight: 700;
+}
+
 /* Movimento só em dispositivos com ponteiro e sem preferência por movimento reduzido. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .nb-btn,

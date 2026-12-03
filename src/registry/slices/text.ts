@@ -58,4 +58,28 @@ export const TEXT_TOOLS: ToolDefinition[] = [
     keywords: ['obsidian', 'markdown', 'wikilink', 'callout', 'guia', 'sintaxe', 'notas'],
     component: lazy(() => import('../../tools/text/markdown-obsidian-guide')),
   },
+  {
+    id: 'unicode-fonts',
+    name: 'Letras Estilizadas & Zalgo',
+    description: 'Transforme texto em negrito, cursiva, gótico, circulado e mais 18 estilos Unicode para bios e legendas, crie texto zalgo e volte qualquer um ao normal.',
+    category: 'text',
+    keywords: ['fonte', 'letras', 'negrito', 'cursiva', 'gótico', 'fancy text', 'unicode', 'instagram', 'bio', 'zalgo', 'glitch', 'estilizado', 'texto bonito', 'remover fonte'],
+    component: lazy(() => import('../../tools/text/unicode-fonts')),
+  },
+  {
+    id: 'list-tools',
+    name: 'Ferramentas de Lista & Soma',
+    description: 'Ordene listas, remova ou mostre repetidos, conte ocorrências, compare duas listas e some, tire média e mediana de números.',
+    category: 'text',
+    keywords: ['lista', 'ordenar', 'ordem alfabética', 'sort', 'duplicados', 'repetidos', 'únicos', 'contar', 'comparar listas', 'somar', 'soma', 'média', 'mediana', 'embaralhar', 'inverter'],
+    component: lazy(() => import('../../tools/text/list-tools')),
+  },
+  {
+    id: 'ascii-art-text',
+    name: 'Letreiro em ASCII Art',
+    description: 'Escreva textos grandes feitos de caracteres em 23 fontes FIGlet, com moldura ou como comentário de código.',
+    category: 'text',
+    keywords: ['ascii', 'ascii art', 'figlet', 'letreiro', 'banner', 'texto grande', 'terminal', 'readme', 'comentário'],
+    component: lazy(() => import('../../tools/text/ascii-art-text')),
+  },
 ];

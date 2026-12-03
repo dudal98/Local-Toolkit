@@ -91,6 +91,14 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/media/sound-generator')),
   },
   {
+    id: 'chiptune-maker',
+    name: 'Criador de Música 8-bit',
+    description: 'Componha músicas chiptune num sequenciador de 4 canais (pulso, triangular e ruído) e exporte em WAV.',
+    category: 'media',
+    keywords: ['8-bit', '8 bit', 'chiptune', 'música', 'sequenciador', 'retrô', 'retro', 'videogame', 'trilha', 'beat', 'piano roll', 'wav', 'bateria'],
+    component: lazy(() => import('../../tools/media/chiptune-maker')),
+  },
+  {
     id: 'metronome',
     name: 'Metrônomo',
     description: 'Metrônomo preciso com compasso, subdivisões, acento e tap tempo.',

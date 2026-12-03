@@ -71,6 +71,12 @@ import {
   ImageDown,
   ImageOff,
   ImagePlus,
+  ImageUp,
+  ListOrdered,
+  PaintBucket,
+  Gamepad2,
+  ScanText,
+  Smartphone,
   ImageUpscale,
   Info,
   Key,
@@ -165,11 +171,8 @@ export const CATEGORY_COLORS: Record<ToolCategoryId, string> = {
   files: '#FFA07A',
   utilities: '#FFE600',
   business: '#00C853',
-  social: '#7B2FBE',
+  social: '#7EE0C3',
 };
-
-/** Fundos escuros pedem ícone branco para manter o contraste. */
-const DARK_TILES = new Set(['#7B2FBE']);
 
 export const CATEGORY_ICONS: Record<ToolCategoryId, LucideIcon> = {
   images: Image,
@@ -204,6 +207,13 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   'og-image-maker': Share2,
   'meme-generator': Laugh,
   'avif-converter': ImagePlus,
+  'heic-converter': Smartphone,
+  'image-ocr': ScanText,
+  'text-to-image': ImageUp,
+  'image-color-replace': PaintBucket,
+  'unicode-fonts': CaseSensitive,
+  'list-tools': ListOrdered,
+  'ascii-art-text': SquareTerminal,
   'contact-sheet': LayoutGrid,
   'image-compare': Columns2,
   'image-watermark': Stamp,
@@ -263,6 +273,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   'media-recorder': Mic,
   'webcam-photo': Camera,
   'sound-generator': Volume2,
+  'chiptune-maker': Gamepad2,
   metronome: Timer,
   'video-inspector': Video,
   'video-audio-tools': Music,
@@ -412,7 +423,7 @@ export function IconTile({
     <span
       aria-hidden="true"
       style={{ backgroundColor: color }}
-      className={`inline-flex shrink-0 items-center justify-center border-ink dark:border-slate-100 ${DARK_TILES.has(color) ? 'text-white' : 'text-ink'} ${s.box} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center border-ink dark:border-slate-100 text-ink ${s.box} ${className}`}
     >
       <Icon className={s.icon} strokeWidth={2.5} />
     </span>

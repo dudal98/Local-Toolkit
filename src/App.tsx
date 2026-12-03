@@ -1,10 +1,15 @@
 import { Component, Fragment, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
-import { AlertTriangle, ArrowLeft, Home as HomeIcon, RotateCcw } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Home as HomeIcon, RotateCcw, Star } from 'lucide-react';
 import { Layout } from './components/Layout';
 import { CATEGORY_COLORS, ToolIcon } from './components/ToolIcon';
 import { Home } from './pages/Home';
 import { CATEGORIES, TOOLS } from './registry/tools';
 import { clearPendingFiles } from './utils/drop-router';
+import { hashForTool, toolIdFromHash } from './utils/tool-route';
+import { addRecent, toggleFavorite, useToolPrefs } from './utils/tool-prefs';
+
+const TOOL_IDS = new Set(TOOLS.map((t) => t.id));
+const idFromLocation = () => (typeof window === 'undefined' ? null : toolIdFromHash(window.location.hash, TOOL_IDS));
 
 interface ToolErrorBoundaryProps {
   resetKey: string;
@@ -102,7 +107,29 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
 }
 
 export default function App() {
-  const [activeToolId, setActiveToolId] = useState<string | null>(null);
+  // A ferramenta aberta vem do endereço (#/id): recarregar mantém a ferramenta e o link pode ser compartilhado.
+  const [activeToolId, setActiveToolId] = useState<string | null>(idFromLocation);
+  const { favorites } = useToolPrefs();
+
+  // Botões voltar/avançar do navegador e links colados com #/id.
+  useEffect(() => {
+    const sync = () => setActiveToolId(idFromLocation());
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, []);
+
+  // Cada troca de ferramenta vira uma entrada no histórico e entra nas recentes (só neste navegador).
+  useEffect(() => {
+    if (idFromLocation() !== activeToolId) {
+      const url = `${window.location.pathname}${window.location.search}${hashForTool(activeToolId)}`;
+      window.history.pushState(null, '', url);
+    }
+    if (activeToolId) addRecent(activeToolId);
+  }, [activeToolId]);
   const activeTool = TOOLS.find((t) => t.id === activeToolId) ?? null;
   const activeCategory = activeTool
     ? CATEGORIES.find((c) => c.id === activeTool.category) ?? null
@@ -154,6 +181,19 @@ export default function App() {
                   {activeCategory.label}
                 </span>
               ) : null}
+              <button
+                type="button"
+                onClick={() => toggleFavorite(activeTool.id)}
+                aria-pressed={favorites.includes(activeTool.id)}
+                className={`nb-btn ml-auto inline-flex items-center gap-1.5 px-3 py-1 text-xs ${
+                  favorites.includes(activeTool.id)
+                    ? 'bg-lime text-ink'
+                    : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink'
+                }`}
+              >
+                <Star className="h-3.5 w-3.5" strokeWidth={2.5} fill={favorites.includes(activeTool.id) ? 'currentColor' : 'none'} />
+                {favorites.includes(activeTool.id) ? 'Favorita' : 'Favoritar'}
+              </button>
             </div>
             <h1 className="flex items-center gap-4 text-[clamp(28px,4vw,44px)]">
               <ToolIcon id={activeTool.id} category={activeTool.category} size="lg" />

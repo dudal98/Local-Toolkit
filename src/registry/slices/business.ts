@@ -15,9 +15,9 @@ export const BUSINESS_TOOLS: ToolDefinition[] = [
     id: 'margin-markup-calculator',
     name: 'Calculadora de Margem, Markup & Negócios',
     description:
-      'Calcule margem de lucro, markup, ponto de equilíbrio, projeção de receita, comissão, salário e métricas de marketing (ROAS, CTR, CPC, CPM).',
+      'Calcule margem de lucro, markup, ponto de equilíbrio, projeção de receita, comissão, salário, valor da hora de freelancer e métricas de marketing (ROAS, CTR, CPC, CPM).',
     category: 'business',
-    keywords: ['margem', 'markup', 'lucro', 'comissao', 'salario', 'receita', 'breakeven', 'roas', 'roi', 'ctr', 'cpc', 'cpm', 'conversão', 'marketing'],
+    keywords: ['margem', 'markup', 'lucro', 'comissao', 'salario', 'receita', 'breakeven', 'roas', 'roi', 'ctr', 'cpc', 'cpm', 'conversão', 'marketing', 'freelancer', 'freela', 'valor da hora', 'orçamento'],
     component: lazy(() => import('../../tools/business/margin-markup-calculator')),
   },
 ];

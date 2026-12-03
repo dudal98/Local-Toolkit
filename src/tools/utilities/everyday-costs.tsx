@@ -3,8 +3,9 @@ import { Plus, X } from 'lucide-react';
 import { ActionButton, CheckboxField, ChipGroup, ErrorNote, NumberField, Panel, SelectField, TextField } from '../../components/ui';
 import { StatCard, StatGrid, brl, num } from '../../components/calc-ui';
 import { APPLIANCES, energyCost, ethanolOrGasoline, fuelTrip, splitBill } from '../../utils/health-costs';
+import { UNITS, comparePrices, type PackOption, type UnitId } from '../../utils/everyday-math';
 
-type View = 'fuel' | 'energy' | 'bill';
+type View = 'fuel' | 'energy' | 'bill' | 'unit';
 
 function attempt<T>(fn: () => T): { value: T | null; error: string | null } {
   try {
@@ -177,6 +178,63 @@ function BillView() {
   );
 }
 
+let packId = 0;
+type PackRow = PackOption & { id: number };
+const pack = (label: string, price: number, amount: number, unit: UnitId, packs = 1): PackRow => ({ id: ++packId, label, price, amount, unit, packs });
+
+const BASE_LABEL: Record<string, string> = { kg: 'kg', l: 'litro', un: 'unidade', m: 'metro', folha: 'folha/rolo' };
+
+function UnitPriceView() {
+  const [rows, setRows] = useState<PackRow[]>(() => [pack('Embalagem pequena', 7.49, 500, 'g'), pack('Embalagem grande', 12.9, 1, 'kg'), pack('Leve 3 pague 2', 14.98, 500, 'g', 3)]);
+  const update = (id: number, patch: Partial<PackRow>) => setRows((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+  const r = attempt(() => comparePrices(rows));
+  const byId = new Map(r.value?.map((x, i) => [rows.filter((o) => o.price > 0 && o.amount > 0 && o.packs > 0)[i]?.id, x]) ?? []);
+  const best = r.value?.find((x) => x.best);
+  return (
+    <Panel title="Qual embalagem compensa?">
+      <div className="space-y-2">
+        {rows.map((o) => {
+          const res = byId.get(o.id);
+          return (
+            <div key={o.id} className={`grid items-end gap-2 rounded-lg p-2 sm:grid-cols-[1fr_7rem_6rem_8rem_5rem_9rem_auto] ${res?.best ? 'bg-lime/40 dark:bg-lime/10' : ''}`}>
+              <TextField label="Produto" value={o.label} onChange={(v) => update(o.id, { label: v })} />
+              <NumberField label="Preço (R$)" value={o.price} min={0} step={0.01} onChange={(v) => update(o.id, { price: v })} />
+              <NumberField label="Quantidade" value={o.amount} min={0} step={0.1} onChange={(v) => update(o.id, { amount: v })} />
+              <SelectField label="Unidade" value={o.unit} onChange={(v) => update(o.id, { unit: v })} options={UNITS.map((u) => ({ id: u.id, label: u.label }))} />
+              <NumberField label="Embalagens" value={o.packs} min={1} onChange={(v) => update(o.id, { packs: v })} />
+              <div className="pb-2 text-sm tabular-nums">
+                {res ? (
+                  <>
+                    <strong>{brl(res.perBase)}</strong>/{BASE_LABEL[res.base]}
+                    <span className="block text-xs text-slate-500">{res.best ? 'mais barato' : `+${num(res.overBest, 1)}%`}</span>
+                  </>
+                ) : (
+                  '—'
+                )}
+              </div>
+              <button type="button" aria-label={`Remover ${o.label}`} onClick={() => setRows((rs) => rs.filter((x) => x.id !== o.id))} className="mb-1 rounded p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-3">
+        <ActionButton variant="secondary" icon={<Plus className="h-4 w-4" />} onClick={() => setRows((rs) => [...rs, pack(`Opção ${rs.length + 1}`, 0, 1, rs[0]?.unit ?? 'un')])}>
+          Adicionar opção
+        </ActionButton>
+      </div>
+      <ErrorNote message={r.error} />
+      {best && r.value && r.value.length > 1 && (
+        <p className="mt-4 text-lg font-bold text-slate-900 dark:text-slate-100">
+          Compensa: {best.label} ({brl(best.perBase)} por {BASE_LABEL[best.base]}).
+        </p>
+      )}
+      <p className="mt-1 text-xs text-slate-500">Em promoções do tipo leve 3 pague 2, informe o preço total pago e o número de embalagens.</p>
+    </Panel>
+  );
+}
+
 export default function EverydayCosts() {
   const [view, setView] = useState<View>('fuel');
   return (
@@ -188,11 +246,13 @@ export default function EverydayCosts() {
           { id: 'fuel', label: 'Combustível' },
           { id: 'energy', label: 'Energia elétrica' },
           { id: 'bill', label: 'Dividir conta' },
+          { id: 'unit', label: 'Preço por unidade' },
         ]}
       />
       {view === 'fuel' && <FuelView />}
       {view === 'energy' && <EnergyView />}
       {view === 'bill' && <BillView />}
+      {view === 'unit' && <UnitPriceView />}
     </div>
   );
 }

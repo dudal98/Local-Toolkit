@@ -62,7 +62,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'utilities',
     label: 'Utilitários',
-    description: 'Calculadora científica, conversores, sorteios, timers, saúde, custos do dia a dia, matemática e finanças.',
+    description: 'Calculadora científica, regra de três, banco de horas, conversores, sorteios, timers, saúde, custos do dia a dia, matemática e finanças.',
   },
   {
     id: 'business',

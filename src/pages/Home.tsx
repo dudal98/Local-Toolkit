@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Lock } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../registry/tools';
 import { DropAnything } from '../components/DropAnything';
+import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
 import type { ToolCategoryId, ToolDefinition } from '../registry/types';
 
 interface HomeProps {
@@ -39,12 +40,12 @@ export function Home({ onSelectTool }: HomeProps) {
   };
 
   const chipClass = (active: boolean, disabled = false) =>
-    `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+    `nb-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm ${
       active
-        ? 'border-ink bg-ink text-white dark:border-lime dark:bg-lime dark:text-ink'
+        ? 'bg-ink text-white dark:bg-lime dark:text-ink'
         : disabled
-          ? 'cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-600'
-          : 'border-ink bg-white text-ink hover:bg-lime dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-lime dark:hover:text-ink'
+          ? 'cursor-not-allowed bg-slate-50 text-slate-400 opacity-60 dark:bg-slate-900/50 dark:text-slate-600'
+          : 'bg-white text-ink hover:bg-lime dark:bg-slate-900 dark:text-slate-200 dark:hover:text-ink'
     }`;
 
   return (
@@ -52,13 +53,16 @@ export function Home({ onSelectTool }: HomeProps) {
       {/* Hero */}
       <section className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-1.5 rounded-lg border border-ink bg-lime px-3 py-1 text-xs font-medium text-ink">
+          <div className="inline-flex -rotate-1 items-center gap-1.5 rounded-lg border-2 border-ink bg-lime px-3 py-1 text-xs font-bold text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm">
             <Lock className="h-3.5 w-3.5" />
             100% Client-Side · Funciona Offline
           </div>
-          <h1 className="text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Local Toolkit
-            <span className="mt-2 block text-2xl font-normal text-slate-600 dark:text-slate-300 sm:text-3xl">
+          <h1 className="text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            Local{' '}
+            <span className="inline-block rotate-1 rounded-xl border-[3px] border-ink bg-lime px-3 text-ink shadow-hard dark:border-slate-50 dark:shadow-hard-light">
+              Toolkit
+            </span>
+            <span className="mt-4 block text-2xl font-medium text-slate-600 dark:text-slate-300 sm:text-3xl">
               ferramentas que trabalham no seu navegador, não na nuvem.
             </span>
           </h1>
@@ -70,7 +74,7 @@ export function Home({ onSelectTool }: HomeProps) {
           <button
             type="button"
             onClick={scrollToTools}
-            className="inline-flex items-center gap-2 rounded-lg bg-ink px-6 py-3.5 text-base font-medium text-white transition-colors hover:bg-ink-soft dark:bg-lime dark:text-ink dark:hover:bg-lime/90"
+            className="nb-btn inline-flex items-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-base text-white dark:bg-lime dark:text-ink"
           >
             Explorar ferramentas
             <ArrowDown className="h-4 w-4" />
@@ -84,21 +88,21 @@ export function Home({ onSelectTool }: HomeProps) {
       {/* Faixa de números (no lugar da faixa de logotipos do template) */}
       <section aria-label="Resumo" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {[
-          { value: String(TOOLS.length), label: 'ferramentas' },
-          { value: String(CATEGORIES.length), label: 'categorias' },
-          { value: '0', label: 'uploads' },
-          { value: '100%', label: 'offline' },
+          { value: String(TOOLS.length), label: 'ferramentas', color: '#B9FF66' },
+          { value: String(CATEGORIES.length), label: 'categorias', color: '#B7A6F2' },
+          { value: '0', label: 'uploads', color: '#F07A68' },
+          { value: '100%', label: 'offline', color: '#FFD966' },
         ].map((s) => (
-          <div key={s.label} className="flex items-baseline gap-2 border-l-2 border-lime pl-3">
-            <span className="text-3xl font-medium tabular-nums">{s.value}</span>
-            <span className="text-sm text-slate-500 dark:text-slate-400">{s.label}</span>
+          <div key={s.label} style={{ backgroundColor: s.color }} className="flex items-baseline gap-2 rounded-xl border-2 border-ink px-4 py-3 text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm">
+            <span className="text-3xl font-bold tabular-nums">{s.value}</span>
+            <span className="text-sm font-medium">{s.label}</span>
           </div>
         ))}
       </section>
 
       <section id="ferramentas" className="scroll-mt-20 space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
-          <h2 className="pz-tag w-fit text-3xl font-medium sm:text-4xl">Ferramentas</h2>
+          <h2 className="pz-tag w-fit text-3xl sm:text-4xl">Ferramentas</h2>
           <p className="max-w-xl text-sm text-slate-700 dark:text-slate-300">
             Escolha uma categoria para filtrar, ou use a busca da barra lateral (Ctrl K).
           </p>
@@ -139,7 +143,10 @@ export function Home({ onSelectTool }: HomeProps) {
         return (
           <section key={category.id} className="space-y-6">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
-              <h2 className="pz-tag w-fit shrink-0 text-2xl font-medium sm:text-3xl">{category.label}</h2>
+              <h2 className="flex shrink-0 items-center gap-3 text-2xl sm:text-3xl">
+                <CategoryIcon category={category.id} size="lg" />
+                {category.label}
+              </h2>
               <p className="max-w-xl text-sm text-slate-700 dark:text-slate-300">
                 {category.description}
                 <span className="ml-2 whitespace-nowrap text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -154,7 +161,7 @@ export function Home({ onSelectTool }: HomeProps) {
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((tool, index) => (
-                  <ToolCard key={tool.id} tool={tool} variant={CARD_VARIANTS[index % CARD_VARIANTS.length]} onSelect={onSelectTool} />
+                  <ToolCard key={tool.id} tool={tool} index={index} onSelect={onSelectTool} />
                 ))}
               </div>
             )}
@@ -165,53 +172,24 @@ export function Home({ onSelectTool }: HomeProps) {
   );
 }
 
-type CardVariant = 'gray' | 'lime' | 'dark';
-const CARD_VARIANTS: readonly CardVariant[] = ['gray', 'lime', 'dark'];
-
-const CARD_STYLES: Record<CardVariant, { card: string; title: string; text: string; circle: string; link: string }> = {
-  gray: {
-    card: 'bg-slate-50 dark:bg-slate-900',
-    title: 'bg-lime text-ink',
-    text: 'text-slate-700 dark:text-slate-300',
-    circle: 'bg-ink text-lime dark:bg-lime dark:text-ink',
-    link: 'text-ink dark:text-slate-100',
-  },
-  lime: {
-    card: 'bg-lime',
-    title: 'bg-white text-ink',
-    text: 'text-ink/80',
-    circle: 'bg-ink text-lime',
-    link: 'text-ink',
-  },
-  dark: {
-    card: 'bg-ink dark:bg-slate-800',
-    title: 'bg-white text-ink',
-    text: 'text-slate-300',
-    circle: 'bg-white text-ink',
-    link: 'text-white',
-  },
-};
-
-function ToolCard({ tool, variant, onSelect }: { tool: ToolDefinition; variant: CardVariant; onSelect: (id: string) => void }) {
-  const s = CARD_STYLES[variant];
+function ToolCard({ tool, index, onSelect }: { tool: ToolDefinition; index: number; onSelect: (id: string) => void }) {
   return (
     <button
       type="button"
       onClick={() => onSelect(tool.id)}
-      className={`group flex min-h-[11rem] flex-col items-start justify-between gap-4 rounded-2xl border border-ink p-6 text-left shadow-hard transition-transform hover:-translate-y-0.5 dark:border-slate-700 dark:shadow-none ${s.card}`}
+      className="nb-card nb-press group flex min-h-[11rem] min-w-0 flex-col items-start gap-3 p-5 text-left transition-[transform,box-shadow] duration-100"
     >
-      <span className="space-y-2">
-        <span className={`inline rounded-[7px] px-1.5 py-0.5 text-lg font-medium leading-relaxed [box-decoration-break:clone] ${s.title}`}>
-          {tool.name}
+      <span className="flex w-full items-center justify-between gap-3">
+        <ToolIcon id={tool.id} category={tool.category} size="lg" />
+        <span className="flex items-center gap-2">
+          <span className="font-mono text-sm font-bold text-slate-400 dark:text-slate-500">{String(index + 1).padStart(2, '0')}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink bg-white text-ink transition-transform group-hover:rotate-45 group-hover:bg-lime dark:border-slate-50 dark:bg-slate-800 dark:text-slate-50 dark:group-hover:text-ink">
+            <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
+          </span>
         </span>
-        <span className={`block text-sm ${s.text}`}>{tool.description}</span>
       </span>
-      <span className={`flex items-center gap-2.5 whitespace-nowrap text-sm font-medium ${s.link}`}>
-        <span className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform group-hover:rotate-45 ${s.circle}`}>
-          <ArrowUpRight className="h-4 w-4" />
-        </span>
-        Abrir ferramenta
-      </span>
+      <span className="block w-full break-words text-lg font-bold leading-tight text-ink dark:text-slate-50">{tool.name}</span>
+      <span className="block text-sm text-slate-700 dark:text-slate-300">{tool.description}</span>
     </button>
   );
 }

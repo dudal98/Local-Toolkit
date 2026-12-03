@@ -1,29 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import {
-  AlignLeft,
-  Briefcase,
-  ChevronDown,
-  ChevronRight,
-  Code2,
-  Database,
-  FileText,
-  Film,
-  FolderOpen,
-  Home,
-  Image as ImageIcon,
-  Lock,
-  Menu,
-  Moon,
-  Palette,
-  Search,
-  Share2,
-  ShieldCheck,
-  Sun,
-  Wrench,
-  X,
-} from 'lucide-react';
+import { ChevronDown, ChevronRight, Home, Lock, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { CATEGORIES, TOOLS } from '../registry/tools';
 import { VersionBadge } from './VersionBadge';
+import { CategoryIcon, ToolIcon } from './ToolIcon';
 import type { ToolCategoryId } from '../registry/types';
 
 interface LayoutProps {
@@ -31,21 +10,6 @@ interface LayoutProps {
   onSelectTool: (id: string | null) => void;
   children: ReactNode;
 }
-
-const CATEGORY_ICONS: Record<ToolCategoryId, typeof ImageIcon> = {
-  images: ImageIcon,
-  pdf: FileText,
-  media: Film,
-  data: Database,
-  dev: Code2,
-  text: AlignLeft,
-  design: Palette,
-  security: ShieldCheck,
-  files: FolderOpen,
-  utilities: Wrench,
-  business: Briefcase,
-  social: Share2,
-};
 
 export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
   const [query, setQuery] = useState('');
@@ -107,7 +71,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
   const isSearching = query.trim().length > 0;
 
   return (
-    <div className="flex min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen bg-paper text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       {sidebarOpen ? (
         <button
           type="button"
@@ -119,7 +83,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-ink bg-white transition-transform dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r-2 border-ink bg-white transition-transform dark:border-slate-50 dark:bg-slate-900 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -156,9 +120,9 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar ferramenta..."
               aria-label="Buscar ferramenta"
-              className="w-full rounded-lg border border-ink bg-white py-2 pl-9 pr-16 text-sm outline-none placeholder:text-slate-400 focus:shadow-hard-sm dark:border-slate-700 dark:bg-slate-800"
+              className="w-full rounded-lg border-2 border-ink bg-white py-2 pl-9 pr-16 text-sm shadow-hard-sm outline-none placeholder:text-slate-400 focus:bg-lime/20 dark:border-slate-50 dark:bg-slate-800 dark:shadow-hard-light-sm"
             />
-            <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+            <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-ink bg-slate-100 dark:border-slate-500 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-900 dark:text-slate-400">
               Ctrl K
             </kbd>
           </div>
@@ -171,10 +135,10 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               onSelectTool(null);
               setSidebarOpen(false);
             }}
-            className={`mb-4 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            className={`nb-btn mb-4 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm ${
               activeToolId === null
-                ? 'bg-ink text-white dark:bg-lime dark:text-ink'
-                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'bg-lime text-ink'
+                : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink'
             }`}
           >
             <Home className="h-4 w-4" />
@@ -187,7 +151,6 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             CATEGORIES.map((cat) => {
               const catTools = filteredTools.filter((t) => t.category === cat.id);
               if (catTools.length === 0) return null;
-              const Icon = CATEGORY_ICONS[cat.id];
               const isExpanded = isSearching || Boolean(expandedCats[cat.id]);
               return (
                 <div key={cat.id} className="mb-2">
@@ -195,12 +158,10 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
                     type="button"
                     onClick={() => toggleCategory(cat.id)}
                     aria-expanded={isExpanded}
-                    className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-sm font-medium text-ink hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
+                    className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-sm font-bold text-ink hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-slate-800"
                   >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-lime text-ink">
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <CategoryIcon category={cat.id} />
                       <span className="truncate">{cat.label}</span>
                     </span>
                     <span className="flex shrink-0 items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -213,7 +174,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
                     </span>
                   </button>
                   {isExpanded ? (
-                    <ul className="ml-5 mt-1 space-y-0.5 border-l border-slate-200 pl-2 dark:border-slate-700">
+                    <ul className="ml-5 mt-1 space-y-0.5 border-l-2 border-ink pl-2 dark:border-slate-500">
                       {catTools.map((tool) => (
                         <li key={tool.id}>
                           <button
@@ -222,13 +183,14 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
                               onSelectTool(tool.id);
                               setSidebarOpen(false);
                             }}
-                            className={`w-full rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors ${
+                            className={`flex w-full items-center gap-2 rounded-lg border-2 px-2 py-1 text-left text-sm transition-colors ${
                               activeToolId === tool.id
-                                ? 'bg-lime font-medium text-ink'
-                                : 'text-slate-600 hover:bg-slate-100 hover:text-ink dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                                ? 'border-ink bg-lime font-bold text-ink shadow-hard-sm'
+                                : 'border-transparent text-slate-700 hover:border-ink hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:border-slate-50 dark:hover:bg-slate-800 dark:hover:text-white'
                             }`}
                           >
-                            {tool.name}
+                            <ToolIcon id={tool.id} category={tool.category} size="sm" />
+                            <span className="truncate">{tool.name}</span>
                           </button>
                         </li>
                       ))}
@@ -241,8 +203,8 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
         </nav>
 
         <div className="p-4">
-          <div className="flex items-center gap-2 rounded-xl bg-ink px-3 py-2.5 text-xs font-medium text-white dark:border dark:border-slate-700">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-lime text-ink">
+          <div className="flex items-center gap-2 rounded-xl border-2 border-ink bg-ink px-3 py-2.5 text-xs font-bold text-white shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md border-2 border-white bg-lime text-ink">
               <Lock className="h-3.5 w-3.5" />
             </span>
             100% Local · 0 Uploads
@@ -252,12 +214,12 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
 
       {/* Main */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90 lg:px-8">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b-2 border-ink bg-paper/95 px-4 py-3 backdrop-blur dark:border-slate-50 dark:bg-slate-950/95 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-lg border border-ink p-1.5 text-ink hover:bg-lime dark:border-slate-700 dark:text-slate-200 dark:hover:text-ink lg:hidden"
+              className="nb-btn rounded-lg bg-white p-1.5 text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink lg:hidden"
               aria-label="Abrir menu"
             >
               <Menu className="h-5 w-5" />
@@ -271,7 +233,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
-            className="ml-3 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-ink px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:text-slate-100 dark:hover:border-lime dark:hover:text-ink"
+            className="nb-btn ml-3 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-3 py-1.5 text-sm text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
             aria-label="Alternar tema"
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -281,7 +243,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-10 lg:py-10">{children}</main>
 
-        <footer className="mx-4 mb-4 rounded-t-3xl bg-ink px-6 py-6 text-sm text-slate-300 lg:mx-10">
+        <footer className="mx-4 mb-4 rounded-2xl border-2 border-ink bg-ink px-6 py-6 shadow-hard dark:border-slate-50 dark:shadow-hard-light text-sm text-slate-300 lg:mx-10">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <span className="flex items-center gap-2 font-bold text-white">
               <BrandMark light />

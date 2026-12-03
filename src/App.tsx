@@ -1,6 +1,7 @@
 import { Component, Fragment, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react';
 import { AlertTriangle, ArrowLeft, Home as HomeIcon, RotateCcw } from 'lucide-react';
 import { Layout } from './components/Layout';
+import { CATEGORY_COLORS, ToolIcon } from './components/ToolIcon';
 import { Home } from './pages/Home';
 import { CATEGORIES, TOOLS } from './registry/tools';
 import { clearPendingFiles } from './utils/drop-router';
@@ -135,31 +136,35 @@ export default function App() {
     <Layout activeToolId={activeToolId} onSelectTool={setActiveToolId}>
       {activeTool ? (
         <div className="space-y-6">
-          <div className="flex flex-col gap-3 rounded-3xl bg-slate-50 p-6 dark:bg-slate-900 sm:p-8">
+          <div className="nb-card flex flex-col gap-3 p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setActiveToolId(null)}
-                className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-ink bg-white px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
+                className="nb-btn inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-3 py-1 text-xs text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Voltar para todas as ferramentas
               </button>
               {activeCategory ? (
-                <span className="rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white dark:bg-slate-700">
+                <span
+                  style={{ backgroundColor: CATEGORY_COLORS[activeCategory.id] }}
+                  className="rounded-lg border-2 border-ink px-2.5 py-0.5 text-[11px] font-bold text-ink dark:border-slate-50"
+                >
                   {activeCategory.label}
                 </span>
               ) : null}
             </div>
-            <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
-              <span className="pz-tag">{activeTool.name}</span>
+            <h1 className="flex items-center gap-4 text-3xl tracking-tight sm:text-4xl">
+              <ToolIcon id={activeTool.id} category={activeTool.category} size="lg" />
+              <span>{activeTool.name}</span>
             </h1>
             <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">{activeTool.description}</p>
           </div>
           <ToolErrorBoundary resetKey={activeTool.id} onBackHome={() => setActiveToolId(null)}>
             <Suspense
               fallback={
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+                <div className="rounded-2xl border-2 border-dashed border-ink bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
                   Carregando ferramenta...
                 </div>
               }

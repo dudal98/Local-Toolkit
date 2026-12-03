@@ -41,19 +41,20 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-white font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-paper font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
   }
   h1,
   h2,
   h3 {
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
   ::selection {
     background: #b9ff66;
     color: #191a23;
   }
   :focus-visible {
-    outline: 2px solid rgb(var(--accent-600));
+    outline: 3px solid rgb(var(--accent-600));
     outline-offset: 2px;
   }
 }
@@ -68,10 +69,72 @@
 @layer components {
   /* Selo de título em destaque verde (assinatura visual do Positivus). */
   .pz-tag {
-    @apply inline-block rounded-[7px] bg-lime px-2 py-0.5 text-ink;
+    @apply inline-block -rotate-1 rounded-md border-2 border-ink bg-lime px-2.5 py-0.5 text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm;
   }
   /* Card com borda escura e sombra "dura" deslocada. */
   .pz-card {
-    @apply rounded-2xl border border-ink shadow-hard dark:border-slate-700 dark:shadow-hard-lime;
+    @apply rounded-2xl border-2 border-ink shadow-hard dark:border-slate-50 dark:shadow-hard-light;
+  }
+}
+
+/*
+ * Neobrutalismo (aplicado a todas as ferramentas sem mexer em cada arquivo):
+ * contornos escuros grossos, sombras sólidas deslocadas e botões que "afundam" ao clicar.
+ */
+.border.border-ink {
+  border-width: 2px;
+}
+.dark .border.border-ink {
+  border-color: #f3f3f3;
+}
+button.bg-indigo-600,
+a.bg-indigo-600,
+label.bg-indigo-600 {
+  border: 2px solid #191a23;
+  box-shadow: 3px 3px 0 0 #191a23;
+  font-weight: 700;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    background-color 0.15s ease;
+}
+.dark button.bg-indigo-600,
+.dark a.bg-indigo-600,
+.dark label.bg-indigo-600 {
+  border-color: #f3f3f3;
+  box-shadow: 3px 3px 0 0 #f3f3f3;
+}
+
+@layer components {
+  /* Superfície padrão: borda grossa + sombra dura. */
+  .nb-card {
+    @apply rounded-2xl border-2 border-ink bg-white shadow-hard dark:border-slate-50 dark:bg-slate-900 dark:shadow-hard-light;
+  }
+  /* Botão neobrutalista com efeito de pressionar. */
+  .nb-btn {
+    @apply border-2 border-ink font-bold shadow-hard-sm transition-[transform,box-shadow,background-color] duration-75 dark:border-slate-50 dark:shadow-hard-light-sm;
+  }
+  .nb-btn:not(:disabled):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 #191a23;
+  }
+  .dark .nb-btn:not(:disabled):hover {
+    box-shadow: 4px 4px 0 0 #f3f3f3;
+  }
+  .nb-btn:not(:disabled):active,
+  button.bg-indigo-600:not(:disabled):active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  .nb-press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 #191a23;
+  }
+  .dark .nb-press:hover {
+    box-shadow: 7px 7px 0 0 #f3f3f3;
+  }
+  .nb-press:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 #191a23;
   }
 }

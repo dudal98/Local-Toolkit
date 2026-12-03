@@ -56,11 +56,13 @@ export function DropZone({
       onDrop={onDrop}
       className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 text-center transition-colors ${
         dragging
-          ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/30'
-          : 'border-slate-300 bg-white hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-indigo-500'
+          ? 'border-ink bg-lime/40 dark:border-lime dark:bg-lime/10'
+          : 'border-ink bg-white hover:bg-lime/20 dark:border-slate-400 dark:bg-slate-900 dark:hover:border-lime'
       }`}
     >
-      <Upload className="mb-3 h-8 w-8 text-indigo-500" />
+      <span className="mb-3 flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-50 dark:shadow-hard-light-sm">
+        <Upload className="h-6 w-6" strokeWidth={2.25} />
+      </span>
       <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{label}</p>
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
       <input

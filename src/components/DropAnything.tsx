@@ -179,7 +179,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
       {note && <p className="mt-3 text-sm font-medium text-ink dark:text-amber-300">{note}</p>}
 
       {result && (
-        <div className="relative mt-6 rounded-2xl border-2 border-ink bg-white p-4 text-ink dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100">
+        <div className="relative mt-6 rounded-2xl border-2 border-ink bg-white p-4 text-ink dark:border-slate-50 dark:bg-slate-950 dark:text-slate-100 shadow-hard-sm dark:shadow-hard-light-sm">
           <button type="button" aria-label="Limpar" onClick={() => setResult(null)} className="absolute right-3 top-3 rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800">
             <X className="h-4 w-4" />
           </button>

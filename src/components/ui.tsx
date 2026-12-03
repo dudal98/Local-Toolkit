@@ -6,9 +6,9 @@ import { takePendingFiles } from '../utils/drop-router';
 
 export function Panel({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl border border-ink bg-white p-5 shadow-hard-sm dark:border-slate-700 dark:bg-slate-900 dark:shadow-none ${className}`}>
+    <div className={`nb-card p-5 ${className}`}>
       {title && (
-        <h2 className="mb-4 w-fit rounded-[7px] bg-lime px-2 py-0.5 text-sm font-medium text-ink">{title}</h2>
+        <h2 className="mb-4 w-fit rounded-md border-2 border-ink bg-lime px-2 py-0.5 text-sm font-bold text-ink">{title}</h2>
       )}
       {children}
     </div>
@@ -16,7 +16,7 @@ export function Panel({ title, children, className = '' }: { title?: string; chi
 }
 
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-shadow focus:border-ink focus:shadow-hard-sm dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-lime dark:focus:shadow-none';
+  'w-full rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-shadow focus:shadow-hard-sm dark:border-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-lime dark:focus:shadow-hard-lime';
 
 export function TextField({
   label,
@@ -189,10 +189,10 @@ export function ChipGroup<T extends string>({
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+          className={`nb-btn rounded-lg px-3 py-1.5 text-xs ${
             value === o.id
-              ? 'border-ink bg-ink text-white dark:border-lime dark:bg-lime dark:text-ink'
-              : 'border-ink bg-white text-ink hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
+              ? 'bg-lime text-ink'
+              : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
           }`}
         >
           {o.label}
@@ -220,10 +220,10 @@ export function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`nb-btn inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50 ${
         variant === 'primary'
-          ? 'bg-ink text-white hover:bg-ink-soft dark:bg-lime dark:text-ink dark:hover:bg-lime/90'
-          : 'border border-ink bg-white text-ink hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
+          ? 'bg-lime text-ink'
+          : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
       }`}
     >
       {icon}
@@ -260,7 +260,7 @@ export function CopyButton({ text, label = 'Copiar' }: { text: string; label?: s
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1 rounded-lg border border-ink bg-white px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink"
+      className="nb-btn inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? 'Copiado!' : label}
@@ -315,7 +315,7 @@ export function TextFileButton({ accept, onText, label = 'Abrir arquivo' }: { ac
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-ink bg-white px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink">
+    <label className="nb-btn inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink">
       {label}
       <input
         type="file"

@@ -42,4 +42,12 @@ export const TEXT_TOOLS: ToolDefinition[] = [
     keywords: ["maiúsculas", "minúsculas", "slug", "camelcase", "limpar texto", "lorem ipsum", "caixa", "localizar", "substituir", "regex", "extrair", "email", "url", "telefone", "numerar linhas", "embaralhar", "inverter linhas", "repetidas", "espaços"],
     component: lazy(() => import('../../tools/text/text-transforms')),
   },
+  {
+    id: 'markdown-tools',
+    name: 'Ferramentas de Markdown',
+    description: 'Gere sumário com âncoras, extraia e confira links, padronize a formatação e converta HTML em Markdown.',
+    category: 'text',
+    keywords: ['markdown', 'md', 'sumário', 'toc', 'índice', 'links', 'âncoras', 'formatar', 'html para markdown', 'readme'],
+    component: lazy(() => import('../../tools/text/markdown-tools')),
+  },
 ];

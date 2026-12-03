@@ -104,7 +104,9 @@ Ganho alto com pouco código, reaproveitando a interface e os utilitários atuai
 
 ### 4.1 O que ainda falta (revisão de 03/12/2026)
 
-Das 287 lacunas acima, **257 foram fechadas** pelas ondas 3A, 3B e 3C-1, **6 foram descartadas** e **24 continuam em aberto**. A conferência foi feita contra o código atual (139 ferramentas), procurando cada função dentro das ferramentas existentes.
+Das 287 lacunas acima, **257 foram fechadas** pelas ondas 3A, 3B e 3C-1, **6 foram descartadas** e **24 continuavam em aberto**. O usuário pediu para fechá-las na ordem Texto → Utilitários → Desenvolvedor → Imagens.
+
+> **Progresso:** bloco Texto concluído em 03/12/2026 com a ferramenta `markdown-tools` (sumário com âncoras do GitHub, extração e conferência de links, formatador e HTML → Markdown com colagem de páginas), fechando as 4 lacunas de texto. Restam 20. A conferência foi feita contra o código atual (139 ferramentas), procurando cada função dentro das ferramentas existentes.
 
 **Em aberto (24):**
 
@@ -124,10 +126,10 @@ Das 287 lacunas acima, **257 foram fechadas** pelas ondas 3A, 3B e 3C-1, **6 for
 | Desenvolvedor | `httpie-generator` | Saída em HTTPie no conversor de cURL |
 | Desenvolvedor | `regex-escape` | Escapar texto para usar dentro de uma regex |
 | Desenvolvedor | `regex-splitter` | Dividir texto por uma regex |
-| Texto | `html-to-markdown` | Converter HTML em Markdown |
-| Texto | `markdown-toc` | Gerar sumário a partir dos títulos |
-| Texto | `markdown-link-extractor` | Listar links e imagens de um Markdown |
-| Texto | `markdown-formatter` | Padronizar a formatação de um Markdown |
+| Texto | ~~`html-to-markdown`~~ ✅ | Converter HTML em Markdown |
+| Texto | ~~`markdown-toc`~~ ✅ | Gerar sumário a partir dos títulos |
+| Texto | ~~`markdown-link-extractor`~~ ✅ | Listar links e imagens de um Markdown |
+| Texto | ~~`markdown-formatter`~~ ✅ | Padronizar a formatação de um Markdown |
 | Utilitários | `ratio-calculator` | Simplificar e comparar razões (16:9, 3:2…) para qualquer uso |
 | Utilitários | `proportion-calculator` | Regra de três simples e composta |
 | Utilitários | `unit-price` | Comparar preço por unidade, kg ou litro entre embalagens |

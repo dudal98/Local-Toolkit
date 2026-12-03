@@ -42,7 +42,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'text',
     label: 'Texto & Escrita',
-    description: 'Contadores, Markdown sanitizado, formatação de texto, slugs e conversão de caixa.',
+    description: 'Contadores, Markdown sanitizado com sumário, links e HTML → Markdown, formatação de texto, slugs e conversão de caixa.',
   },
   {
     id: 'design',

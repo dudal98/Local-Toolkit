@@ -106,7 +106,7 @@ Ganho alto com pouco código, reaproveitando a interface e os utilitários atuai
 
 Das 287 lacunas acima, **257 foram fechadas** pelas ondas 3A, 3B e 3C-1, **6 foram descartadas** e **24 continuavam em aberto**. O usuário pediu para fechá-las na ordem Texto → Utilitários → Desenvolvedor → Imagens.
 
-> **Progresso:** bloco Texto concluído em 03/12/2026 com a ferramenta `markdown-tools` (sumário com âncoras do GitHub, extração e conferência de links, formatador e HTML → Markdown com colagem de páginas), fechando as 4 lacunas de texto. Bloco Utilitários concluído em 03/12/2026 com `proportion-tools` (regra de três simples e composta, razões e equação do 2º grau com gráfico), `hours-calculator` (banco de horas pelo ponto, somar horas, hora de saída e h:mm ↔ decimal), preço por unidade no `everyday-costs` e valor da hora de freelancer no `margin-markup-calculator`, fechando mais 6. Total de 142 ferramentas. Restam 14. A conferência foi feita contra o código atual (139 ferramentas), procurando cada função dentro das ferramentas existentes.
+> **Progresso:** bloco Texto concluído em 03/12/2026 com a ferramenta `markdown-tools` (sumário com âncoras do GitHub, extração e conferência de links, formatador e HTML → Markdown com colagem de páginas), fechando as 4 lacunas de texto. Bloco Utilitários concluído em 03/12/2026 com `proportion-tools` (regra de três simples e composta, razões e equação do 2º grau com gráfico), `hours-calculator` (banco de horas pelo ponto, somar horas, hora de saída e h:mm ↔ decimal), preço por unidade no `everyday-costs` e valor da hora de freelancer no `margin-markup-calculator`, fechando mais 6. Bloco Desenvolvedor concluído em 03/12/2026 com a nova `ssh-key-generator` (Ed25519/RSA no formato OpenSSH), o modo "Montar requisição" e a saída HTTPie no `curl-converter`, abas de escapar e dividir no `regex-tester`, links do GitHub no `url-analyzer`, conversor de IP no `subnet-calculator` e comandos Git por situação no `git-helpers`, fechando mais 8. Total de 143 ferramentas. Restam 6. A conferência foi feita contra o código atual (139 ferramentas), procurando cada função dentro das ferramentas existentes.
 
 **Em aberto (24):**
 
@@ -118,14 +118,14 @@ Das 287 lacunas acima, **257 foram fechadas** pelas ondas 3A, 3B e 3C-1, **6 for
 | Imagens | `batch-crop` | Recortar várias imagens com a mesma proporção ou área |
 | Imagens | `pixel-art-maker` | Editor de pixel art em grade (o novo Dithering pixeliza fotos, mas não é um editor de desenho) |
 | Imagens | `pdf-images` | Extrair as imagens embutidas de um PDF (hoje só é possível exportar páginas inteiras) |
-| Desenvolvedor | `github-url-parser` | Separar dono, repositório, branch e caminho de links do GitHub e gerar links raw e de clone |
-| Desenvolvedor | `ip-converter` | IPv4 em decimal, hexadecimal, binário e forma inteira |
-| Desenvolvedor | `ssh-key-generator` | Par de chaves SSH (Ed25519/RSA) no formato OpenSSH |
-| Desenvolvedor | `git-commands` | Referência de comandos Git por situação |
-| Desenvolvedor | `curl-generator` | Montar um comando cURL a partir de um formulário (hoje só convertemos cURL para outras linguagens) |
-| Desenvolvedor | `httpie-generator` | Saída em HTTPie no conversor de cURL |
-| Desenvolvedor | `regex-escape` | Escapar texto para usar dentro de uma regex |
-| Desenvolvedor | `regex-splitter` | Dividir texto por uma regex |
+| Desenvolvedor | ~~`github-url-parser`~~ ✅ | Separar dono, repositório, branch e caminho de links do GitHub e gerar links raw e de clone |
+| Desenvolvedor | ~~`ip-converter`~~ ✅ | IPv4 em decimal, hexadecimal, binário e forma inteira |
+| Desenvolvedor | ~~`ssh-key-generator`~~ ✅ | Par de chaves SSH (Ed25519/RSA) no formato OpenSSH |
+| Desenvolvedor | ~~`git-commands`~~ ✅ | Referência de comandos Git por situação |
+| Desenvolvedor | ~~`curl-generator`~~ ✅ | Montar um comando cURL a partir de um formulário (hoje só convertemos cURL para outras linguagens) |
+| Desenvolvedor | ~~`httpie-generator`~~ ✅ | Saída em HTTPie no conversor de cURL |
+| Desenvolvedor | ~~`regex-escape`~~ ✅ | Escapar texto para usar dentro de uma regex |
+| Desenvolvedor | ~~`regex-splitter`~~ ✅ | Dividir texto por uma regex |
 | Texto | ~~`html-to-markdown`~~ ✅ | Converter HTML em Markdown |
 | Texto | ~~`markdown-toc`~~ ✅ | Gerar sumário a partir dos títulos |
 | Texto | ~~`markdown-link-extractor`~~ ✅ | Listar links e imagens de um Markdown |

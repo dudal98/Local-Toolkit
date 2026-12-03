@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { ActionButton, ChipGroup, CopyButton, ErrorNote, Panel, TextField } from '../../components/ui';
 import { ValueRows } from '../../components/calc-ui';
+import { GithubResult } from './dev-extra-panels';
 import { analyzeAddress, buildUtmLink, EMPTY_UTM, replaceQuery, stripTracking, type UtmFields } from '../../utils/web-dev';
 
-type View = 'analyze' | 'utm' | 'clean';
+type View = 'analyze' | 'utm' | 'clean' | 'github';
 
+const GITHUB_SAMPLE = 'github.com/vitejs/vite/blob/main/packages/vite/package.json#L5-L12';
 const SAMPLE = 'https://loja.exemplo.com:8443/produtos/caf%C3%A9?cor=azul&tamanho=G&utm_source=instagram#avaliacoes';
 
 function attempt<T>(fn: () => T): { value: T | null; error: string | null } {
@@ -140,11 +142,15 @@ export default function UrlAnalyzer() {
     <div className="space-y-4">
       <ChipGroup
         value={view}
-        onChange={setView}
+        onChange={(v) => {
+          setView(v);
+          if (v === 'github' && !/github(usercontent)?\.com/i.test(address)) setAddress(GITHUB_SAMPLE);
+        }}
         options={[
           { id: 'analyze', label: 'Analisar e editar' },
           { id: 'utm', label: 'Gerar link UTM' },
           { id: 'clean', label: 'Limpar rastreadores' },
+          { id: 'github', label: 'Link do GitHub' },
         ]}
       />
       <Panel>
@@ -153,6 +159,7 @@ export default function UrlAnalyzer() {
       {view === 'analyze' && <AnalyzeView address={address} setAddress={setAddress} />}
       {view === 'utm' && <UtmView address={address} />}
       {view === 'clean' && <CleanView address={address} />}
+      {view === 'github' && <GithubResult input={address} />}
     </div>
   );
 }

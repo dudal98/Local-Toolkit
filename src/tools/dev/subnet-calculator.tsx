@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup, CopyButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
 import { ValueRows } from '../../components/calc-ui';
+import { IpConverterPanel } from './dev-extra-panels';
 import { ipv4InCidr, parseCidr4, parseCidr6, rangeToCidrs, splitSubnet4, subnet4, subnet6 } from '../../utils/netcalc';
 
-type View = 'subnet' | 'split' | 'range' | 'contains';
+type View = 'subnet' | 'split' | 'range' | 'contains' | 'convert';
 
 function attempt<T>(fn: () => T): { value: T | null; error: string | null } {
   try {
@@ -178,12 +179,14 @@ export default function SubnetCalculator() {
           { id: 'split', label: 'Dividir rede' },
           { id: 'range', label: 'Intervalo → CIDR' },
           { id: 'contains', label: 'IP pertence?' },
+          { id: 'convert', label: 'Converter IP' },
         ]}
       />
       {view === 'subnet' && <SubnetView />}
       {view === 'split' && <SplitView />}
       {view === 'range' && <RangeView />}
       {view === 'contains' && <ContainsView />}
+      {view === 'convert' && <IpConverterPanel />}
     </div>
   );
 }

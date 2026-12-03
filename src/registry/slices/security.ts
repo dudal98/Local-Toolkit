@@ -46,4 +46,12 @@ export const SECURITY_TOOLS: ToolDefinition[] = [
     keywords: ['pin', 'senha numérica', 'código', 'cartão', 'aleatório', 'segurança'],
     component: lazy(() => import('../../tools/security/pin-generator')),
   },
+  {
+    id: 'ssh-key-generator',
+    name: 'Gerador de Chaves SSH',
+    description: 'Gere pares de chaves SSH Ed25519 ou RSA no formato do OpenSSH, com impressão digital, prontos para GitHub, GitLab e servidores.',
+    category: 'security',
+    keywords: ['ssh', 'chave ssh', 'ssh-keygen', 'ed25519', 'rsa', 'openssh', 'github', 'authorized_keys', 'id_rsa'],
+    component: lazy(() => import('../../tools/security/ssh-key-generator')),
+  },
 ];

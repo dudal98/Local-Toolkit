@@ -53,17 +53,17 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'url-analyzer',
     name: 'Analisador de URL & UTM',
-    description: 'Separe as partes de um endereço, edite parâmetros, gere links UTM e remova rastreadores como fbclid e gclid.',
+    description: 'Separe as partes de um endereço, edite parâmetros, gere links UTM, remova rastreadores como fbclid e gclid e destrinche links do GitHub (raw, clone, blame).',
     category: 'dev',
-    keywords: ["url","link","endereço","query string","parametros","utm","campanha","rastreamento","fbclid","gclid","decodificar"],
+    keywords: ["url","link","endereço","query string","parametros","utm","campanha","rastreamento","fbclid","gclid","decodificar","github","raw","clone","repositório"],
     component: lazy(() => import('../../tools/dev/url-analyzer')),
   },
   {
     id: 'curl-converter',
     name: 'Conversor de cURL',
-    description: 'Transforme comandos cURL em código JavaScript (fetch ou axios) e Python (requests), sem fazer a requisição.',
+    description: 'Monte requisições num formulário ou cole um cURL e gere cURL, HTTPie, JavaScript (fetch ou axios) e Python (requests), sem fazer a requisição.',
     category: 'dev',
-    keywords: ["curl","fetch","axios","python","requests","http","api","converter","código"],
+    keywords: ["curl","fetch","axios","python","requests","http","api","converter","código","httpie","gerar curl","montar requisição","bearer"],
     component: lazy(() => import('../../tools/dev/curl-converter')),
   },
   {
@@ -85,9 +85,9 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'subnet-calculator',
     name: 'Calculadora de Sub-rede',
-    description: 'Calcule rede, broadcast, máscara e hosts em IPv4 e IPv6, divida redes e converta intervalos em blocos CIDR.',
+    description: 'Calcule rede, broadcast, máscara e hosts em IPv4 e IPv6, divida redes, converta intervalos em blocos CIDR e troque o formato do IP (decimal, hexa, binário).',
     category: 'dev',
-    keywords: ["sub-rede","subnet","cidr","ip","ipv4","ipv6","máscara","netmask","broadcast","rede","wildcard"],
+    keywords: ["sub-rede","subnet","cidr","ip","ipv4","ipv6","máscara","netmask","broadcast","rede","wildcard","converter ip","ip decimal","ip binário","hexadecimal"],
     component: lazy(() => import('../../tools/dev/subnet-calculator')),
   },
   {
@@ -101,9 +101,9 @@ export const DEV_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'git-helpers',
     name: 'Assistente Git',
-    description: 'Monte mensagens de commit no padrão Conventional Commits, gere nomes de branch e arquivos .gitignore.',
+    description: 'Monte mensagens de commit no padrão Conventional Commits, gere nomes de branch e .gitignore e ache o comando Git certo para cada situação.',
     category: 'dev',
-    keywords: ["git","commit","conventional commits","branch","gitignore","mensagem","feat","fix","versionamento"],
+    keywords: ["git","commit","conventional commits","branch","gitignore","mensagem","feat","fix","versionamento","comandos git","desfazer commit","stash","rebase"],
     component: lazy(() => import('../../tools/dev/git-helpers')),
   },
   {

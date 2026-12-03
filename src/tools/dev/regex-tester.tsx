@@ -8,6 +8,8 @@ import {
   type RegexFlag,
   type RegexPreset,
 } from '../../utils/dev';
+import { ChipGroup } from '../../components/ui';
+import { RegexEscapePanel, RegexSplitPanel } from './dev-extra-panels';
 
 const FLAG_DESCRIPTIONS: Record<RegexFlag, string> = {
   g: 'Global: encontra todas as ocorrências',
@@ -18,7 +20,7 @@ const FLAG_DESCRIPTIONS: Record<RegexFlag, string> = {
   y: 'Sticky: busca apenas a partir do índice atual (lastIndex)',
 };
 
-export default function RegexTester() {
+function MatchTester() {
   const defaultPreset = REGEX_PRESETS[0];
   const [pattern, setPattern] = useState<string>(defaultPreset.pattern);
   const [flags, setFlags] = useState<string>(defaultPreset.flags);
@@ -346,6 +348,28 @@ export default function RegexTester() {
           </div>
         )}
       </section>
+    </div>
+  );
+}
+
+type View = 'test' | 'escape' | 'split';
+
+export default function RegexTester() {
+  const [view, setView] = useState<View>('test');
+  return (
+    <div className="space-y-4">
+      <ChipGroup
+        value={view}
+        onChange={setView}
+        options={[
+          { id: 'test', label: 'Testar padrão' },
+          { id: 'escape', label: 'Escapar texto' },
+          { id: 'split', label: 'Dividir texto' },
+        ]}
+      />
+      {view === 'test' && <MatchTester />}
+      {view === 'escape' && <RegexEscapePanel />}
+      {view === 'split' && <RegexSplitPanel />}
     </div>
   );
 }

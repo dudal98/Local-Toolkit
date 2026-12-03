@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, CodeBlock, CopyButton, DownloadButton, NumberField, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
 import { buildBranchName, buildCommitMessage, buildGitignore, COMMIT_TYPES, EMPTY_COMMIT, GITIGNORE_TEMPLATES, lintCommitMessage, validateBranchName, type CommitInput } from '../../utils/git-helpers';
+import { GitCommandsPanel } from './dev-extra-panels';
 
-type View = 'gitignore' | 'commit' | 'branch';
+type View = 'gitignore' | 'commit' | 'branch' | 'recipes';
 
 function GitignoreView() {
   const [selected, setSelected] = useState<string[]>(['node', 'vscode', 'macos', 'windows']);
@@ -137,11 +138,13 @@ export default function GitHelpers() {
           { id: 'commit', label: 'Mensagem de commit' },
           { id: 'branch', label: 'Nome de branch' },
           { id: 'gitignore', label: '.gitignore' },
+          { id: 'recipes', label: 'Comandos Git' },
         ]}
       />
       {view === 'gitignore' && <GitignoreView />}
       {view === 'commit' && <CommitView />}
       {view === 'branch' && <BranchView />}
+      {view === 'recipes' && <GitCommandsPanel />}
     </div>
   );
 }

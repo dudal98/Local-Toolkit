@@ -52,7 +52,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'security',
     label: 'Segurança & Privacidade',
-    description: 'Senhas e PINs seguros, criptografia AES-GCM, redação de PII e geração de segredos.',
+    description: 'Senhas e PINs seguros, chaves SSH, criptografia AES-GCM, redação de PII e geração de segredos.',
   },
   {
     id: 'files',
@@ -228,9 +228,9 @@ export const TOOLS: ToolDefinition[] = [
   {
     id: 'regex-tester',
     name: 'Testador de Regex',
-    description: 'Teste expressões regulares com flags e destaque de matches.',
+    description: 'Teste expressões regulares com flags e destaque de matches, escape texto para usar numa regex e divida textos por um padrão.',
     category: 'dev',
-    keywords: ['regex', 'regexp', 'match'],
+    keywords: ['regex', 'regexp', 'match', 'escapar', 'escape', 'dividir', 'split', 'separar'],
     component: lazy(() => import('../tools/dev/regex-tester')),
   },
   ...IMAGES_PHASE2_TOOLS,

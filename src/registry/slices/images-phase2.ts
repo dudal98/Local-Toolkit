@@ -45,17 +45,17 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
   {
     id: 'image-photo-editor',
     name: 'Editor de Fotos',
-    description: 'Ajuste brilho, contraste, saturação e filtros; gire e espelhe fotos localmente.',
+    description: 'Ajuste brilho, contraste e cores, aplique nitidez, vinheta, granulação, duotone, relevo, bordas, esboço e retícula; gire e espelhe.',
     category: 'images',
-    keywords: ['editor', 'filtro', 'brilho', 'contraste', 'saturação', 'girar', 'espelhar'],
+    keywords: ['editor', 'filtro', 'brilho', 'contraste', 'saturação', 'girar', 'espelhar', 'nitidez', 'sharpen', 'gama', 'vinheta', 'granulação', 'posterizar', 'limiar', 'solarizar', 'duotone', 'relevo', 'emboss', 'bordas', 'esboço', 'sketch', 'retícula', 'halftone'],
     component: lazy(() => import('../../tools/images/image-photo-editor')),
   },
   {
     id: 'screenshot-studio',
     name: 'Screenshot Studio',
-    description: 'Embeleze capturas de tela com fundo degradê, margem, sombra e barra de janela.',
+    description: 'Embeleze capturas com fundo, sombra e janela macOS ou Windows, crie mockups de celular e notebook e junte várias capturas.',
     category: 'images',
-    keywords: ['screenshot', 'captura', 'mockup', 'moldura', 'degradê', 'sombra'],
+    keywords: ['screenshot', 'captura', 'mockup', 'moldura', 'degradê', 'sombra', 'windows', 'macos', 'celular', 'iphone', 'notebook', 'laptop', 'juntar', 'stitch', 'empilhar'],
     component: lazy(() => import('../../tools/images/screenshot-studio')),
   },
   {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { FlipHorizontal, FlipVertical, RotateCcw, RotateCw } from 'lucide-react';
 import { DropZone } from '../../components/DropZone';
-import { ActionButton, ChipGroup, DownloadButton, ErrorNote, Panel, RangeField, SelectField } from '../../components/ui';
+import { ActionButton, CheckboxField, ChipGroup, ColorField, DownloadButton, ErrorNote, Panel, RangeField, SelectField } from '../../components/ui';
 import { canvasToBlob, createCanvas, get2d, loadImageToCanvas, type LoadedImage } from '../../utils/canvas';
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { getTargetExtension, type ImageOutputMime } from '../../utils/image';
@@ -12,6 +12,15 @@ import {
   rotatedSize,
   type PhotoAdjustments,
 } from '../../utils/image-edit';
+import { DEFAULT_PIXEL_EFFECTS, applyPixelEffects, hasPixelEffects, type PixelEffects, type Stylize } from '../../utils/pixel-filters';
+
+const STYLIZE: ReadonlyArray<{ id: Stylize; label: string }> = [
+  { id: 'none', label: 'Nenhuma' },
+  { id: 'emboss', label: 'Relevo' },
+  { id: 'edges', label: 'Bordas' },
+  { id: 'sketch', label: 'Esboço a lápis' },
+  { id: 'halftone', label: 'Retícula' },
+];
 
 interface Transform {
   rotation: number;
@@ -36,7 +45,7 @@ const FORMATS: ReadonlyArray<{ id: ImageOutputMime; label: string }> = [
   { id: 'image/webp', label: 'WebP' },
 ];
 
-function renderEdited(image: LoadedImage, adj: PhotoAdjustments, t: Transform, maxSide?: number): HTMLCanvasElement {
+function renderEdited(image: LoadedImage, adj: PhotoAdjustments, t: Transform, fx: PixelEffects, maxSide?: number): HTMLCanvasElement {
   const size = rotatedSize(image.width, image.height, t.rotation);
   const scale = maxSide ? Math.min(1, maxSide / Math.max(size.width, size.height)) : 1;
   const out = createCanvas(size.width * scale, size.height * scale);
@@ -46,6 +55,14 @@ function renderEdited(image: LoadedImage, adj: PhotoAdjustments, t: Transform, m
   ctx.rotate((t.rotation * Math.PI) / 180);
   ctx.scale((t.flipX ? -1 : 1) * scale, (t.flipY ? -1 : 1) * scale);
   ctx.drawImage(image.canvas, -image.width / 2, -image.height / 2);
+  if (hasPixelEffects(fx)) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.filter = 'none';
+    const src = ctx.getImageData(0, 0, out.width, out.height);
+    const result = applyPixelEffects({ data: src.data, width: src.width, height: src.height }, fx, 7);
+    src.data.set(result.data);
+    ctx.putImageData(src, 0, 0);
+  }
   return out;
 }
 
@@ -53,6 +70,8 @@ export default function ImagePhotoEditor() {
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [adj, setAdj] = useState<PhotoAdjustments>(DEFAULT_PHOTO_ADJUSTMENTS);
   const [preset, setPreset] = useState('none');
+  const [fx, setFx] = useState<PixelEffects>(DEFAULT_PIXEL_EFFECTS);
+  const setEffect = <K extends keyof PixelEffects>(k: K, v: PixelEffects[K]) => setFx((prev) => ({ ...prev, [k]: v }));
   const [transform, setTransform] = useState<Transform>({ rotation: 0, flipX: false, flipY: false });
   const [format, setFormat] = useState<ImageOutputMime>('image/jpeg');
   const [error, setError] = useState<string | null>(null);
@@ -64,6 +83,7 @@ export default function ImagePhotoEditor() {
       setImage(await loadImageToCanvas(files[0]));
       setAdj(DEFAULT_PHOTO_ADJUSTMENTS);
       setPreset('none');
+      setFx(DEFAULT_PIXEL_EFFECTS);
       setTransform({ rotation: 0, flipX: false, flipY: false });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Não foi possível abrir a imagem.');
@@ -73,11 +93,11 @@ export default function ImagePhotoEditor() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !image) return;
-    const preview = renderEdited(image, adj, transform, 1200);
+    const preview = renderEdited(image, adj, transform, fx, 1200);
     canvas.width = preview.width;
     canvas.height = preview.height;
     get2d(canvas).drawImage(preview, 0, 0);
-  }, [image, adj, transform]);
+  }, [image, adj, transform, fx]);
 
   const applyPreset = (id: string) => {
     setPreset(id);
@@ -88,7 +108,7 @@ export default function ImagePhotoEditor() {
   const download = async () => {
     if (!image) return;
     try {
-      const out = renderEdited(image, adj, transform);
+      const out = renderEdited(image, adj, transform, fx);
       if (format === 'image/jpeg') {
         const ctx = get2d(out);
         ctx.globalCompositeOperation = 'destination-over';
@@ -132,6 +152,29 @@ export default function ImagePhotoEditor() {
             <Panel title="Filtros prontos">
               <ChipGroup value={preset} onChange={applyPreset} options={PHOTO_FILTER_PRESETS} />
             </Panel>
+            <Panel title="Efeitos">
+              <div className="space-y-3">
+                <div>
+                  <span className="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Estilização</span>
+                  <ChipGroup value={fx.stylize} onChange={(v) => setEffect('stylize', v)} options={STYLIZE} />
+                </div>
+                <RangeField label="Nitidez" value={fx.sharpen} min={0} max={100} unit="%" onChange={(v) => setEffect('sharpen', v)} />
+                <RangeField label="Gama" value={Math.round(fx.gamma * 100)} min={20} max={300} unit="%" onChange={(v) => setEffect('gamma', v / 100)} />
+                <RangeField label="Vinheta" value={fx.vignette} min={0} max={100} unit="%" onChange={(v) => setEffect('vignette', v)} />
+                <RangeField label="Granulação de filme" value={fx.grain} min={0} max={100} unit="%" onChange={(v) => setEffect('grain', v)} />
+                <RangeField label="Posterizar (níveis, 0 = desligado)" value={fx.posterize} min={0} max={16} onChange={(v) => setEffect('posterize', v === 1 ? 2 : v)} />
+                <CheckboxField label="Limiar (preto e branco puro)" checked={fx.threshold >= 0} onChange={(on) => setEffect('threshold', on ? 128 : -1)} />
+                {fx.threshold >= 0 && <RangeField label="Ponto de corte" value={fx.threshold} min={0} max={255} onChange={(v) => setEffect('threshold', v)} />}
+                <CheckboxField label="Solarizar" checked={fx.solarize} onChange={(v) => setEffect('solarize', v)} />
+                <CheckboxField label="Duotone (duas cores)" checked={fx.duotone} onChange={(v) => setEffect('duotone', v)} />
+                {fx.duotone && (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <ColorField label="Sombras" value={fx.duotoneDark} onChange={(v) => setEffect('duotoneDark', v)} />
+                    <ColorField label="Luzes" value={fx.duotoneLight} onChange={(v) => setEffect('duotoneLight', v)} />
+                  </div>
+                )}
+              </div>
+            </Panel>
             <Panel title="Ajustes">
               <div className="space-y-3">
                 {SLIDERS.map((s) => (
@@ -153,7 +196,13 @@ export default function ImagePhotoEditor() {
                 <div className="w-32">
                   <SelectField label="Formato" value={format} onChange={setFormat} options={FORMATS} />
                 </div>
-                <ActionButton variant="secondary" onClick={() => applyPreset('none')}>
+                <ActionButton
+                  variant="secondary"
+                  onClick={() => {
+                    applyPreset('none');
+                    setFx(DEFAULT_PIXEL_EFFECTS);
+                  }}
+                >
                   Redefinir
                 </ActionButton>
                 <DownloadButton onClick={download}>Baixar</DownloadButton>

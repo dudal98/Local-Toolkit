@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CopyButton } from './ui';
 
 /** Cartão de resultado usado pelas calculadoras. */
 export function StatCard({ label, value, highlight = false, hint }: { label: string; value: ReactNode; highlight?: boolean; hint?: string }) {
@@ -28,3 +29,18 @@ export const num = (v: number, digits = 2) => v.toLocaleString('pt-BR', { maximu
 
 /** Mostra "—" quando o valor não pode ser calculado. */
 export const orDash = (v: number | null, fmt: (n: number) => string) => (v === null || !Number.isFinite(v) ? '—' : fmt(v));
+
+/** Lista de rótulo + valor em fonte mono, cada um com botão de copiar. */
+export function ValueRows({ rows, labelWidth = 'w-44' }: { rows: ReadonlyArray<readonly [string, string]>; labelWidth?: string }) {
+  return (
+    <div className="space-y-2">
+      {rows.map(([label, value]) => (
+        <div key={label} className="flex items-center gap-2">
+          <span className={`${labelWidth} shrink-0 text-xs font-medium text-slate-500`}>{label}</span>
+          <code className="min-w-0 flex-1 break-all font-mono text-xs text-slate-800 dark:text-slate-200">{value || '—'}</code>
+          {value && <CopyButton text={value} />}
+        </div>
+      ))}
+    </div>
+  );
+}

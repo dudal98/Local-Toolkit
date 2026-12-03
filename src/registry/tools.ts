@@ -37,7 +37,7 @@ export const CATEGORIES: ToolCategory[] = [
   {
     id: 'dev',
     label: 'Desenvolvedor',
-    description: 'QR Code, UUID, JWT, HMAC, timestamps, SVG, Regex e ferramentas de código.',
+    description: 'QR Code, UUID, JWT, HMAC, timestamps, SVG, Regex, cURL, cron, sub-redes, SemVer e ferramentas de código.',
   },
   {
     id: 'text',

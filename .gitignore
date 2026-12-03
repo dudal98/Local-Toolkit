@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+
+# Builds e caches
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Ambiente local
+.env
+.env.*
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db

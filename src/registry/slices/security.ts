@@ -1,0 +1,41 @@
+import { lazy } from 'react';
+import type { ToolDefinition } from '../types';
+
+export const SECURITY_TOOLS: ToolDefinition[] = [
+  {
+    id: 'password-generator',
+    name: 'Gerador de Senhas & Passphrases',
+    description:
+      'Crie senhas aleatórias (CSPRNG sem viés) e passphrases offline com cálculo de entropia.',
+    category: 'security',
+    keywords: ['senha', 'password', 'passphrase', 'entropia', 'csprng', 'seguranca'],
+    component: lazy(() => import('../../tools/security/password-generator')),
+  },
+  {
+    id: 'text-redactor',
+    name: 'Redator / Anonimizador de PII',
+    description:
+      'Detecte e mascare CPF, CNPJ, e-mails, telefones, cartões (Luhn), IPs e termos customizados.',
+    category: 'security',
+    keywords: ['pii', 'lgpd', 'redigir', 'anonimizar', 'cpf', 'cnpj', 'mascarar'],
+    component: lazy(() => import('../../tools/security/text-redactor')),
+  },
+  {
+    id: 'file-encryption',
+    name: 'Criptografia AES-256-GCM',
+    description:
+      'Criptografe e descriptografe arquivos (.ltke) e textos localmente com PBKDF2-SHA256.',
+    category: 'security',
+    keywords: ['criptografia', 'aes', 'gcm', 'pbkdf2', 'arquivo', 'senha', 'ltke'],
+    component: lazy(() => import('../../tools/security/file-encryption')),
+  },
+  {
+    id: 'secret-generator',
+    name: 'Gerador de Segredos, Chaves & TOTP',
+    description:
+      'Gere API keys, UUID v4/v7, pares ECDSA/RSA/Ed25519 (PEM/JWK) e códigos TOTP 2FA.',
+    category: 'security',
+    keywords: ['secret', 'token', 'api key', 'totp', '2fa', 'ecdsa', 'rsa', 'ed25519', 'pem', 'jwk'],
+    component: lazy(() => import('../../tools/security/secret-generator')),
+  },
+];

@@ -1,0 +1,25 @@
+# Dependências e controle de versão
+.git/
+node_modules/
+
+# Builds, caches e artefatos gerados
+dist/
+build/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Lockfiles extensos
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Mídias/arquivos binários pesados
+*.mp4
+*.zip
+*.tar.gz

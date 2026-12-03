@@ -1,0 +1,157 @@
+import { Component, Fragment, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { AlertTriangle, ArrowLeft, Home as HomeIcon, RotateCcw } from 'lucide-react';
+import { Layout } from './components/Layout';
+import { Home } from './pages/Home';
+import { CATEGORIES, TOOLS } from './registry/tools';
+
+interface ToolErrorBoundaryProps {
+  resetKey: string;
+  onBackHome: () => void;
+  children: ReactNode;
+}
+
+interface ToolErrorBoundaryState {
+  error: Error | null;
+  retryCount: number;
+}
+
+class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBoundaryState> {
+  state: ToolErrorBoundaryState = {
+    error: null,
+    retryCount: 0,
+  };
+
+  static getDerivedStateFromError(error: Error): Partial<ToolErrorBoundaryState> {
+    return { error };
+  }
+
+  componentDidUpdate(prevProps: ToolErrorBoundaryProps): void {
+    if (prevProps.resetKey !== this.props.resetKey && (this.state.error !== null || this.state.retryCount !== 0)) {
+      this.setState({ error: null, retryCount: 0 });
+    }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error('Erro ao executar ferramenta:', error, info);
+  }
+
+  private handleRetry = (): void => {
+    this.setState((prev) => ({ error: null, retryCount: prev.retryCount + 1 }));
+  };
+
+  private handleBackHome = (): void => {
+    this.setState({ error: null, retryCount: 0 });
+    this.props.onBackHome();
+  };
+
+  render(): ReactNode {
+    if (this.state.error) {
+      return (
+        <div
+          role="alert"
+          className="rounded-2xl border border-ink bg-rose-50 p-6 shadow-hard dark:shadow-none text-slate-900 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-slate-100"
+        >
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600 dark:text-rose-400" />
+            <div className="space-y-3">
+              <div>
+                <h2 className="text-base font-semibold text-rose-900 dark:text-rose-200">
+                  Ocorreu um erro ao carregar ou executar esta ferramenta.
+                </h2>
+                {this.state.error.message ? (
+                  <p className="mt-1 rounded-md bg-white/80 px-3 py-2 font-mono text-xs text-rose-800 dark:bg-slate-900/80 dark:text-rose-300">
+                    {this.state.error.message}
+                  </p>
+                ) : null}
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                  Nenhum dado saiu do seu navegador.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={this.handleRetry}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-xs font-medium text-white hover:bg-ink-soft dark:bg-lime dark:text-ink"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Tentar novamente
+                </button>
+                <button
+                  type="button"
+                  onClick={this.handleBackHome}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <HomeIcon className="h-3.5 w-3.5" />
+                  Voltar para o início
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <Fragment key={`${this.props.resetKey}-${this.state.retryCount}`}>
+        {this.props.children}
+      </Fragment>
+    );
+  }
+}
+
+export default function App() {
+  const [activeToolId, setActiveToolId] = useState<string | null>(null);
+  const activeTool = TOOLS.find((t) => t.id === activeToolId) ?? null;
+  const activeCategory = activeTool
+    ? CATEGORIES.find((c) => c.id === activeTool.category) ?? null
+    : null;
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      window.scrollTo(0, 0);
+    }
+  }, [activeToolId]);
+
+  return (
+    <Layout activeToolId={activeToolId} onSelectTool={setActiveToolId}>
+      {activeTool ? (
+        <div className="space-y-6">
+          <div className="flex flex-col gap-3 rounded-3xl bg-slate-50 p-6 dark:bg-slate-900 sm:p-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveToolId(null)}
+                className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-ink bg-white px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-lime dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Voltar para todas as ferramentas
+              </button>
+              {activeCategory ? (
+                <span className="rounded-lg bg-ink px-2.5 py-1 text-[11px] font-medium text-white dark:bg-slate-700">
+                  {activeCategory.label}
+                </span>
+              ) : null}
+            </div>
+            <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">
+              <span className="pz-tag">{activeTool.name}</span>
+            </h1>
+            <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">{activeTool.description}</p>
+          </div>
+          <ToolErrorBoundary resetKey={activeTool.id} onBackHome={() => setActiveToolId(null)}>
+            <Suspense
+              fallback={
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+                  Carregando ferramenta...
+                </div>
+              }
+            >
+              <activeTool.component />
+            </Suspense>
+          </ToolErrorBoundary>
+        </div>
+      ) : (
+        <Home onSelectTool={setActiveToolId} />
+      )}
+    </Layout>
+  );
+}

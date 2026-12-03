@@ -1,0 +1,248 @@
+import { lazy } from 'react';
+import type { ToolCategory, ToolDefinition } from './types';
+import { IMAGES_PHASE2_TOOLS } from './slices/images-phase2';
+import { PDF_PHASE2_TOOLS } from './slices/pdf-phase2';
+import { MEDIA_TOOLS } from './slices/media';
+import { DATA_PHASE2_TOOLS } from './slices/data-phase2';
+import { DEV_PHASE2_TOOLS } from './slices/dev-phase2';
+import { TEXT_TOOLS } from './slices/text';
+import { DESIGN_TOOLS } from './slices/design';
+import { SECURITY_TOOLS } from './slices/security';
+import { FILES_TOOLS } from './slices/files';
+import { UTILITIES_TOOLS } from './slices/utilities';
+import { BUSINESS_TOOLS } from './slices/business';
+import { SOCIAL_TOOLS } from './slices/social';
+
+export const CATEGORIES: ToolCategory[] = [
+  {
+    id: 'images',
+    label: 'Imagens',
+    description: 'Conversão, compressão, redimensionamento, recorte e edição de imagens no navegador.',
+  },
+  {
+    id: 'pdf',
+    label: 'PDFs',
+    description: 'Juntar, dividir, converter, organizar, comprimir e proteger PDFs localmente.',
+  },
+  {
+    id: 'media',
+    label: 'Áudio & Vídeo',
+    description: 'Conversão, corte, extração de quadros, GIFs e visualização de áudio 100% offline.',
+  },
+  {
+    id: 'data',
+    label: 'Dados & Formatos',
+    description: 'JSON, YAML, CSV, XML, SQL, Base64, hashes e comparação de dados.',
+  },
+  {
+    id: 'dev',
+    label: 'Desenvolvedor',
+    description: 'QR Code, UUID, JWT, HMAC, timestamps, SVG, Regex e ferramentas de código.',
+  },
+  {
+    id: 'text',
+    label: 'Texto & Escrita',
+    description: 'Contadores, Markdown sanitizado, formatação de texto, slugs e conversão de caixa.',
+  },
+  {
+    id: 'design',
+    label: 'Design & Tipografia',
+    description: 'Cores, contraste WCAG, paletas, fontes locais, gradientes e geradores visuais CSS.',
+  },
+  {
+    id: 'security',
+    label: 'Segurança & Privacidade',
+    description: 'Senhas seguras, criptografia AES-GCM, redação de PII e geração de segredos.',
+  },
+  {
+    id: 'files',
+    label: 'Arquivos',
+    description: 'Inspeção de magic bytes, criação/extração de ZIP e roteamento inteligente de arquivos.',
+  },
+  {
+    id: 'utilities',
+    label: 'Utilitários',
+    description: 'Conversores de unidades, calculadora de proporções, matemática e finanças.',
+  },
+  {
+    id: 'business',
+    label: 'Negócios',
+    description: 'Geradores de faturas/recibos em PDF e calculadoras de margem, markup e comissões.',
+  },
+  {
+    id: 'social',
+    label: 'Redes Sociais',
+    description: 'Tamanhos de imagem por rede social, limites de caracteres e limpeza de links UTM.',
+  },
+];
+
+export const TOOLS: ToolDefinition[] = [
+  // Imagens
+  {
+    id: 'image-convert',
+    name: 'Conversor de Imagens',
+    description: 'Converta PNG, JPEG, WebP e SVG em lote com qualidade ajustável.',
+    category: 'images',
+    keywords: ['png', 'jpg', 'jpeg', 'webp', 'svg', 'converter'],
+    component: lazy(() => import('../tools/images/image-convert')),
+  },
+  {
+    id: 'image-compress',
+    name: 'Compressor de Imagens',
+    description: 'Reduza o tamanho de imagens com comparativo antes/depois.',
+    category: 'images',
+    keywords: ['comprimir', 'otimizar', 'tamanho', 'webp', 'jpeg'],
+    component: lazy(() => import('../tools/images/image-compress')),
+  },
+  {
+    id: 'image-resize',
+    name: 'Redimensionador de Imagens',
+    description: 'Altere largura e altura mantendo proporção ou usando presets.',
+    category: 'images',
+    keywords: ['resize', 'redimensionar', 'dimensao', 'pixels'],
+    component: lazy(() => import('../tools/images/image-resize')),
+  },
+  {
+    id: 'image-strip-exif',
+    name: 'Remover Metadados (EXIF)',
+    description: 'Gere uma cópia limpa da imagem sem dados de câmera ou GPS.',
+    category: 'images',
+    keywords: ['exif', 'gps', 'privacidade', 'metadados'],
+    component: lazy(() => import('../tools/images/image-strip-exif')),
+  },
+  {
+    id: 'svg-to-image',
+    name: 'SVG para PNG / WebP',
+    description: 'Rasterize arquivos ou código SVG em 1x, 2x ou 4x.',
+    category: 'images',
+    keywords: ['svg', 'png', 'webp', 'escala', 'icone'],
+    component: lazy(() => import('../tools/images/svg-to-image')),
+  },
+  // PDFs
+  {
+    id: 'pdf-merge',
+    name: 'Juntar PDFs',
+    description: 'Combine múltiplos arquivos PDF na ordem desejada.',
+    category: 'pdf',
+    keywords: ['merge', 'unir', 'juntar', 'pdf'],
+    component: lazy(() => import('../tools/pdf/pdf-merge')),
+  },
+  {
+    id: 'pdf-split',
+    name: 'Dividir / Extrair PDF',
+    description: 'Extraia intervalos de páginas (ex: 1-3, 5) ou separe todas em ZIP.',
+    category: 'pdf',
+    keywords: ['split', 'dividir', 'extrair', 'paginas'],
+    component: lazy(() => import('../tools/pdf/pdf-split')),
+  },
+  {
+    id: 'images-to-pdf',
+    name: 'Imagens para PDF',
+    description: 'Transforme PNG, JPEG e WebP em um documento PDF único.',
+    category: 'pdf',
+    keywords: ['imagem', 'pdf', 'jpg', 'png'],
+    component: lazy(() => import('../tools/pdf/images-to-pdf')),
+  },
+  {
+    id: 'pdf-to-images',
+    name: 'PDF para Imagens',
+    description: 'Renderize cada página do PDF em PNG ou JPEG para download em ZIP.',
+    category: 'pdf',
+    keywords: ['pdf', 'png', 'jpeg', 'renderizar'],
+    component: lazy(() => import('../tools/pdf/pdf-to-images')),
+  },
+  {
+    id: 'pdf-organize',
+    name: 'Organizar / Rotacionar PDF',
+    description: 'Rotacione ou remova páginas específicas de um PDF.',
+    category: 'pdf',
+    keywords: ['rotacionar', 'remover', 'paginas', 'pdf'],
+    component: lazy(() => import('../tools/pdf/pdf-organize')),
+  },
+  // Texto & Dados
+  {
+    id: 'json-yaml-formatter',
+    name: 'Formatador JSON / YAML',
+    description: 'Formate, valide, minifique e converta entre JSON e YAML.',
+    category: 'data',
+    keywords: ['json', 'yaml', 'formatar', 'validar'],
+    component: lazy(() => import('../tools/data/json-yaml-formatter')),
+  },
+  {
+    id: 'csv-json-converter',
+    name: 'Conversor CSV ↔ JSON',
+    description: 'Converta planilhas CSV em JSON e vice-versa instantaneamente.',
+    category: 'data',
+    keywords: ['csv', 'json', 'tabela', 'dados'],
+    component: lazy(() => import('../tools/data/csv-json-converter')),
+  },
+  {
+    id: 'base64-url-tool',
+    name: 'Base64 & URL Encoder',
+    description: 'Codifique e decodifique texto, arquivos em Base64 e URLs.',
+    category: 'data',
+    keywords: ['base64', 'url', 'encode', 'decode'],
+    component: lazy(() => import('../tools/data/base64-url-tool')),
+  },
+  {
+    id: 'hash-generator',
+    name: 'Gerador de Hash (Web Crypto)',
+    description: 'Calcule SHA-1, SHA-256, SHA-384 e SHA-512 de textos ou arquivos.',
+    category: 'data',
+    keywords: ['hash', 'sha256', 'sha512', 'checksum'],
+    component: lazy(() => import('../tools/data/hash-generator')),
+  },
+  {
+    id: 'text-diff',
+    name: 'Comparador de Textos (Diff)',
+    description: 'Compare dois blocos de texto destacando adições e remoções.',
+    category: 'data',
+    keywords: ['diff', 'comparar', 'texto'],
+    component: lazy(() => import('../tools/data/text-diff')),
+  },
+  // Design & Dev
+  {
+    id: 'qr-generator',
+    name: 'Gerador de QR Code',
+    description: 'Crie QR Codes offline e baixe em SVG ou PNG.',
+    category: 'dev',
+    keywords: ['qrcode', 'qr', 'svg', 'png'],
+    component: lazy(() => import('../tools/dev/qr-generator')),
+  },
+  {
+    id: 'color-converter',
+    name: 'Conversor de Cores & Contraste',
+    description: 'Converta HEX, RGB e HSL e verifique contraste WCAG.',
+    category: 'dev',
+    keywords: ['cor', 'hex', 'rgb', 'hsl', 'wcag'],
+    component: lazy(() => import('../tools/dev/color-converter')),
+  },
+  {
+    id: 'css-generators',
+    name: 'Gerador de Gradiente & Sombra CSS',
+    description: 'Monte linear-gradient e box-shadow visualmente e copie o CSS.',
+    category: 'dev',
+    keywords: ['css', 'gradient', 'shadow', 'sombra'],
+    component: lazy(() => import('../tools/dev/css-generators')),
+  },
+  {
+    id: 'regex-tester',
+    name: 'Testador de Regex',
+    description: 'Teste expressões regulares com flags e destaque de matches.',
+    category: 'dev',
+    keywords: ['regex', 'regexp', 'match'],
+    component: lazy(() => import('../tools/dev/regex-tester')),
+  },
+  ...IMAGES_PHASE2_TOOLS,
+  ...PDF_PHASE2_TOOLS,
+  ...MEDIA_TOOLS,
+  ...DATA_PHASE2_TOOLS,
+  ...DEV_PHASE2_TOOLS,
+  ...TEXT_TOOLS,
+  ...DESIGN_TOOLS,
+  ...SECURITY_TOOLS,
+  ...FILES_TOOLS,
+  ...UTILITIES_TOOLS,
+  ...BUSINESS_TOOLS,
+  ...SOCIAL_TOOLS,
+];

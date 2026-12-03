@@ -1,0 +1,77 @@
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Tokens Positivus. As ferramentas usam a escala "indigo" como cor de destaque;
+ * ela foi redirecionada para: tinta escura (#191A23) no tema claro e verde-limão
+ * (#B9FF66) no tema escuro, com tons verdes suaves para fundos.
+ */
+@layer base {
+  :root {
+    --accent-50: 244 255 232;
+    --accent-100: 230 255 204;
+    --accent-200: 211 255 163;
+    --accent-300: 185 255 102;
+    --accent-400: 143 209 63;
+    --accent-500: 25 26 35;
+    --accent-600: 25 26 35;
+    --accent-700: 46 48 64;
+    --accent-800: 25 26 35;
+    --accent-900: 25 26 35;
+    --accent-950: 20 26 13;
+    color-scheme: light;
+  }
+  .dark {
+    --accent-50: 30 40 18;
+    --accent-100: 38 51 26;
+    --accent-200: 51 70 31;
+    --accent-300: 185 255 102;
+    --accent-400: 185 255 102;
+    --accent-500: 185 255 102;
+    --accent-600: 185 255 102;
+    --accent-700: 163 235 79;
+    --accent-800: 211 255 163;
+    --accent-900: 58 82 32;
+    --accent-950: 22 30 12;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-white font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: #b9ff66;
+    color: #191a23;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-600));
+    outline-offset: 2px;
+  }
+}
+
+/* No tema escuro o destaque é verde-limão: texto escuro garante contraste nos botões. */
+.dark .bg-indigo-600,
+.dark .bg-indigo-500,
+.dark .hover\:bg-indigo-700:hover {
+  color: #191a23;
+}
+
+@layer components {
+  /* Selo de título em destaque verde (assinatura visual do Positivus). */
+  .pz-tag {
+    @apply inline-block rounded-[7px] bg-lime px-2 py-0.5 text-ink;
+  }
+  /* Card com borda escura e sombra "dura" deslocada. */
+  .pz-card {
+    @apply rounded-2xl border border-ink shadow-hard dark:border-slate-700 dark:shadow-hard-lime;
+  }
+}

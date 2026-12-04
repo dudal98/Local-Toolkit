@@ -108,7 +108,7 @@ export default function Metronome() {
               <Minus className="h-5 w-5" />
             </button>
             <div className="text-center">
-              <div className="text-6xl font-bold tabular-nums text-ink dark:text-white">{bpm}</div>
+              <div className="text-6xl font-bold tabular-nums text-ink dark:text-slate-100">{bpm}</div>
               <div className="text-sm text-slate-500">
                 BPM · {tempoMarking(bpm)}
               </div>

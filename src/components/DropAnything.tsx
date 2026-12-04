@@ -139,7 +139,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
       >
         <Plus className="h-8 w-8" />
       </button>
-      <h2 className="text-4xl font-bold uppercase leading-none tracking-tight text-ink sm:text-5xl dark:text-white">{dragging ? 'Pode soltar' : 'Solte qualquer coisa'}</h2>
+      <h2 className="text-4xl font-bold uppercase leading-none tracking-tight text-ink sm:text-5xl dark:text-slate-100">{dragging ? 'Pode soltar' : 'Solte qualquer coisa'}</h2>
       <p className="mt-2 text-lg font-medium text-ink dark:text-slate-200">A gente descobre o que é e abre a ferramenta certa.</p>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {KINDS.map((k) => (

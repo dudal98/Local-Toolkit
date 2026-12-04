@@ -81,7 +81,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
         className={`flex w-full items-center gap-2 rounded-lg border-2 px-2 py-1 text-left text-sm transition-colors ${
           activeToolId === tool.id
             ? 'border-ink bg-lime font-bold text-ink shadow-hard-sm'
-            : 'border-transparent text-slate-700 hover:border-ink hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:border-slate-100 dark:hover:bg-slate-800 dark:hover:text-white'
+            : 'border-transparent text-slate-700 hover:border-ink hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:border-slate-100 dark:hover:bg-slate-800 dark:hover:text-slate-100'
         }`}
       >
         <ToolIcon id={tool.id} category={tool.category} size="sm" />
@@ -116,7 +116,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               onSelectTool(null);
               setSidebarOpen(false);
             }}
-            className="flex items-center gap-2 text-lg font-bold uppercase tracking-[-0.02em] text-ink dark:text-white"
+            className="flex items-center gap-2 text-lg font-bold uppercase tracking-[-0.02em] text-ink dark:text-slate-100"
           >
             <BrandMark />
             <span>Local Toolkit</span>
@@ -236,8 +236,8 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
         </nav>
 
         <div className="p-4">
-          <div className="flex items-center gap-2 rounded-xl border-2 border-ink bg-ink px-3 py-2.5 text-xs font-bold text-white shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md border-2 border-white bg-lime text-ink">
+          <div className="flex items-center gap-2 rounded-xl border-2 border-ink bg-ink px-3 py-2.5 text-xs font-bold text-slate-100 shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md border-2 border-slate-100 bg-lime text-ink">
               <Lock className="h-3.5 w-3.5" />
             </span>
             100% Local · 0 Uploads

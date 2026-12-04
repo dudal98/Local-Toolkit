@@ -541,7 +541,7 @@ export default function ColorConverter() {
                 <span className="block text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Razão de contraste
                 </span>
-                <span className="font-mono text-3xl font-bold text-slate-900 dark:text-white">
+                <span className="font-mono text-3xl font-bold text-slate-900 dark:text-slate-100">
                   {contrast.ratioFormatted}
                 </span>
               </div>

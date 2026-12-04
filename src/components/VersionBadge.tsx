@@ -62,7 +62,7 @@ export function VersionBadge({ className = '' }: { className?: string }) {
           <div role="dialog" aria-modal="true" aria-labelledby="novidades-titulo" onClick={(e) => e.stopPropagation()} className="w-full max-w-lg rounded-2xl border border-ink bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-700">
               <div>
-                <h2 id="novidades-titulo" className="text-lg font-bold text-ink dark:text-white">
+                <h2 id="novidades-titulo" className="text-lg font-bold text-ink dark:text-slate-100">
                   Novidades
                 </h2>
                 <p className="text-xs text-slate-500">

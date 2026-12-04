@@ -4,6 +4,7 @@ import { CATEGORIES, TOOLS } from '../registry/tools';
 import { DropAnything } from '../components/DropAnything';
 import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
 import type { ToolCategoryId, ToolDefinition } from '../registry/types';
+import { t } from '../i18n';
 
 interface HomeProps {
   onSelectTool: (id: string) => void;
@@ -55,7 +56,7 @@ export function Home({ onSelectTool }: HomeProps) {
         <div className="space-y-6">
           <div className="inline-flex items-center gap-2 rounded border-2 border-ink bg-lime px-3.5 py-1 text-xs font-bold uppercase tracking-[0.08em] text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
             <Lock className="h-3.5 w-3.5" />
-            100% Client-Side · Funciona Offline
+            {t('100% Client-Side · Funciona Offline')}
           </div>
           <h1 className="text-[clamp(40px,6vw,72px)]">
             Local{' '}
@@ -63,20 +64,18 @@ export function Home({ onSelectTool }: HomeProps) {
               Toolkit
             </span>
             <span className="mt-6 block text-2xl font-medium normal-case leading-snug tracking-normal text-slate-600 dark:text-slate-300 sm:text-3xl">
-              ferramentas que trabalham no seu navegador, não na nuvem.
+              {t('ferramentas que trabalham no seu navegador, não na nuvem.')}
             </span>
           </h1>
           <p className="max-w-xl text-base text-slate-700 dark:text-slate-300">
-            Suíte pessoal com {TOOLS.length} utilitários para imagens, PDFs, mídia, dados,
-            desenvolvimento, texto, design, segurança e mais. Todos os arquivos são processados em
-            memória no seu navegador — nada sai do seu dispositivo.
+            {t('Suíte pessoal com {n} utilitários para imagens, PDFs, mídia, dados, desenvolvimento, texto, design, segurança e mais. Todos os arquivos são processados em memória no seu navegador — nada sai do seu dispositivo.', { n: TOOLS.length })}
           </p>
           <button
             type="button"
             onClick={scrollToTools}
             className="nb-btn inline-flex items-center gap-2 bg-lime px-6 py-3 text-[15px] uppercase text-ink"
           >
-            Explorar ferramentas
+            {t('Explorar ferramentas')}
             <ArrowDown className="h-4 w-4" />
           </button>
         </div>
@@ -86,12 +85,12 @@ export function Home({ onSelectTool }: HomeProps) {
       <DropAnything onSelectTool={onSelectTool} />
 
       {/* Faixa de números (no lugar da faixa de logotipos do template) */}
-      <section aria-label="Resumo" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+      <section aria-label={t('Resumo')} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {[
-          { value: String(TOOLS.length), label: 'ferramentas' },
-          { value: String(CATEGORIES.length), label: 'categorias' },
-          { value: '0', label: 'uploads' },
-          { value: '100%', label: 'offline' },
+          { value: String(TOOLS.length), label: t('ferramentas') },
+          { value: String(CATEGORIES.length), label: t('categorias') },
+          { value: '0', label: t('uploads') },
+          { value: '100%', label: t('offline') },
         ].map((s) => (
           <div key={s.label} className="flex items-baseline gap-2 rounded border-2 border-ink bg-ink px-4 py-4 text-white shadow-hard dark:border-slate-100 dark:shadow-hard-light">
             <span className="text-4xl font-bold tabular-nums text-lime">{s.value}</span>
@@ -102,19 +101,19 @@ export function Home({ onSelectTool }: HomeProps) {
 
       <section id="ferramentas" className="scroll-mt-20 space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-8">
-          <h2 className="pz-tag w-fit text-[clamp(28px,4vw,44px)]">Ferramentas</h2>
+          <h2 className="pz-tag w-fit text-[clamp(28px,4vw,44px)]">{t('Ferramentas')}</h2>
           <p className="max-w-xl text-sm text-slate-700 dark:text-slate-300">
-            Escolha uma categoria para filtrar, ou use a busca da barra lateral (Ctrl K).
+            {t('Escolha uma categoria para filtrar, ou use a busca da barra lateral (Ctrl K).')}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t('Filtrar por categoria')}>
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
             aria-pressed={selectedCategory === 'all'}
             className={chipClass(selectedCategory === 'all')}
           >
-            <span>Todas</span>
+            <span>{t('Todas')}</span>
             <span className="opacity-80">({TOOLS.length})</span>
           </button>
 
@@ -150,13 +149,13 @@ export function Home({ onSelectTool }: HomeProps) {
               <p className="max-w-xl text-sm text-slate-700 dark:text-slate-300">
                 {category.description}
                 <span className="ml-2 whitespace-nowrap text-xs font-medium text-slate-500 dark:text-slate-400">
-                  · {items.length} {items.length === 1 ? 'ferramenta' : 'ferramentas'}
+                  · {items.length} {items.length === 1 ? t('ferramenta') : t('ferramentas')}
                 </span>
               </p>
             </div>
             {items.length === 0 ? (
               <p className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
-                Nenhuma ferramenta disponível nesta categoria no momento.
+                {t('Nenhuma ferramenta disponível nesta categoria no momento.')}
               </p>
             ) : (
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

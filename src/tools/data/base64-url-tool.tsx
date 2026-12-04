@@ -21,6 +21,7 @@ import {
   stripDataUrlPrefix,
   type UrlEncodeMode,
 } from '../../utils/data';
+import { locale } from '../../i18n';
 
 type ActiveTab = 'base64-text' | 'base64-file' | 'url';
 type Operation = 'encode' | 'decode';
@@ -393,7 +394,7 @@ export default function Base64UrlTool() {
                       {loadedFile.name}
                     </span>
                     <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                      ({formatBytes(loadedFile.size)} · {encodedFileBase64.length.toLocaleString('pt-BR')} chars)
+                      ({formatBytes(loadedFile.size)} · {encodedFileBase64.length.toLocaleString(locale())} chars)
                     </span>
                   </div>
                   <div className="flex items-center gap-2">

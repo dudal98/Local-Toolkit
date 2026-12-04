@@ -3,6 +3,7 @@ import { KeyRound } from 'lucide-react';
 import { ActionButton, CheckboxField, CopyButton, ErrorNote, NumberField, Panel, TextField } from '../../components/ui';
 import { StatCard, StatGrid } from '../../components/calc-ui';
 import { generatePins, pinEntropyBits, pinIssues, type PinOptions } from '../../utils/social-text';
+import { locale } from '../../i18n';
 
 export default function PinGenerator() {
   const [o, setO] = useState<PinOptions>({ length: 6, count: 5, noRepeatedDigits: false, noSequences: true, avoidCommon: true, noAdjacentRepeat: false });
@@ -62,9 +63,9 @@ export default function PinGenerator() {
           </>
         )}
         <StatGrid>
-          <StatCard label="Combinações possíveis" value={combos.toLocaleString('pt-BR')} hint="antes dos filtros" />
-          <StatCard label="Entropia" value={`${pinEntropyBits(o.length, o.noRepeatedDigits).toLocaleString('pt-BR')} bits`} />
-          <StatCard label="Chance de acertar em 3 tentativas" value={`1 em ${Math.round(combos / 3).toLocaleString('pt-BR')}`} />
+          <StatCard label="Combinações possíveis" value={combos.toLocaleString(locale())} hint="antes dos filtros" />
+          <StatCard label="Entropia" value={`${pinEntropyBits(o.length, o.noRepeatedDigits).toLocaleString(locale())} bits`} />
+          <StatCard label="Chance de acertar em 3 tentativas" value={`1 em ${Math.round(combos / 3).toLocaleString(locale())}`} />
         </StatGrid>
         <p className="mt-3 text-xs text-slate-500">Gerado com crypto.getRandomValues. PIN protege porque o aparelho ou o banco bloqueia depois de poucas tentativas; para contas online, prefira uma senha longa.</p>
       </Panel>

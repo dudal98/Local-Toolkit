@@ -6,6 +6,7 @@ import { formatBytes, stripExtension } from '../../utils/file';
 import { formatTimecode } from '../../utils/media';
 import { captureVideoFrame, loadVideoElement, seekVideo } from '../../utils/media-browser';
 import { aspectRatio, detectContainer, readMp4Structure, resolutionLabel, type ContainerKind, type Mp4Info } from '../../utils/video-info';
+import { locale } from '../../i18n';
 
 interface ElementInfo {
   duration: number;
@@ -125,7 +126,7 @@ export default function VideoInspector() {
             <StatCard label="Duração" value={duration ? formatTimecode(duration) : '—'} highlight />
             <StatCard label="Resolução" value={width ? `${width}×${height}` : '—'} hint={width ? `${resolutionLabel(width, height)} · ${aspectRatio(width, height)}` : undefined} />
             <StatCard label="Quadros por segundo" value={video?.fps ?? '—'} />
-            <StatCard label="Bitrate médio" value={bitrate ? `${bitrate.toLocaleString('pt-BR')} kbps` : '—'} hint={formatBytes(file.size)} />
+            <StatCard label="Bitrate médio" value={bitrate ? `${bitrate.toLocaleString(locale())} kbps` : '—'} hint={formatBytes(file.size)} />
           </StatGrid>
           <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
             <Panel title="Arquivo">
@@ -138,7 +139,7 @@ export default function VideoInspector() {
                   ...(mp4
                     ? ([
                         ['Marca (brand)', [mp4.brand, ...mp4.compatibleBrands.filter((b) => b !== mp4.brand)].join(', ')],
-                        ['Criado em', mp4.created ? mp4.created.toLocaleString('pt-BR') : '—'],
+                        ['Criado em', mp4.created ? mp4.created.toLocaleString(locale()) : '—'],
                         ['Início rápido (fast start)', mp4.fastStart ? 'Sim: começa a tocar enquanto baixa' : 'Não: o índice está no fim do arquivo'],
                         ['Estrutura', mp4.topLevel.join(' → ')],
                       ] as Array<[string, string]>)
@@ -157,9 +158,9 @@ export default function VideoInspector() {
                   t.id,
                   KIND_LABEL[t.kind],
                   `${t.codecLabel}${t.codec && t.codec !== t.codecLabel ? ` (${t.codec})` : ''}`,
-                  t.kind === 'video' ? `${t.width}×${t.height}${t.fps ? ` · ${t.fps} fps` : ''}` : t.kind === 'audio' ? `${t.sampleRate ? `${(t.sampleRate / 1000).toLocaleString('pt-BR')} kHz` : ''}${t.channels ? ` · ${t.channels === 1 ? 'mono' : t.channels === 2 ? 'estéreo' : `${t.channels} canais`}` : ''}` : '—',
+                  t.kind === 'video' ? `${t.width}×${t.height}${t.fps ? ` · ${t.fps} fps` : ''}` : t.kind === 'audio' ? `${t.sampleRate ? `${(t.sampleRate / 1000).toLocaleString(locale())} kHz` : ''}${t.channels ? ` · ${t.channels === 1 ? 'mono' : t.channels === 2 ? 'estéreo' : `${t.channels} canais`}` : ''}` : '—',
                   t.language || '—',
-                  t.bitrateKbps ? `${t.bitrateKbps.toLocaleString('pt-BR')} kbps` : '—',
+                  t.bitrateKbps ? `${t.bitrateKbps.toLocaleString(locale())} kbps` : '—',
                   t.kind === 'video' || t.kind === 'audio' ? canPlay(t.codec, t.kind) : '—',
                 ])}
               />

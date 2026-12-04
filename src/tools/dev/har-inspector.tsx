@@ -3,6 +3,7 @@ import { DropZone } from '../../components/DropZone';
 import { ErrorNote, Panel, SelectField, TextField } from '../../components/ui';
 import { formatBytes } from '../../utils/file';
 import { parseHar, type HarEntrySummary, type HarReport } from '../../utils/har';
+import { locale } from '../../i18n';
 
 export default function HarInspector() {
   const [report, setReport] = useState<HarReport | null>(null);
@@ -60,7 +61,7 @@ export default function HarInspector() {
               </div>
               <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
                 <span className="block text-xs text-slate-500">Soma dos tempos</span>
-                <span className="font-semibold tabular-nums">{report.totalTimeMs.toLocaleString('pt-BR')} ms</span>
+                <span className="font-semibold tabular-nums">{report.totalTimeMs.toLocaleString(locale())} ms</span>
               </div>
               <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
                 <span className="block text-xs text-slate-500">Erros (4xx/5xx)</span>

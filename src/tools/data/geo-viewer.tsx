@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DropZone } from '../../components/DropZone';
 import { ChipGroup, CodeBlock, DownloadButton, ErrorNote, Panel, TextField, downloadTextFile } from '../../components/ui';
 import { computeGeoStats, parseGeoInput, toGeoCsv, toGeoJson, toGpx } from '../../utils/geo';
+import { locale } from '../../i18n';
 
 const SAMPLE_GEOJSON = JSON.stringify(
   {
@@ -120,7 +121,7 @@ export default function GeoViewer() {
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
                   <dt className="text-xs text-slate-500">Distância total</dt>
-                  <dd className="font-semibold tabular-nums">{stats.distanceKm.toLocaleString('pt-BR')} km</dd>
+                  <dd className="font-semibold tabular-nums">{stats.distanceKm.toLocaleString(locale())} km</dd>
                 </div>
                 <div className="rounded-lg border border-slate-200 p-2.5 dark:border-slate-800">
                   <dt className="text-xs text-slate-500">Trilhas / Pontos</dt>

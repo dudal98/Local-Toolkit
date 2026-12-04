@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, NumberField, Panel } from '../../components/ui';
 import { calcNetSalary, calcThirteenth, calcVacation } from '../../utils/clt';
+import { locale } from '../../i18n';
 
 type Tab = 'salary' | 'vacation' | 'thirteenth';
 
-const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const brl = (v: number) => v.toLocaleString(locale(), { style: 'currency', currency: 'BRL' });
 
 export default function CltCalculator() {
   const [tab, setTab] = useState<Tab>('salary');

@@ -5,6 +5,7 @@ import { canvasToBlob } from '../../utils/canvas';
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { computePeaks, computeSpectrogram, formatTimecode, mixToMono } from '../../utils/media';
 import { decodeAudioFile, type DecodedAudio } from '../../utils/media-browser';
+import { locale } from '../../i18n';
 
 type View = 'waveform' | 'spectrogram';
 
@@ -135,7 +136,7 @@ export default function AudioWaveform() {
                 ]}
               />
               <span className="text-xs tabular-nums text-slate-500">
-                {formatTimecode(audio.duration)} · {audio.sampleRate.toLocaleString('pt-BR')} Hz · {audio.channels.length} canal(is)
+                {formatTimecode(audio.duration)} · {audio.sampleRate.toLocaleString(locale())} Hz · {audio.channels.length} canal(is)
               </span>
             </div>
             <canvas ref={canvasRef} className="mt-3 h-auto w-full rounded" />

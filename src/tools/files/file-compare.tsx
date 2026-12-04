@@ -5,6 +5,7 @@ import { DropZone } from '../../components/DropZone';
 import { ValueRows } from '../../components/calc-ui';
 import { formatBytes } from '../../utils/file';
 import { compareBytes, hexWindow, toHex, type ByteCompareResult } from '../../utils/file-tools';
+import { locale } from '../../i18n';
 
 const MAX_BYTES = 512 * 1024 * 1024;
 
@@ -66,14 +67,14 @@ export default function FileCompare() {
             <div className="mt-4">
               <ValueRows
                 rows={[
-                  ['Tamanho A', `${formatBytes(result.sizeA)} (${result.sizeA.toLocaleString('pt-BR')} bytes)`],
-                  ['Tamanho B', `${formatBytes(result.sizeB)} (${result.sizeB.toLocaleString('pt-BR')} bytes)`],
+                  ['Tamanho A', `${formatBytes(result.sizeA)} (${result.sizeA.toLocaleString(locale())} bytes)`],
+                  ['Tamanho B', `${formatBytes(result.sizeB)} (${result.sizeB.toLocaleString(locale())} bytes)`],
                   ['SHA-256 A', a.sha256],
                   ['SHA-256 B', b.sha256],
                   ...(!result.identical
                     ? ([
-                        ['Primeira diferença', `byte ${result.firstDiff?.toLocaleString('pt-BR')} (0x${(result.firstDiff ?? 0).toString(16)})`],
-                        ['Bytes diferentes na parte comum', `${result.differentBytes.toLocaleString('pt-BR')} de ${common.toLocaleString('pt-BR')}`],
+                        ['Primeira diferença', `byte ${result.firstDiff?.toLocaleString(locale())} (0x${(result.firstDiff ?? 0).toString(16)})`],
+                        ['Bytes diferentes na parte comum', `${result.differentBytes.toLocaleString(locale())} de ${common.toLocaleString(locale())}`],
                         ['Semelhança aproximada', `${Math.max(0, similarity).toFixed(1).replace('.', ',')}%`],
                       ] as Array<[string, string]>)
                     : []),

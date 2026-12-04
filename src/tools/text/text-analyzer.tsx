@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Panel, TextFileButton } from '../../components/ui';
 import { TEXT_LIMITS, computeReadability, computeTextStats, formatMinutes } from '../../utils/text-tools';
+import { locale } from '../../i18n';
 
 const SAMPLE =
   'O Local Toolkit reúne ferramentas que funcionam inteiramente no navegador. Nenhum arquivo é enviado para servidores, então seus documentos continuam privados.\n\nCole aqui o seu texto para contar palavras, caracteres, frases e parágrafos, estimar o tempo de leitura e avaliar a legibilidade.';
@@ -50,7 +51,7 @@ export default function TextAnalyzer() {
         {cards.map(([label, value]) => (
           <div key={label} className="rounded-2xl border border-ink bg-white p-3 shadow-hard-sm dark:border-slate-700 dark:bg-slate-900 dark:shadow-none">
             <div className="text-xs text-slate-500 dark:text-slate-400">{label}</div>
-            <div className="text-xl font-semibold text-slate-900 dark:text-slate-100">{typeof value === 'number' ? value.toLocaleString('pt-BR') : value}</div>
+            <div className="text-xl font-semibold text-slate-900 dark:text-slate-100">{typeof value === 'number' ? value.toLocaleString(locale()) : value}</div>
           </div>
         ))}
       </div>
@@ -68,7 +69,7 @@ export default function TextAnalyzer() {
             <li>{read.wordsPerSentence} palavras por frase (ideal: até ~20)</li>
             <li>{read.syllablesPerWord} sílabas por palavra</li>
             <li>{read.longWords} palavra(s) longas (4+ sílabas)</li>
-            <li>{avgWord.toFixed(1)} caracteres por palavra · {bytes.toLocaleString('pt-BR')} bytes em UTF-8</li>
+            <li>{avgWord.toFixed(1)} caracteres por palavra · {bytes.toLocaleString(locale())} bytes em UTF-8</li>
           </ul>
           <p className="mt-2 text-xs text-slate-500">75–100 muito fácil · 50–75 fácil · 25–50 difícil · 0–25 muito difícil. É uma estimativa: a contagem de sílabas é aproximada.</p>
         </Panel>

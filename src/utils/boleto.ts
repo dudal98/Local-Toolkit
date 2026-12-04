@@ -1,3 +1,4 @@
+import { locale } from '../i18n';
 /**
  * Validador e decodificador de boletos (Febraban bancário 47 dígitos e
  * arrecadação/convênio 48 dígitos) + gerador de código de barras ITF-25 em SVG.
@@ -90,7 +91,7 @@ export function mod11Arrecadacao(digits: string): number {
 function addDaysUtc(iso: string, days: number): string {
   const [y, m, d] = iso.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + days));
-  return dt.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+  return dt.toLocaleDateString(locale(), { timeZone: 'UTC' });
 }
 
 export function decodeFatorVencimento(fator: number): { date?: string; note?: string } {

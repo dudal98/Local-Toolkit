@@ -6,6 +6,7 @@ import { StatCard, StatGrid } from '../../components/calc-ui';
 import { canvasToBlob, createCanvas, get2d, loadImageToCanvas, pixelsToCanvas, type LoadedImage } from '../../utils/canvas';
 import { downloadBlob } from '../../utils/file';
 import { diffImages } from '../../utils/image-tools';
+import { locale } from '../../i18n';
 
 type View = 'slider' | 'diff' | 'side' | 'blink';
 
@@ -138,7 +139,7 @@ export default function ImageCompare() {
             )}
           </Panel>
           <StatGrid>
-            <StatCard label="Pixels diferentes" value={diff.changedPixels.toLocaleString('pt-BR')} hint={`de ${diff.totalPixels.toLocaleString('pt-BR')}`} />
+            <StatCard label="Pixels diferentes" value={diff.changedPixels.toLocaleString(locale())} hint={`de ${diff.totalPixels.toLocaleString(locale())}`} />
             <StatCard label="Área alterada" value={`${diff.percent.toFixed(2).replace('.', ',')}%`} highlight />
             <StatCard label="Região com mudanças" value={diff.bounds ? `${diff.bounds.width} × ${diff.bounds.height} px` : 'Nenhuma'} hint={diff.bounds ? `a partir de (${diff.bounds.x}, ${diff.bounds.y})` : undefined} />
           </StatGrid>

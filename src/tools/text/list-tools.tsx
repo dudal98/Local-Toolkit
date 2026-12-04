@@ -15,6 +15,7 @@ import {
   type Separator,
   type SortMode,
 } from '../../utils/list-tools';
+import { locale } from '../../i18n';
 
 type Mode = 'sort' | 'filter' | 'count' | 'compare' | 'sum';
 
@@ -43,7 +44,7 @@ type CompareView = 'both' | 'onlyA' | 'onlyB' | 'union';
 
 const areaClass =
   'nb-prose min-h-[180px] w-full rounded-lg border border-ink bg-white p-3 font-mono text-sm text-ink dark:bg-slate-900 dark:text-slate-100';
-const fmt = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 6 });
+const fmt = (n: number) => n.toLocaleString(locale(), { maximumFractionDigits: 6 });
 
 function Output({ items, sep, custom }: { items: string[]; sep: OutputSeparator; custom: string }) {
   const text = joinList(items, sep, custom);

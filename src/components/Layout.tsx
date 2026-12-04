@@ -6,6 +6,8 @@ import { CategoryIcon, ToolIcon } from './ToolIcon';
 import type { ToolCategoryId, ToolDefinition } from '../registry/types';
 import { matchesSearch } from '../utils/search';
 import { clearRecents, useToolPrefs } from '../utils/tool-prefs';
+import { t } from '../i18n';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface LayoutProps {
   activeToolId: string | null;
@@ -97,7 +99,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
       {sidebarOpen ? (
         <button
           type="button"
-          aria-label="Fechar menu"
+          aria-label={t('Fechar menu')}
           onClick={() => setSidebarOpen(false)}
           className="fixed inset-0 z-30 bg-ink/40 backdrop-blur-sm lg:hidden"
         />
@@ -126,7 +128,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             type="button"
             onClick={() => setSidebarOpen(false)}
             className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden"
-            aria-label="Fechar menu"
+            aria-label={t('Fechar menu')}
           >
             <X className="h-5 w-5" />
           </button>
@@ -140,8 +142,8 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar ferramenta..."
-              aria-label="Buscar ferramenta"
+              placeholder={t('Buscar ferramenta...')}
+              aria-label={t('Buscar ferramenta')}
               className="w-full rounded-lg border-2 border-ink bg-white py-2 pl-9 pr-16 text-sm shadow-hard-sm outline-none placeholder:text-slate-400 focus:bg-lime/20 dark:border-slate-100 dark:bg-slate-800 dark:shadow-hard-light-sm"
             />
             <kbd className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-ink bg-slate-100 dark:border-slate-500 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:bg-slate-900 dark:text-slate-400">
@@ -164,32 +166,32 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
             }`}
           >
             <Home className="h-4 w-4" />
-            Início ({TOOLS.length} ferramentas)
+            {t('Início ({n} ferramentas)', { n: TOOLS.length })}
           </button>
 
           {!isSearching && favoriteTools.length > 0 ? (
-            <section aria-label="Favoritas" className="mb-4">
+            <section aria-label={t('Favoritas')} className="mb-4">
               <h2 className="nb-label mb-1 flex items-center gap-1.5 px-2 normal-case">
                 <Star className="h-3.5 w-3.5" strokeWidth={2.5} />
-                <span className="uppercase">Favoritas</span>
+                <span className="uppercase">{t('Favoritas')}</span>
               </h2>
               <ul className="space-y-0.5">{favoriteTools.map(toolLink)}</ul>
             </section>
           ) : null}
 
           {!isSearching && recentTools.length > 0 ? (
-            <section aria-label="Recentes" className="mb-4">
+            <section aria-label={t('Recentes')} className="mb-4">
               <div className="mb-1 flex items-center justify-between px-2">
                 <h2 className="nb-label flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5" strokeWidth={2.5} />
-                  Recentes
+                  {t('Recentes')}
                 </h2>
                 <button
                   type="button"
                   onClick={clearRecents}
                   className="text-[11px] font-bold text-slate-500 underline-offset-2 hover:underline dark:text-slate-400"
                 >
-                  Limpar
+                  {t('Limpar')}
                 </button>
               </div>
               <ul className="space-y-0.5">{recentTools.map(toolLink)}</ul>
@@ -197,7 +199,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
           ) : null}
 
           {filteredTools.length === 0 ? (
-            <p className="px-2 py-4 text-center text-xs text-slate-500">Nenhuma ferramenta encontrada.</p>
+            <p className="px-2 py-4 text-center text-xs text-slate-500">{t('Nenhuma ferramenta encontrada.')}</p>
           ) : (
             CATEGORIES.map((cat) => {
               const catTools = filteredTools.filter((t) => t.category === cat.id);
@@ -253,25 +255,28 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               type="button"
               onClick={() => setSidebarOpen(true)}
               className="nb-btn rounded-lg bg-white p-1.5 text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink lg:hidden"
-              aria-label="Abrir menu"
+              aria-label={t('Abrir menu')}
             >
               <Menu className="h-5 w-5" />
             </button>
             <span className="hidden truncate text-sm text-slate-600 dark:text-slate-400 sm:inline">
-              Processamento exclusivamente no navegador · Sem servidor ou telemetria
+              {t('Processamento exclusivamente no navegador · Sem servidor ou telemetria')}
             </span>
             <span className="text-sm font-medium sm:hidden">Local Toolkit</span>
             <VersionBadge className="shrink-0 lg:hidden" />
           </div>
+          <div className="ml-3 flex shrink-0 items-center gap-2">
+          <LanguageSwitcher />
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
-            className="nb-btn ml-3 inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-3 py-1.5 text-sm text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
-            aria-label="Alternar tema"
+            className="nb-btn inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-white px-3 py-1.5 text-sm text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
+            aria-label={t('Alternar tema')}
           >
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            <span className="hidden sm:inline">{dark ? 'Tema claro' : 'Tema escuro'}</span>
+            <span className="hidden sm:inline">{dark ? t('Tema claro') : t('Tema escuro')}</span>
           </button>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-10 lg:py-10">{children}</main>
@@ -283,8 +288,8 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
               Local Toolkit
             </span>
             <span>
-              <span className="pz-tag mr-2 text-xs font-medium">Privado</span>
-              Seus arquivos nunca saem deste dispositivo.
+              <span className="pz-tag mr-2 text-xs font-medium">{t('Privado')}</span>
+              {t('Seus arquivos nunca saem deste dispositivo.')}
             </span>
           </div>
         </footer>

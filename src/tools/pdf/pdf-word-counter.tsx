@@ -6,6 +6,7 @@ import { downloadBlob, stripExtension } from '../../utils/file';
 import { formatPdfError } from '../../utils/pdf';
 import { computeTextStats, formatMinutes } from '../../utils/pdf-edit';
 import { extractPdfPagesText, openPdf } from '../../utils/pdf-render';
+import { locale } from '../../i18n';
 
 export default function PdfWordCounter() {
   const { pdf, error, setError, load } = usePdfFile();
@@ -42,14 +43,14 @@ export default function PdfWordCounter() {
 
   const cards = stats
     ? [
-        ['Palavras', stats.words.toLocaleString('pt-BR')],
-        ['Caracteres', stats.characters.toLocaleString('pt-BR')],
-        ['Sem espaços', stats.charactersNoSpaces.toLocaleString('pt-BR')],
-        ['Frases', stats.sentences.toLocaleString('pt-BR')],
-        ['Parágrafos', stats.paragraphs.toLocaleString('pt-BR')],
+        ['Palavras', stats.words.toLocaleString(locale())],
+        ['Caracteres', stats.characters.toLocaleString(locale())],
+        ['Sem espaços', stats.charactersNoSpaces.toLocaleString(locale())],
+        ['Frases', stats.sentences.toLocaleString(locale())],
+        ['Parágrafos', stats.paragraphs.toLocaleString(locale())],
         ['Leitura', formatMinutes(stats.readingMinutes)],
         ['Fala', formatMinutes(stats.speakingMinutes)],
-        ['Média/página', Math.round(stats.words / Math.max(1, perPage.length)).toLocaleString('pt-BR')],
+        ['Média/página', Math.round(stats.words / Math.max(1, perPage.length)).toLocaleString(locale())],
       ]
     : [];
 

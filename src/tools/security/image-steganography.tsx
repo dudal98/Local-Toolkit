@@ -4,6 +4,7 @@ import { ActionButton, ChipGroup, CodeBlock, DownloadButton, ErrorNote, Panel, T
 import { canvasToBlob, get2d, loadImageToCanvas, pixelsToCanvas, type LoadedImage } from '../../utils/canvas';
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { embedStegoMessage, extractStegoMessage, maxStegoBytes } from '../../utils/steganography';
+import { locale } from '../../i18n';
 
 type Mode = 'hide' | 'extract';
 
@@ -80,7 +81,7 @@ export default function ImageSteganography() {
         ]}
       />
 
-      <DropZone accept="image/*" multiple={false} label={img ? `Imagem: ${img.name} (${img.width}×${img.height} · capacidade ~${cap.toLocaleString('pt-BR')} bytes)` : 'Arraste uma imagem (a saída é sempre PNG sem perda)'} onFiles={handleFile} />
+      <DropZone accept="image/*" multiple={false} label={img ? `Imagem: ${img.name} (${img.width}×${img.height} · capacidade ~${cap.toLocaleString(locale())} bytes)` : 'Arraste uma imagem (a saída é sempre PNG sem perda)'} onFiles={handleFile} />
       <ErrorNote message={error} />
 
       <Panel title={mode === 'hide' ? 'Mensagem secreta' : 'Extração'}>

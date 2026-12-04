@@ -10,11 +10,12 @@ import {
   whatPercentOf,
 } from '../../utils/utilities';
 import { CagrPanel, DiscountTaxPanel, InflationPanel, LoanPanel, SavingsGoalPanel, SimpleInterestPanel, WeightedPercentilePanel } from './finance-extra-panels';
+import { locale } from '../../i18n';
 
 type FinTab = 'compound' | 'simple' | 'loan' | 'inflation' | 'savings' | 'cagr' | 'rule72' | 'percentage' | 'discount' | 'stats' | 'weighted' | 'breakeven';
 
 const BRL = (v: number) =>
-  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
+  v.toLocaleString(locale(), { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
 
 export default function FinancialMathCalculator() {
   const [tab, setTab] = useState<FinTab>('compound');
@@ -308,7 +309,7 @@ export default function FinancialMathCalculator() {
               />
             </div>
             <p className="mt-3 text-lg font-bold tabular-nums text-indigo-600 dark:text-indigo-400">
-              {pctOfVal.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}
+              {pctOfVal.toLocaleString(locale(), { maximumFractionDigits: 4 })}
             </p>
           </div>
 
@@ -334,7 +335,7 @@ export default function FinancialMathCalculator() {
             </div>
             <p className="mt-3 text-lg font-bold tabular-nums text-indigo-600 dark:text-indigo-400">
               {whatPctRes.valid
-                ? `${whatPctRes.value.toLocaleString('pt-BR', { maximumFractionDigits: 4 })}%`
+                ? `${whatPctRes.value.toLocaleString(locale(), { maximumFractionDigits: 4 })}%`
                 : whatPctRes.error}
             </p>
           </div>
@@ -361,7 +362,7 @@ export default function FinancialMathCalculator() {
             </div>
             <p className="mt-3 text-lg font-bold tabular-nums text-indigo-600 dark:text-indigo-400">
               {deltaRes.valid
-                ? `${deltaRes.percent >= 0 ? '+' : ''}${deltaRes.percent.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}% (${deltaRes.delta >= 0 ? '+' : ''}${deltaRes.delta})`
+                ? `${deltaRes.percent >= 0 ? '+' : ''}${deltaRes.percent.toLocaleString(locale(), { maximumFractionDigits: 2 })}% (${deltaRes.delta >= 0 ? '+' : ''}${deltaRes.delta})`
                 : deltaRes.error}
             </p>
           </div>
@@ -384,9 +385,9 @@ export default function FinancialMathCalculator() {
             <div className="mt-4 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
               {[
                 ['Contagem', String(statsRes.count)],
-                ['Soma', statsRes.sum.toLocaleString('pt-BR', { maximumFractionDigits: 4 })],
-                ['Média', statsRes.mean.toLocaleString('pt-BR', { maximumFractionDigits: 4 })],
-                ['Mediana', statsRes.median.toLocaleString('pt-BR', { maximumFractionDigits: 4 })],
+                ['Soma', statsRes.sum.toLocaleString(locale(), { maximumFractionDigits: 4 })],
+                ['Média', statsRes.mean.toLocaleString(locale(), { maximumFractionDigits: 4 })],
+                ['Mediana', statsRes.median.toLocaleString(locale(), { maximumFractionDigits: 4 })],
                 ['Moda', statsRes.mode.length > 0 ? statsRes.mode.join(', ') : 'Amodal'],
                 ['Mínimo', String(statsRes.min)],
                 ['Máximo', String(statsRes.max)],

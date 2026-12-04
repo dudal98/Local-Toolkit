@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckboxField, ChipGroup, CopyButton, ErrorNote, Panel, TextField } from '../../components/ui';
 import { capitalize, integerToWords, moneyToWords, ordinalToWords, parseMoneyToCents, type Gender } from '../../utils/extenso';
+import { locale } from '../../i18n';
 
 type Mode = 'money' | 'cardinal' | 'ordinal';
 
@@ -19,12 +20,12 @@ export default function NumberToWords() {
       if (mode === 'money') {
         const cents = parseMoneyToCents(input);
         text = moneyToWords(cents);
-        formatted = (Number(cents) / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        formatted = (Number(cents) / 100).toLocaleString(locale(), { style: 'currency', currency: 'BRL' });
       } else {
         const clean = input.trim().replace(/\./g, '').replace(/\s/g, '');
         if (!/^-?\d+$/.test(clean)) throw new Error(mode === 'ordinal' ? 'Use um inteiro de 1 a 9999.' : 'Use um número inteiro (sem centavos).');
         text = mode === 'ordinal' ? ordinalToWords(Number(clean), gender) : integerToWords(BigInt(clean), gender);
-        formatted = BigInt(clean).toLocaleString('pt-BR') + (mode === 'ordinal' ? (gender === 'f' ? 'ª' : 'º') : '');
+        formatted = BigInt(clean).toLocaleString(locale()) + (mode === 'ordinal' ? (gender === 'f' ? 'ª' : 'º') : '');
       }
     }
   } catch (e) {

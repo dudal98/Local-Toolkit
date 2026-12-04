@@ -19,6 +19,7 @@ import {
   zoneTime,
 } from '../../utils/dates';
 import { COMMON_TIME_ZONES } from '../../utils/dev-tools';
+import { locale } from '../../i18n';
 
 function todayIso(): string {
   const d = new Date();
@@ -39,7 +40,7 @@ function DateInput({ label, value, onChange }: { label: string; value: string; o
   );
 }
 
-const plural = (n: number, one: string, many: string) => `${n.toLocaleString('pt-BR')} ${Math.abs(n) === 1 ? one : many}`;
+const plural = (n: number, one: string, many: string) => `${n.toLocaleString(locale())} ${Math.abs(n) === 1 ? one : many}`;
 
 function describe(iso: string | null): string {
   if (!iso) return '—';
@@ -69,10 +70,10 @@ export function DateDiffPanel() {
       </div>
       {d ? (
         <StatGrid cols={4}>
-          <StatCard highlight label="Dias corridos" value={d.totalDays.toLocaleString('pt-BR')} />
+          <StatCard highlight label="Dias corridos" value={d.totalDays.toLocaleString(locale())} />
           <StatCard label="Em semanas" value={`${plural(d.weeks, 'semana', 'semanas')} e ${plural(d.weekRemainder, 'dia', 'dias')}`} />
           <StatCard label="No calendário" value={`${plural(d.years, 'ano', 'anos')}, ${plural(d.months, 'mês', 'meses')} e ${plural(d.days, 'dia', 'dias')}`} />
-          <StatCard label="Dias úteis" value={biz ? biz.count.toLocaleString('pt-BR') : '—'} hint="sem fins de semana e feriados nacionais" />
+          <StatCard label="Dias úteis" value={biz ? biz.count.toLocaleString(locale()) : '—'} hint="sem fins de semana e feriados nacionais" />
         </StatGrid>
       ) : (
         <ErrorNote message="Escolha as duas datas." />
@@ -169,7 +170,7 @@ export function BusinessDaysPanel() {
         </div>
         {r ? (
           <StatGrid cols={2}>
-            <StatCard highlight label="Dias úteis" value={r.count.toLocaleString('pt-BR')} hint="como em prazos: exclui o dia inicial e inclui o final" />
+            <StatCard highlight label="Dias úteis" value={r.count.toLocaleString(locale())} hint="como em prazos: exclui o dia inicial e inclui o final" />
             <StatCard label="Feriados pulados (em dias de semana)" value={r.holidaysSkipped.length} hint={r.holidaysSkipped.map(formatBr).join(', ') || undefined} />
           </StatGrid>
         ) : (
@@ -225,7 +226,7 @@ export function WorldClockPanel() {
                 <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{t.time}</p>
                 <p className="text-xs text-slate-500">
                   {t.date} · {t.offset}
-                  {z !== zones[0] && diff !== 0 && ` · ${diff > 0 ? '+' : ''}${diff.toLocaleString('pt-BR')} h`}
+                  {z !== zones[0] && diff !== 0 && ` · ${diff > 0 ? '+' : ''}${diff.toLocaleString(locale())} h`}
                 </p>
               </div>
             );
@@ -286,8 +287,8 @@ export function DurationPanel() {
         <StatGrid cols={4}>
           <StatCard highlight label="Resultado" value={formatDuration(total)} />
           <StatCard label="Relógio (HH:MM:SS)" value={formatClockDuration(total)} />
-          <StatCard label="Total em horas" value={(total / 3600).toLocaleString('pt-BR', { maximumFractionDigits: 4 })} />
-          <StatCard label="Total em minutos / segundos" value={`${(total / 60).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} / ${total.toLocaleString('pt-BR')}`} />
+          <StatCard label="Total em horas" value={(total / 3600).toLocaleString(locale(), { maximumFractionDigits: 4 })} />
+          <StatCard label="Total em minutos / segundos" value={`${(total / 60).toLocaleString(locale(), { maximumFractionDigits: 2 })} / ${total.toLocaleString(locale())}`} />
         </StatGrid>
       ) : (
         <ErrorNote message={`Não entendi a duração ${sa === null ? 'A' : 'B'}. Use formatos como 1h 30min, 1:30:00 ou 90min.`} />

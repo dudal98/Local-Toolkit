@@ -4,6 +4,7 @@
  */
 
 import { parseLooseNumber, serializeCsv } from './data-studio';
+import { locale } from '../i18n';
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
 
@@ -581,7 +582,7 @@ function xmlEscape(s: string): string {
 }
 
 function niceNumber(n: number): string {
-  return n.toLocaleString('pt-BR', { maximumFractionDigits: Math.abs(n) < 10 ? 2 : 0 });
+  return n.toLocaleString(locale(), { maximumFractionDigits: Math.abs(n) < 10 ? 2 : 0 });
 }
 
 /** Gera um SVG autônomo (sem scripts nem recursos externos) para baixar ou exibir via <img>. */

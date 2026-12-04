@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { ChipGroup, CopyButton, ErrorNote, NumberField, Panel, TextField } from '../../components/ui';
 import { ValueRows } from '../../components/calc-ui';
 import { combinationsBig, divisors, factorialBig, formatFactors, fromRoman, gcdLcm, isPrime, nextPrime, primeFactors, primesUpTo, toRoman } from '../../utils/math-tools';
+import { locale } from '../../i18n';
 
 type View = 'primes' | 'gcd' | 'factorial' | 'roman';
 
-const fmt = (n: number | bigint) => n.toLocaleString('pt-BR');
+const fmt = (n: number | bigint) => n.toLocaleString(locale());
 
 function attempt<T>(fn: () => T): { value: T | null; error: string | null } {
   try {

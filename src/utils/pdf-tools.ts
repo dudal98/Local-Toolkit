@@ -30,6 +30,7 @@ import {
 } from 'pdf-lib';
 import { normalizePdfWinAnsiText } from './business';
 import { hexToPdfRgb } from './pdf-edit';
+import { locale } from '../i18n';
 
 export const MM = 72 / 25.4;
 
@@ -309,7 +310,7 @@ export async function inspectPdf(bytes: Uint8Array): Promise<PdfInspection> {
     formFields = 0;
   }
   const catVersion = str(catalog.get(PDFName.of('Version')));
-  const fmtDate = (d: Date | undefined) => (d ? d.toLocaleString('pt-BR') : '');
+  const fmtDate = (d: Date | undefined) => (d ? d.toLocaleString(locale()) : '');
   const metadata: Array<[string, string]> = (
     [
       ['Título', doc.getTitle() ?? ''],

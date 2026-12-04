@@ -1,3 +1,4 @@
+import { locale } from '../i18n';
 // Calculadoras de sub-rede IPv4/IPv6 em TypeScript puro (IPv6 com BigInt).
 
 // ---------------------------------------------------------------------------
@@ -285,7 +286,7 @@ export function subnet6(ip: bigint, prefix: number): Subnet6 {
     lastAddress: compressIPv6(last),
     rangeStartExpanded: expandIPv6(network),
     rangeEndExpanded: expandIPv6(last),
-    totalAddresses: (1n << BigInt(128 - prefix)).toLocaleString('pt-BR'),
+    totalAddresses: (1n << BigInt(128 - prefix)).toLocaleString(locale()),
     totalPower: `2^${128 - prefix}`,
     kind: ipv6Kind(ip),
     reverseZone: `${rev ? `${rev}.` : ''}ip6.arpa`,

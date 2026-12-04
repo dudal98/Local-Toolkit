@@ -5,6 +5,7 @@ import { formatBytes } from '../../utils/file';
 import { detectFileType } from '../../utils/files';
 import { computeAudioStats, formatTimecode, parseWavHeader, type AudioStats, type WavInfo } from '../../utils/media';
 import { decodeAudioFile } from '../../utils/media-browser';
+import { locale } from '../../i18n';
 
 interface Report {
   file: File;
@@ -59,13 +60,13 @@ export default function AudioInspector() {
         ['Tamanho', formatBytes(report.file.size)],
         ['Formato (assinatura)', report.container],
         ['Duração', formatTimecode(report.duration)],
-        ['Taxa de amostragem (decodificada)', `${report.sampleRate.toLocaleString('pt-BR')} Hz`],
+        ['Taxa de amostragem (decodificada)', `${report.sampleRate.toLocaleString(locale())} Hz`],
         ['Canais', report.channels === 1 ? '1 (mono)' : report.channels === 2 ? '2 (estéreo)' : String(report.channels)],
         ['Bitrate médio', `${Math.round(report.bitrateKbps)} kbps`],
         ...(report.wav
           ? ([
               ['WAV: codificação', report.wav.formatName],
-              ['WAV: taxa original', `${report.wav.sampleRate.toLocaleString('pt-BR')} Hz`],
+              ['WAV: taxa original', `${report.wav.sampleRate.toLocaleString(locale())} Hz`],
               ['WAV: profundidade', `${report.wav.bitsPerSample} bits`],
               ['WAV: chunks', report.wav.chunks.join(', ')],
             ] as Array<[string, string]>)
@@ -78,7 +79,7 @@ export default function AudioInspector() {
         ['Pico', fmtDb(report.stats.peakDbfs), report.stats.peakDbfs > -0.3 ? 'warn' : 'ok'],
         ['RMS (volume médio)', fmtDb(report.stats.rmsDbfs), 'ok'],
         ['Fator de crista', `${report.stats.crestDb.toFixed(1)} dB`, report.stats.crestDb < 6 ? 'warn' : 'ok'],
-        ['Amostras saturadas', report.stats.clippedSamples.toLocaleString('pt-BR'), report.stats.clippedSamples > 0 ? 'warn' : 'ok'],
+        ['Amostras saturadas', report.stats.clippedSamples.toLocaleString(locale()), report.stats.clippedSamples > 0 ? 'warn' : 'ok'],
         ['Offset DC', report.stats.dcOffset.toFixed(5), Math.abs(report.stats.dcOffset) > 0.01 ? 'warn' : 'ok'],
         ['Silêncio (< −60 dB)', `${report.stats.silencePercent.toFixed(1)}%`, 'ok'],
       ]

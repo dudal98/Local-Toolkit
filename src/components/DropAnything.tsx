@@ -4,6 +4,7 @@ import { TOOLS } from '../registry/tools';
 import { formatBytes } from '../utils/file';
 import { classifyFileForRouting, recommendToolsForFile } from '../utils/files';
 import { classifyText, setPendingFiles } from '../utils/drop-router';
+import { locale, t } from '../i18n';
 
 const KINDS = ['Imagem', 'PDF', 'CSV', 'JSON', 'ZIP', 'Texto', 'Áudio', 'Vídeo', 'SVG', 'Fonte'];
 
@@ -35,8 +36,8 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
     const cls = classifyFileForRouting(await headBytes(first), first.name, first.type);
     const recs = recommendToolsForFile({ ...cls, byteLength: first.size }, META).slice(0, 6);
     setResult({
-      title: files.length > 1 ? `${files.length} arquivos` : first.name,
-      detail: `${cls.signature.label} · ${formatBytes(files.reduce((a, f) => a + f.size, 0))}`,
+      title: files.length > 1 ? t('{n} arquivos', { n: files.length }) : first.name,
+      detail: `${t(cls.signature.label)} · ${formatBytes(files.reduce((a, f) => a + f.size, 0))}`,
       files,
       toolIds: recs.map((r) => r.tool.id),
     });
@@ -46,7 +47,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
     const guess = classifyText(text);
     const file = new File([text], guess.fileName, { type: guess.mime });
     setNote(null);
-    setResult({ title: guess.label, detail: `${text.length.toLocaleString('pt-BR')} caractere(s) colado(s)`, files: [file], toolIds: guess.toolIds });
+    setResult({ title: t(guess.label), detail: t('{n} caractere(s) colado(s)', { n: text.length.toLocaleString(locale()) }), files: [file], toolIds: guess.toolIds });
   };
 
   // Ctrl+V em qualquer ponto da página inicial (menos dentro de campos de texto).
@@ -88,9 +89,9 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
       }
       const text = clip ? await clip.readText() : '';
       if (text.trim()) handleText(text);
-      else setNote('A área de transferência está vazia.');
+      else setNote(t('A área de transferência está vazia.'));
     } catch {
-      setNote('O navegador não liberou a leitura da área de transferência. Use Ctrl+V nesta página.');
+      setNote(t('O navegador não liberou a leitura da área de transferência. Use Ctrl+V nesta página.'));
     }
   };
 
@@ -114,7 +115,7 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
 
   return (
     <section
-      aria-label="Solte qualquer coisa"
+      aria-label={t('Solte qualquer coisa')}
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
@@ -129,40 +130,40 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
       style={{ backgroundImage: 'repeating-linear-gradient(135deg, rgba(25,26,35,0.06) 0 2px, transparent 2px 14px)' }}
     >
       <span className="absolute right-5 top-5 hidden rounded-md border-2 border-ink bg-white px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink sm:inline-block dark:border-lime dark:bg-slate-900 dark:text-lime">
-        Drop universal
+        {t('Drop universal')}
       </span>
       <button
         type="button"
         onClick={() => input.current?.click()}
-        aria-label="Escolher arquivo"
+        aria-label={t('Escolher arquivo')}
         className="mb-5 flex h-16 w-16 -rotate-3 items-center justify-center rounded-2xl border-2 border-ink bg-white text-ink shadow-[4px_4px_0_0_#0F0F0F] transition-transform hover:rotate-0 dark:border-lime dark:bg-slate-950 dark:text-lime dark:shadow-[4px_4px_0_0_#B9FF66]"
       >
         <Plus className="h-8 w-8" />
       </button>
-      <h2 className="text-4xl font-bold uppercase leading-none tracking-tight text-ink sm:text-5xl dark:text-slate-100">{dragging ? 'Pode soltar' : 'Solte qualquer coisa'}</h2>
-      <p className="mt-2 text-lg font-medium text-ink dark:text-slate-200">A gente descobre o que é e abre a ferramenta certa.</p>
+      <h2 className="text-4xl font-bold uppercase leading-none tracking-tight text-ink sm:text-5xl dark:text-slate-100">{dragging ? t('Pode soltar') : t('Solte qualquer coisa')}</h2>
+      <p className="mt-2 text-lg font-medium text-ink dark:text-slate-200">{t('A gente descobre o que é e abre a ferramenta certa.')}</p>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {KINDS.map((k) => (
           <span key={k} className="rounded-md border-2 border-ink bg-white px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-ink dark:border-slate-600 dark:bg-slate-950 dark:text-slate-200">
-            {k}
+            {t(k)}
           </span>
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button type="button" onClick={() => input.current?.click()} className="nb-btn bg-ink px-6 py-3 text-base text-white dark:bg-lime dark:text-ink">
-          Escolher arquivo
+          {t('Escolher arquivo')}
         </button>
         <button
           type="button"
           onClick={() => void pasteFromButton()}
           className="nb-btn inline-flex items-center gap-2 bg-white px-5 py-2.5 text-base text-ink dark:bg-slate-950 dark:text-slate-100"
         >
-          <ClipboardPaste className="h-5 w-5" /> Colar
+          <ClipboardPaste className="h-5 w-5" /> {t('Colar')}
           <kbd className="rounded border border-ink px-1.5 font-mono text-xs dark:border-slate-500">Ctrl</kbd>
           <kbd className="rounded border border-ink px-1.5 font-mono text-xs dark:border-slate-500">V</kbd>
         </button>
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-ink dark:text-slate-300">
-          <ShieldCheck className="h-4 w-4" /> Nada sai deste aparelho
+          <ShieldCheck className="h-4 w-4" /> {t('Nada sai deste aparelho')}
         </span>
       </div>
       <input
@@ -180,14 +181,14 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
 
       {result && (
         <div className="relative mt-6 rounded-2xl border-2 border-ink bg-white p-4 text-ink dark:border-slate-100 dark:bg-slate-950 dark:text-slate-100 shadow-hard-sm dark:shadow-hard-light-sm">
-          <button type="button" aria-label="Limpar" onClick={() => setResult(null)} className="absolute right-3 top-3 rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button type="button" aria-label={t('Limpar')} onClick={() => setResult(null)} className="absolute right-3 top-3 rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-800">
             <X className="h-4 w-4" />
           </button>
           <p className="pr-8 font-bold">{result.title}</p>
           <p className="text-sm text-slate-600 dark:text-slate-400">{result.detail}</p>
           {tools.length ? (
             <>
-              <p className="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">Abrir com</p>
+              <p className="mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">{t('Abrir com')}</p>
               <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {tools.map((t, i) => (
                   <button
@@ -206,10 +207,10 @@ export function DropAnything({ onSelectTool }: { onSelectTool: (id: string) => v
                   </button>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-slate-500">A ferramenta abre com o conteúdo já carregado quando aceita esse tipo; se não, é só colar ou escolher de novo lá dentro.</p>
+              <p className="mt-3 text-xs text-slate-500">{t('A ferramenta abre com o conteúdo já carregado quando aceita esse tipo; se não, é só colar ou escolher de novo lá dentro.')}</p>
             </>
           ) : (
-            <p className="mt-3 text-sm">Nenhuma ferramenta específica para esse tipo. Experimente o Inspetor de Tipo de Arquivo.</p>
+            <p className="mt-3 text-sm">{t('Nenhuma ferramenta específica para esse tipo. Experimente o Inspetor de Tipo de Arquivo.')}</p>
           )}
         </div>
       )}

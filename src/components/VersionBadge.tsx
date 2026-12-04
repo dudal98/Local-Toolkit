@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { BUILD_INFO } from '../utils/build-info';
+import { locale, t } from '../i18n';
 
 const SEEN_KEY = 'local-toolkit:versao-vista';
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(locale(), { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 /** Selo com a versão do site; ao clicar, mostra as novidades de cada atualização. */
@@ -48,8 +49,8 @@ export function VersionBadge({ className = '' }: { className?: string }) {
       <button
         type="button"
         onClick={show}
-        title="Ver novidades desta versão"
-        aria-label={`Versão ${version}: ver novidades`}
+        title={t('Ver novidades desta versão')}
+        aria-label={t('Versão {version}: ver novidades', { version })}
         // Portal no body: a barra lateral usa transform, o que prenderia o "fixed" dentro dela.
         className={`relative rounded border-2 border-ink px-2 py-0.5 text-xs font-bold tabular-nums text-ink transition-colors hover:bg-lime dark:border-slate-100 dark:text-slate-200 dark:hover:border-lime dark:hover:text-ink ${className}`}
       >
@@ -63,23 +64,23 @@ export function VersionBadge({ className = '' }: { className?: string }) {
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-700">
               <div>
                 <h2 id="novidades-titulo" className="text-lg font-bold text-ink dark:text-slate-100">
-                  Novidades
+                  {t('Novidades')}
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Versão atual {version}
+                  {t('Versão atual {version}', { version })}
                   {BUILD_INFO.commit && ` · commit ${BUILD_INFO.commit}`}
                 </p>
               </div>
-              <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label="Fechar novidades" className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <button ref={closeRef} type="button" onClick={() => setOpen(false)} aria-label={t('Fechar novidades')} className="rounded-lg p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <ol className="max-h-[70vh] space-y-4 overflow-y-auto px-5 py-4">
-              {changelog.length === 0 && <li className="text-sm text-slate-500">Histórico indisponível nesta cópia.</li>}
+              {changelog.length === 0 && <li className="text-sm text-slate-500">{t('Histórico indisponível nesta cópia.')}</li>}
               {changelog.map((e, i) => (
                 <li key={e.hash} className="border-l-2 border-slate-200 pl-3 dark:border-slate-700">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    {i === 0 && <span className="rounded bg-lime px-1.5 py-0.5 font-semibold text-ink">Atual</span>}
+                    {i === 0 && <span className="rounded bg-lime px-1.5 py-0.5 font-semibold text-ink">{t('Atual')}</span>}
                     <span>{formatDate(e.date)}</span>
                     <code>{e.hash}</code>
                   </div>

@@ -10,6 +10,7 @@ import {
   type FileSignatureResult,
   type HexDumpRow,
 } from '../../utils/files';
+import { locale } from '../../i18n';
 
 interface InspectedFileState {
   name: string;
@@ -119,7 +120,7 @@ export default function FileTypeChecker() {
                 {result.name}
               </p>
               <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                {formatBytes(result.size)} ({result.size.toLocaleString('pt-BR')} bytes)
+                {formatBytes(result.size)} ({result.size.toLocaleString(locale())} bytes)
               </p>
             </div>
 

@@ -11,6 +11,7 @@ import {
   inspectEncryptedHeader,
   type EncryptedHeaderInfo,
 } from '../../utils/security';
+import { locale } from '../../i18n';
 
 type TargetMode = 'file' | 'text';
 type OperationMode = 'encrypt' | 'decrypt';
@@ -73,7 +74,7 @@ export default function FileEncryption() {
         const blob = new Blob([encrypted.slice()], { type: 'application/octet-stream' });
         downloadBlob(blob, `${selectedFile.name}.ltke`);
         setStatusMsg(
-          `Arquivo criptografado com sucesso (${formatBytes(encrypted.byteLength)}, PBKDF2 ${iterations.toLocaleString('pt-BR')} iterações + AES-256-GCM).`,
+          `Arquivo criptografado com sucesso (${formatBytes(encrypted.byteLength)}, PBKDF2 ${iterations.toLocaleString(locale())} iterações + AES-256-GCM).`,
         );
       } else {
         const decrypted = await decryptBytes(selectedFile.bytes, password);
@@ -293,7 +294,7 @@ export default function FileEncryption() {
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {formatBytes(selectedFile.bytes.byteLength)}
                       {selectedFile.headerInfo?.valid
-                        ? ` · Cabeçalho LTKE v${selectedFile.headerInfo.version} (${selectedFile.headerInfo.iterations?.toLocaleString('pt-BR')} iterações)`
+                        ? ` · Cabeçalho LTKE v${selectedFile.headerInfo.version} (${selectedFile.headerInfo.iterations?.toLocaleString(locale())} iterações)`
                         : ' · Arquivo comum (não criptografado)'}
                     </p>
                   </div>

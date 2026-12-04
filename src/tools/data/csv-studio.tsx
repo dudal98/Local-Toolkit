@@ -21,6 +21,7 @@ import {
   type SqlInsertOptions,
   type Table,
 } from '../../utils/data-extra';
+import { locale } from '../../i18n';
 
 function svgDataUri(svg: string): string {
   const bytes = new TextEncoder().encode(svg);
@@ -215,7 +216,7 @@ export default function CsvStudio() {
                     <td className="px-2 py-1">{s.filled}</td>
                     <td className={`px-2 py-1 ${s.empty ? 'text-amber-600' : ''}`}>{s.empty}</td>
                     <td className="px-2 py-1">{s.unique}</td>
-                    <td className="px-2 py-1">{s.mean !== undefined ? `${s.min} / ${s.max} / ${s.mean.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}` : '—'}</td>
+                    <td className="px-2 py-1">{s.mean !== undefined ? `${s.min} / ${s.max} / ${s.mean.toLocaleString(locale(), { maximumFractionDigits: 2 })}` : '—'}</td>
                     <td className="px-2 py-1">{s.topValues.slice(0, 3).map((t) => `${t.value} (${t.count})`).join(', ')}</td>
                   </tr>
                 ))}

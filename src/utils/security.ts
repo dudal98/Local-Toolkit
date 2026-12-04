@@ -1,4 +1,5 @@
 import { base64ToBytes, bufferToHex, bytesToBase64 } from './data';
+import { locale } from '../i18n';
 
 // ============================================================================
 // Helpers Web Crypto / CSPRNG
@@ -223,7 +224,7 @@ export function estimateCrackTime(entropyBits: number, guessesPerSecond = 1e10):
     // 1 year ~= 3.15576e7 s (~2^24.91)
     const log10Years = (log2Seconds - Math.log2(31557600)) * Math.LOG10E;
     if (log10Years < 6) {
-      label = `${Math.round(Math.pow(10, log10Years)).toLocaleString('pt-BR')} anos`;
+      label = `${Math.round(Math.pow(10, log10Years)).toLocaleString(locale())} anos`;
     } else if (log10Years < 9) {
       label = `${(Math.pow(10, log10Years - 6)).toFixed(1)} milhões de anos`;
     } else if (log10Years < 12) {

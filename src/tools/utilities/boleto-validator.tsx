@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import { CopyButton, DownloadButton, Panel, TextField, downloadTextFile } from '../../components/ui';
 import { itf25Svg, parseBoleto } from '../../utils/boleto';
+import { locale } from '../../i18n';
 
 const SAMPLE_BOLETO = '00190.00009 02759.299004 00000.001170 1 13560000015000';
 
@@ -14,7 +15,7 @@ export default function BoletoValidator() {
   const formatMoney = (centavos: number | null) =>
     centavos === null
       ? 'Não definido no código'
-      : (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      : (centavos / 100).toLocaleString(locale(), { style: 'currency', currency: 'BRL' });
 
   return (
     <div className="space-y-4">

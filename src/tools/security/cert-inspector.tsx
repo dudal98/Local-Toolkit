@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ShieldCheck, ShieldAlert } from 'lucide-react';
 import { CopyButton, ErrorNote, Panel, TextField, TextFileButton } from '../../components/ui';
 import { extractPemBlocks, parsePemBlock, type ParsedCert } from '../../utils/x509';
+import { locale } from '../../i18n';
 
 function formatDn(dn?: Record<string, string>): string {
   if (!dn) return '—';
@@ -90,10 +91,10 @@ export default function CertInspector() {
                   {expired || notYet ? <ShieldAlert className="h-5 w-5 shrink-0 text-red-600" /> : <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-600" />}
                   <span>
                     {expired
-                      ? `Expirado em ${c.notAfter.toLocaleDateString('pt-BR')}`
+                      ? `Expirado em ${c.notAfter.toLocaleDateString(locale())}`
                       : notYet
-                        ? `Ainda não válido (inicia em ${c.notBefore?.toLocaleDateString('pt-BR')})`
-                        : `Válido até ${c.notAfter.toLocaleDateString('pt-BR')} (${daysLeft} dias restantes)`}
+                        ? `Ainda não válido (inicia em ${c.notBefore?.toLocaleDateString(locale())})`
+                        : `Válido até ${c.notAfter.toLocaleDateString(locale())} (${daysLeft} dias restantes)`}
                   </span>
                 </div>
               )}
@@ -129,7 +130,7 @@ export default function CertInspector() {
                   <>
                     <dt className="text-slate-500">Validade</dt>
                     <dd className="text-slate-800 dark:text-slate-200">
-                      {c.notBefore.toLocaleString('pt-BR')} até {c.notAfter.toLocaleString('pt-BR')}
+                      {c.notBefore.toLocaleString(locale())} até {c.notAfter.toLocaleString(locale())}
                     </dd>
                   </>
                 )}

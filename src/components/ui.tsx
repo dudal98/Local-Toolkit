@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertCircle, Check, Copy, Download } from 'lucide-react';
 import { takePendingFiles } from '../utils/drop-router';
+import { t, tx } from '../i18n';
 
 /** Peças de UI compartilhadas pelas ferramentas da Fase 2 (estilo Tailwind do app). */
 
@@ -8,7 +9,7 @@ export function Panel({ title, children, className = '' }: { title?: string; chi
   return (
     <div className={`nb-card p-6 ${className}`}>
       {title && (
-        <h2 className="nb-tag mb-4 w-fit">{title}</h2>
+        <h2 className="nb-tag mb-4 w-fit">{tx(title)}</h2>
       )}
       {children}
     </div>
@@ -35,17 +36,17 @@ export function TextField({
 }) {
   return (
     <label className="block">
-      <span className="nb-label mb-1 block">{label}</span>
+      <span className="nb-label mb-1 block">{tx(label)}</span>
       {multiline ? (
         <textarea
           value={value}
           rows={rows}
-          placeholder={placeholder}
+          placeholder={tx(placeholder)}
           onChange={(e) => onChange(e.target.value)}
           className={inputClass}
         />
       ) : (
-        <input type="text" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className={inputClass} />
+        <input type="text" value={value} placeholder={tx(placeholder)} onChange={(e) => onChange(e.target.value)} className={inputClass} />
       )}
     </label>
   );
@@ -68,7 +69,7 @@ export function NumberField({
 }) {
   return (
     <label className="block">
-      <span className="nb-label mb-1 block">{label}</span>
+      <span className="nb-label mb-1 block">{tx(label)}</span>
       <input
         type="number"
         value={Number.isFinite(value) ? value : ''}
@@ -102,7 +103,7 @@ export function RangeField({
   return (
     <label className="block">
       <span className="nb-label mb-1 flex justify-between">
-        <span>{label}</span>
+        <span>{tx(label)}</span>
         <span className="tabular-nums text-slate-500">
           {value}
           {unit}
@@ -124,7 +125,7 @@ export function RangeField({
 export function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <label className="block">
-      <span className="nb-label mb-1 block">{label}</span>
+      <span className="nb-label mb-1 block">{tx(label)}</span>
       <span className="flex items-center gap-2">
         <input
           type="color"
@@ -151,11 +152,11 @@ export function SelectField<T extends string>({
 }) {
   return (
     <label className="block">
-      <span className="nb-label mb-1 block">{label}</span>
+      <span className="nb-label mb-1 block">{tx(label)}</span>
       <select value={value} onChange={(e) => onChange(e.target.value as T)} className={inputClass}>
         {options.map((o) => (
           <option key={o.id} value={o.id}>
-            {o.label}
+            {tx(o.label)}
           </option>
         ))}
       </select>
@@ -167,7 +168,7 @@ export function CheckboxField({ label, checked, onChange }: { label: string; che
   return (
     <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-4 w-4 accent-ink dark:accent-lime" />
-      {label}
+      {tx(label)}
     </label>
   );
 }
@@ -195,7 +196,7 @@ export function ChipGroup<T extends string>({
               : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
           }`}
         >
-          {o.label}
+          {tx(o.label)}
         </button>
       ))}
     </div>
@@ -227,7 +228,7 @@ export function ActionButton({
       }`}
     >
       {icon}
-      {children}
+      {tx(children)}
     </button>
   );
 }
@@ -263,7 +264,7 @@ export function CopyButton({ text, label = 'Copiar' }: { text: string; label?: s
       className="nb-btn inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink"
     >
       {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied ? 'Copiado!' : label}
+      {copied ? t('Copiado!') : tx(label)}
     </button>
   );
 }
@@ -272,7 +273,7 @@ export function CodeBlock({ code, label }: { code: string; label?: string }) {
   return (
     <div className="overflow-hidden rounded-xl border border-ink bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
       <div className="flex items-center justify-between bg-ink px-3 py-1.5 dark:bg-slate-900">
-        <span className="text-xs font-medium text-lime">{label ?? 'CSS'}</span>
+        <span className="text-xs font-medium text-lime">{tx(label) ?? 'CSS'}</span>
         <CopyButton text={code} />
       </div>
       <pre className="overflow-x-auto p-3 font-mono text-xs text-slate-800 dark:text-slate-200">{code}</pre>
@@ -285,7 +286,7 @@ export function ErrorNote({ message }: { message: string | null }) {
   return (
     <p role="alert" className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-300">
       <AlertCircle className="h-4 w-4 shrink-0" />
-      {message}
+      {tx(message)}
     </p>
   );
 }
@@ -316,7 +317,7 @@ export function TextFileButton({ accept, onText, label = 'Abrir arquivo' }: { ac
   }, []);
   return (
     <label className="nb-btn inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink">
-      {label}
+      {tx(label)}
       <input
         type="file"
         accept={accept}
@@ -352,7 +353,7 @@ export function DataTable({ headers, rows, maxRows = 100 }: { headers: readonly 
           <tr>
             {headers.map((h, i) => (
               <th key={i} className="whitespace-nowrap px-2 py-1.5 font-semibold text-ink dark:text-slate-200">
-                {h}
+                {tx(h)}
               </th>
             ))}
           </tr>
@@ -369,7 +370,7 @@ export function DataTable({ headers, rows, maxRows = 100 }: { headers: readonly 
           ))}
         </tbody>
       </table>
-      {rows.length > maxRows && <p className="p-2 text-xs text-slate-500">Mostrando {maxRows} de {rows.length} linhas.</p>}
+      {rows.length > maxRows && <p className="p-2 text-xs text-slate-500">{t('Mostrando {n} de {total} linhas.', { n: maxRows, total: rows.length })}</p>}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { locale } from '../i18n';
 /**
  * Interpreta o texto lido de um QR Code: link, Wi‑Fi, contato (vCard/MECARD), e-mail, telefone,
  * SMS, localização, evento, autenticador (OTP) e Pix (BR Code), com alertas para links suspeitos.
@@ -121,7 +122,7 @@ function parsePix(s: string): QrContent | null {
   const info = account.get('02');
   if (info) fields.push(['Mensagem', info]);
   const amount = tlv.get('54');
-  fields.push(['Valor', amount ? Number(amount).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Livre (quem paga digita)']);
+  fields.push(['Valor', amount ? Number(amount).toLocaleString(locale(), { style: 'currency', currency: 'BRL' }) : 'Livre (quem paga digita)']);
   const extra = tlv.get('62');
   const txid = extra ? parseTlv(extra).get('05') : undefined;
   if (txid && txid !== '***') fields.push(['Identificador (txid)', txid]);
@@ -162,7 +163,7 @@ export function formatICalDate(v: string): string {
   if (!m[4]) return `${m[3]}/${m[2]}/${m[1]}`;
   if (m[7]) {
     const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0)));
-    return d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+    return d.toLocaleString(locale(), { dateStyle: 'short', timeStyle: 'short' });
   }
   return `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}`;
 }

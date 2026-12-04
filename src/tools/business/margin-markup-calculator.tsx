@@ -12,11 +12,12 @@ import {
 import { calculateBreakEven } from '../../utils/utilities';
 import MarketingMetricsPanel from './marketing-metrics-panel';
 import FreelanceRatePanel from './freelance-rate-panel';
+import { locale } from '../../i18n';
 
 type BizCalcTab = 'margin' | 'breakeven' | 'revenue' | 'commission' | 'salary' | 'freelance' | 'marketing';
 
 const BRL = (v: number) =>
-  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
+  v.toLocaleString(locale(), { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 });
 
 export default function MarginMarkupCalculator() {
   const [tab, setTab] = useState<BizCalcTab>('margin');

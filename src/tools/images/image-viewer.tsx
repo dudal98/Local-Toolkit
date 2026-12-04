@@ -18,6 +18,7 @@ import {
   type ImageHeaderInfo,
 } from '../../utils/image-info';
 import { aspectRatio } from '../../utils/video-info';
+import { locale } from '../../i18n';
 
 interface ViewerItem {
   id: number;
@@ -90,7 +91,7 @@ function InfoList({ item }: { item: ViewerItem }) {
   const rows: Array<[string, string]> = [
     ['Arquivo', file.name],
     ['Formato', formatLabel(item)],
-    ['Tamanho', `${formatBytes(file.size)} (${file.size.toLocaleString('pt-BR')} bytes)`],
+    ['Tamanho', `${formatBytes(file.size)} (${file.size.toLocaleString(locale())} bytes)`],
     ['Dimensões', width ? `${width} × ${height} px` : 'desconhecidas'],
   ];
   if (width) {
@@ -104,9 +105,9 @@ function InfoList({ item }: { item: ViewerItem }) {
   if (info?.dpi) rows.push(['Resolução gravada', `${info.dpi} DPI`]);
   if (width) {
     const p = printSizeCm(width, height, 300);
-    rows.push(['Impressão a 300 DPI', `${p.width.toLocaleString('pt-BR')} × ${p.height.toLocaleString('pt-BR')} cm`]);
+    rows.push(['Impressão a 300 DPI', `${p.width.toLocaleString(locale())} × ${p.height.toLocaleString(locale())} cm`]);
   }
-  if (file.lastModified) rows.push(['Modificado em', new Date(file.lastModified).toLocaleString('pt-BR')]);
+  if (file.lastModified) rows.push(['Modificado em', new Date(file.lastModified).toLocaleString(locale())]);
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
       {rows.map(([k, v]) => (

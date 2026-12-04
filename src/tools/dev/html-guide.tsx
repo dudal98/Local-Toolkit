@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup, CodeBlock, Panel, TextField } from '../../components/ui';
+import { tx } from '../../i18n';
 
 type Category = 'todos' | 'estrutura' | 'semantica' | 'texto' | 'midia' | 'listas' | 'formularios';
 
@@ -181,7 +182,7 @@ export default function HtmlGuide() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         {filtered.map((item) => (
-          <Panel key={item.tag} title={`${item.tag} — ${item.title}`}>
+          <Panel key={item.tag} title={`${item.tag} — ${tx(item.title)}`}>
             <p className="mb-3 text-xs text-slate-600 dark:text-slate-400">{item.desc}</p>
             <CodeBlock code={item.code} label="HTML" />
           </Panel>

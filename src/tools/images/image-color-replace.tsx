@@ -8,6 +8,7 @@ import { dominantColors, replaceColor, type Rgb } from '../../utils/color-replac
 import { rgbToHex } from '../../utils/dev';
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { hexToRgb } from '../../utils/pixel-filters';
+import { locale } from '../../i18n';
 
 const MAX_SIDE = 4096;
 const toHex = ([r, g, b]: Rgb) => rgbToHex({ r, g, b });
@@ -115,7 +116,7 @@ export default function ImageColorReplace() {
             <Panel title="Original (clique para escolher a cor)">
               <img src={preview} alt="Imagem original" onClick={pick} className="mx-auto max-h-[480px] cursor-crosshair" />
             </Panel>
-            <Panel title={result ? `Resultado · ${((result.changed / Math.max(1, total)) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% dos pixels mudaram` : 'Resultado'}>
+            <Panel title={result ? `Resultado · ${((result.changed / Math.max(1, total)) * 100).toLocaleString(locale(), { maximumFractionDigits: 1 })}% dos pixels mudaram` : 'Resultado'}>
               <CanvasView canvas={result?.canvas ?? null} maxHeight={480} label="Imagem com a cor trocada" />
               <div className="mt-4">
                 <DownloadButton onClick={download} disabled={!result}>

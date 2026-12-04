@@ -3,6 +3,7 @@ import { ChipGroup, ErrorNote, NumberField, Panel, RangeField, SelectField, Text
 import { StatCard, StatGrid, num } from '../../components/calc-ui';
 import { ACTIVITY_LEVELS, ageOn, BMI_CLASSES, bmi, calories, formatClock, GOALS, MACRO_STYLES, macroPlan, paceFrom, parseClock, RACES, riegel, type Goal, type MacroPlan, type Sex } from '../../utils/health-costs';
 import { formatBr } from '../../utils/dates';
+import { locale } from '../../i18n';
 
 type View = 'bmi' | 'calories' | 'age' | 'pace';
 
@@ -14,7 +15,7 @@ function attempt<T>(fn: () => T): { value: T | null; error: string | null } {
   }
 }
 
-const kcal = (v: number) => `${Math.round(v).toLocaleString('pt-BR')} kcal`;
+const kcal = (v: number) => `${Math.round(v).toLocaleString(locale())} kcal`;
 
 function BmiView() {
   const [weight, setWeight] = useState(70);
@@ -210,9 +211,9 @@ function AgeView() {
             <StatCard label="Nasceu numa" value={r.value.bornWeekday} />
           </StatGrid>
           <StatGrid>
-            <StatCard label="Meses vividos" value={r.value.totalMonths.toLocaleString('pt-BR')} />
-            <StatCard label="Semanas vividas" value={r.value.totalWeeks.toLocaleString('pt-BR')} />
-            <StatCard label="Dias vividos" value={r.value.totalDays.toLocaleString('pt-BR')} />
+            <StatCard label="Meses vividos" value={r.value.totalMonths.toLocaleString(locale())} />
+            <StatCard label="Semanas vividas" value={r.value.totalWeeks.toLocaleString(locale())} />
+            <StatCard label="Dias vividos" value={r.value.totalDays.toLocaleString(locale())} />
           </StatGrid>
         </>
       )}

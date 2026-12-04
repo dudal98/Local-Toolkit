@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { Upload } from 'lucide-react';
 import { takePendingFiles } from '../utils/drop-router';
+import { tx } from '../i18n';
 
 interface DropZoneProps {
   accept?: string;
@@ -63,8 +64,8 @@ export function DropZone({
       <span className="mb-3 flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
         <Upload className="h-6 w-6" strokeWidth={2.25} />
       </span>
-      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{label}</p>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{tx(label)}</p>
+      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{tx(hint)}</p>
       <input
         ref={inputRef}
         type="file"

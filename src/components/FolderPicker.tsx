@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
 import { FilePlus, FolderOpen } from 'lucide-react';
+import { t, tx } from '../i18n';
 
 export interface PickedFile {
   file: File;
@@ -72,18 +73,18 @@ export function FolderPicker({ onFiles, label = 'Arraste arquivos ou pastas aqui
         dragging ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/30' : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'
       }`}
     >
-      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{busy ? 'Lendo a pasta…' : label}</p>
+      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{busy ? t('Lendo a pasta…') : tx(label)}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" onClick={() => dirRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-lime hover:text-ink dark:border-slate-600">
-          <FolderOpen className="h-4 w-4" /> Escolher pasta
+          <FolderOpen className="h-4 w-4" /> {t('Escolher pasta')}
         </button>
         {allowFiles && (
           <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-lime hover:text-ink dark:border-slate-600">
-            <FilePlus className="h-4 w-4" /> Escolher arquivos
+            <FilePlus className="h-4 w-4" /> {t('Escolher arquivos')}
           </button>
         )}
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">Os arquivos são lidos só no seu navegador; nada é enviado.</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{t('Os arquivos são lidos só no seu navegador; nada é enviado.')}</p>
       <input ref={dirRef} type="file" multiple className="hidden" onChange={(e) => { fromList(e.target.files); e.target.value = ''; }} />
       <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => { fromList(e.target.files); e.target.value = ''; }} />
     </div>

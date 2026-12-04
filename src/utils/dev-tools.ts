@@ -3,6 +3,7 @@
  * Tudo roda localmente com WebCrypto; nenhum segredo sai do navegador.
  */
 import { getRandomBytes } from './security';
+import { getLang, locale } from '../i18n';
 
 const enc = new TextEncoder();
 
@@ -201,6 +202,8 @@ export function analyzeJwtClaims(decoded: DecodedJwt, nowMs = Date.now()): { cla
   return { claims, warnings };
 }
 
+const EN_UNITS: Record<string, string> = { ano: 'year', mês: 'month', dia: 'day', hora: 'hour', minuto: 'minute', segundo: 'second' };
+
 export function formatRelative(deltaMs: number): string {
   const abs = Math.abs(deltaMs);
   const units: Array<[number, string, string]> = [
@@ -214,11 +217,15 @@ export function formatRelative(deltaMs: number): string {
   for (const [ms, one, many] of units) {
     if (abs >= ms) {
       const n = Math.floor(abs / ms);
+      if (getLang() === 'en') {
+        const word = EN_UNITS[one] + (n === 1 ? '' : 's');
+        return deltaMs >= 0 ? `in ${n} ${word}` : `${n} ${word} ago`;
+      }
       const label = `${n} ${n === 1 ? one : many}`;
       return deltaMs >= 0 ? `em ${label}` : `há ${label}`;
     }
   }
-  return 'agora';
+  return getLang() === 'en' ? 'now' : 'agora';
 }
 
 // ============================================================================
@@ -277,7 +284,7 @@ export function isoWeekNumber(date: Date): number {
 export function formatTimestamp(ms: number, timeZone?: string, nowMs = Date.now()): TimestampFormats {
   const date = new Date(ms);
   const tz = timeZone || undefined;
-  const local = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeStyle: 'long', timeZone: tz }).format(date);
+  const local = new Intl.DateTimeFormat(locale(), { dateStyle: 'full', timeStyle: 'long', timeZone: tz }).format(date);
   const start = Date.UTC(date.getUTCFullYear(), 0, 1);
   return {
     seconds: String(Math.floor(ms / 1000)),

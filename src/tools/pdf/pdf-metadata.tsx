@@ -5,6 +5,7 @@ import { ActionButton, CheckboxField, DownloadButton, ErrorNote, Panel, TextFiel
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { formatPdfError, pdfBytesToBlob } from '../../utils/pdf';
 import { readPdfMetadata, writePdfMetadata, type PdfMetadata } from '../../utils/pdf-tools';
+import { locale } from '../../i18n';
 
 const EMPTY: PdfMetadata = { title: '', author: '', subject: '', keywords: '', creator: '', producer: '' };
 const FIELDS: ReadonlyArray<[keyof PdfMetadata, string]> = [
@@ -16,7 +17,7 @@ const FIELDS: ReadonlyArray<[keyof PdfMetadata, string]> = [
   ['producer', 'Produtor do PDF'],
 ];
 
-const fmt = (d: Date | null) => (d ? d.toLocaleString('pt-BR') : '—');
+const fmt = (d: Date | null) => (d ? d.toLocaleString(locale()) : '—');
 
 export default function PdfMetadataTool() {
   const { pdf, error, setError, load } = usePdfFile();

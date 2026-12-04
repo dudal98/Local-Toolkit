@@ -1,5 +1,7 @@
 import { lazy } from 'react';
 import type { ToolCategory, ToolDefinition } from './types';
+import { getLang } from '../i18n';
+import { CATEGORIES_EN, TOOLS_EN } from '../i18n/registry-en';
 import { IMAGES_PHASE2_TOOLS } from './slices/images-phase2';
 import { PDF_PHASE2_TOOLS } from './slices/pdf-phase2';
 import { MEDIA_TOOLS } from './slices/media';
@@ -246,3 +248,33 @@ export const TOOLS: ToolDefinition[] = [
   ...BUSINESS_TOOLS,
   ...SOCIAL_TOOLS,
 ];
+
+// Nomes e descrições seguem o idioma escolhido: o registro guarda o português e, em inglês,
+// devolve a tradução. Assim menu, busca e página inicial não precisam saber de idioma.
+// A busca aceita as palavras dos dois idiomas.
+function localize<T extends object>(item: T, en: Partial<Record<keyof T, unknown>> | undefined): void {
+  if (!en) return;
+  for (const [key, value] of Object.entries(en)) {
+    const pt = (item as Record<string, unknown>)[key];
+    Object.defineProperty(item, key, {
+      get: () => (getLang() === 'en' ? value : pt),
+      enumerable: true,
+      configurable: true,
+    });
+  }
+}
+for (const cat of CATEGORIES) localize(cat, CATEGORIES_EN[cat.id]);
+for (const tool of TOOLS) {
+  const en = TOOLS_EN[tool.id];
+  if (!en) continue;
+  const ptName = tool.name;
+  const ptDescription = tool.description;
+  const ptKeywords = tool.keywords;
+  localize(tool, { name: en[0], description: en[1] });
+  // Em inglês, nome e descrição em português continuam buscáveis.
+  Object.defineProperty(tool, 'keywords', {
+    get: () => (getLang() === 'en' ? [...ptKeywords, ptName, ptDescription] : ptKeywords),
+    enumerable: true,
+    configurable: true,
+  });
+}

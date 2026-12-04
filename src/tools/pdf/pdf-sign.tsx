@@ -10,6 +10,7 @@ import { formatPdfError, pdfBytesToBlob } from '../../utils/pdf';
 import { openPdf, renderPdfPage } from '../../utils/pdf-render';
 import { extractInk, opaqueBounds } from '../../utils/image-tools';
 import { signPdf, type SignaturePlacement } from '../../utils/pdf-tools';
+import { locale } from '../../i18n';
 
 type Source = 'draw' | 'type' | 'upload';
 
@@ -198,7 +199,7 @@ export default function PdfSign() {
     setError(null);
     try {
       const png = await canvasToPngBytes(sig);
-      const extra = stampDate ? { text: `Assinado em ${new Date().toLocaleDateString('pt-BR')}`, fontSize: 8 } : undefined;
+      const extra = stampDate ? { text: `Assinado em ${new Date().toLocaleDateString(locale())}`, fontSize: 8 } : undefined;
       setResult(await signPdf(pdf.bytes, png, placements, extra));
     } catch (e) {
       setError(formatPdfError(e, 'Falha ao assinar.'));

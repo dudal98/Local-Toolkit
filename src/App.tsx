@@ -7,6 +7,7 @@ import { CATEGORIES, TOOLS } from './registry/tools';
 import { clearPendingFiles } from './utils/drop-router';
 import { hashForTool, toolIdFromHash } from './utils/tool-route';
 import { addRecent, toggleFavorite, useToolPrefs } from './utils/tool-prefs';
+import { t } from './i18n';
 
 const TOOL_IDS = new Set(TOOLS.map((t) => t.id));
 const idFromLocation = () => (typeof window === 'undefined' ? null : toolIdFromHash(window.location.hash, TOOL_IDS));
@@ -63,7 +64,7 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
             <div className="space-y-3">
               <div>
                 <h2 className="text-base font-semibold text-rose-900 dark:text-rose-200">
-                  Ocorreu um erro ao carregar ou executar esta ferramenta.
+                  {t('Ocorreu um erro ao carregar ou executar esta ferramenta.')}
                 </h2>
                 {this.state.error.message ? (
                   <p className="mt-1 rounded-md bg-white/80 px-3 py-2 font-mono text-xs text-rose-800 dark:bg-slate-900/80 dark:text-rose-300">
@@ -71,7 +72,7 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
                   </p>
                 ) : null}
                 <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
-                  Nenhum dado saiu do seu navegador.
+                  {t('Nenhum dado saiu do seu navegador.')}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -81,7 +82,7 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
                   className="nb-btn inline-flex items-center gap-1.5 bg-lime px-3.5 py-2 text-xs text-ink"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  Tentar novamente
+                  {t('Tentar novamente')}
                 </button>
                 <button
                   type="button"
@@ -89,7 +90,7 @@ class ToolErrorBoundary extends Component<ToolErrorBoundaryProps, ToolErrorBound
                   className="nb-btn inline-flex items-center gap-1.5 bg-white px-3.5 py-2 text-xs text-ink hover:bg-lime dark:bg-slate-900 dark:text-slate-200 dark:hover:text-ink"
                 >
                   <HomeIcon className="h-3.5 w-3.5" />
-                  Voltar para o início
+                  {t('Voltar para o início')}
                 </button>
               </div>
             </div>
@@ -171,7 +172,7 @@ export default function App() {
                 className="nb-btn inline-flex w-fit items-center gap-1.5 rounded-lg bg-white px-3 py-1 text-xs text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-100 dark:hover:text-ink"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
-                Voltar para todas as ferramentas
+                {t('Voltar para todas as ferramentas')}
               </button>
               {activeCategory ? (
                 <span
@@ -192,7 +193,7 @@ export default function App() {
                 }`}
               >
                 <Star className="h-3.5 w-3.5" strokeWidth={2.5} fill={favorites.includes(activeTool.id) ? 'currentColor' : 'none'} />
-                {favorites.includes(activeTool.id) ? 'Favorita' : 'Favoritar'}
+                {favorites.includes(activeTool.id) ? t('Favorita') : t('Favoritar')}
               </button>
             </div>
             <h1 className="flex items-center gap-4 text-[clamp(28px,4vw,44px)]">
@@ -205,7 +206,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="rounded-2xl border-2 border-dashed border-ink bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900">
-                  Carregando ferramenta...
+                  {t('Carregando ferramenta...')}
                 </div>
               }
             >

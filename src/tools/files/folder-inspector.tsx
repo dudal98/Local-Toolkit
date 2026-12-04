@@ -5,6 +5,7 @@ import { StatCard, StatGrid } from '../../components/calc-ui';
 import { FolderPicker, type PickedFile } from '../../components/FolderPicker';
 import { formatBytes } from '../../utils/file';
 import { analyzeFolder, buildTree, entriesToCsv, type FolderEntry, type TreeNode } from '../../utils/file-tools';
+import { locale } from '../../i18n';
 
 type View = 'ext' | 'folders' | 'largest' | 'tree';
 
@@ -21,7 +22,7 @@ function Bar({ label, size, count, total, i }: { label: string; size: number; co
         <div className={`h-full ${BAR_COLORS[i % BAR_COLORS.length]}`} style={{ width: `${Math.max(pct, 0.5)}%` }} />
       </div>
       <span className="w-48 text-right text-xs tabular-nums text-slate-600 dark:text-slate-300">
-        {formatBytes(size)} · {pct.toFixed(1).replace('.', ',')}% · {count.toLocaleString('pt-BR')} arq.
+        {formatBytes(size)} · {pct.toFixed(1).replace('.', ',')}% · {count.toLocaleString(locale())} arq.
       </span>
     </div>
   );
@@ -67,7 +68,7 @@ export default function FolderInspector() {
 
   const report = useMemo(() => (entries.length ? analyzeFolder(entries, 50) : null), [entries]);
   const tree = useMemo(() => (entries.length ? buildTree(entries) : null), [entries]);
-  const date = (t?: number) => (t ? new Date(t).toLocaleString('pt-BR') : '—');
+  const date = (t?: number) => (t ? new Date(t).toLocaleString(locale()) : '—');
 
   return (
     <div className="space-y-4">
@@ -75,9 +76,9 @@ export default function FolderInspector() {
       {report && tree && (
         <>
           <StatGrid cols={4}>
-            <StatCard label="Arquivos" value={report.totalFiles.toLocaleString('pt-BR')} />
+            <StatCard label="Arquivos" value={report.totalFiles.toLocaleString(locale())} />
             <StatCard label="Tamanho total" value={formatBytes(report.totalSize)} highlight />
-            <StatCard label="Pastas" value={report.folders.toLocaleString('pt-BR')} />
+            <StatCard label="Pastas" value={report.folders.toLocaleString(locale())} />
             <StatCard label="Tipos de arquivo" value={report.byExtension.length} />
           </StatGrid>
           <Panel>

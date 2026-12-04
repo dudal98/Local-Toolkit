@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, ErrorNote, Panel, TextField, NumberField } from '../../components/ui';
 import { CRON_MACROS, CRON_PRESETS, describeCron, nextCronRuns, parseCron } from '../../utils/unix';
+import { locale } from '../../i18n';
 
 const FIELD_LABELS = ['Minuto (0–59)', 'Hora (0–23)', 'Dia do mês (1–31)', 'Mês (1–12 ou JAN–DEC)', 'Dia da semana (0–6, SUN–SAT)'];
 
-const runFormat = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const RUN_FORMAT: Intl.DateTimeFormatOptions = { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' };
 
 function compact(values: number[]): string {
   if (values.length > 12) return `${values.slice(0, 12).join(', ')}… (${values.length} valores)`;
@@ -86,7 +87,7 @@ export default function CronHelper() {
             {result.runs.length ? (
               <ol className="list-decimal space-y-0.5 pl-6 font-mono text-xs text-slate-800 dark:text-slate-200">
                 {result.runs.map((d) => (
-                  <li key={d.getTime()}>{runFormat.format(d)}</li>
+                  <li key={d.getTime()}>{d.toLocaleString(locale(), RUN_FORMAT)}</li>
                 ))}
               </ol>
             ) : (

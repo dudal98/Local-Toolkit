@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { CheckboxField, ChipGroup, CopyButton, ErrorNote, NumberField, Panel, SelectField, TextField, downloadTextFile, ActionButton } from '../../components/ui';
 import { formatHashtags, measure, splitThread, suggestHashtags, THREAD_PLATFORMS, type HashtagCase, type HashtagOptions, type NumberingStyle } from '../../utils/social-text';
+import { locale } from '../../i18n';
 
 type View = 'thread' | 'hashtags';
 
@@ -27,7 +28,7 @@ function ThreadView() {
   return (
     <>
       <Panel title="Texto">
-        <TextField label={`Texto completo · ${measure(text, weighted).toLocaleString('pt-BR')} caracteres`} value={text} onChange={setText} multiline rows={9} />
+        <TextField label={`Texto completo · ${measure(text, weighted).toLocaleString(locale())} caracteres`} value={text} onChange={setText} multiline rows={9} />
         <div className="mt-3 grid gap-3 sm:grid-cols-4">
           <SelectField label="Rede" value={platform} onChange={setPlatform} options={[...THREAD_PLATFORMS.map((x) => ({ id: x.id, label: `${x.label} (${x.limit})` })), { id: 'custom', label: 'Limite personalizado' }]} />
           {platform === 'custom' && <NumberField label="Limite de caracteres" value={custom} min={20} onChange={setCustom} />}

@@ -1,3 +1,4 @@
+import { locale } from '../i18n';
 // ============================================================================
 // Unit Converter (8 Categories, Temperature < 0 K Guard, SI + IEC Data Units)
 // ============================================================================
@@ -220,7 +221,7 @@ export function formatUnitNumber(value: number): string {
   }
   const decimals = abs >= 1000 ? 4 : abs >= 1 ? 6 : 8;
   const rounded = Number(value.toPrecision(10));
-  return rounded.toLocaleString('pt-BR', { maximumFractionDigits: decimals });
+  return rounded.toLocaleString(locale(), { maximumFractionDigits: decimals });
 }
 
 export function buildComparisonTable(

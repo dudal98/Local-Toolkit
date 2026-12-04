@@ -82,12 +82,4 @@ export const TEXT_TOOLS: ToolDefinition[] = [
     keywords: ['ascii', 'ascii art', 'figlet', 'letreiro', 'banner', 'texto grande', 'terminal', 'readme', 'comentário'],
     component: lazy(() => import('../../tools/text/ascii-art-text')),
   },
-  {
-    id: 'offline-translator',
-    name: 'Tradutor Offline',
-    description: 'Traduza textos entre português, inglês, espanhol, francês, italiano e outras línguas com IA que roda no seu navegador, até sem internet.',
-    category: 'text',
-    keywords: ['tradutor', 'traduzir', 'tradução', 'translate', 'translator', 'inglês', 'espanhol', 'francês', 'italiano', 'offline', 'ia', 'idiomas'],
-    component: lazy(() => import('../../tools/text/offline-translator')),
-  },
 ];

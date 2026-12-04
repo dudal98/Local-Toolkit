@@ -194,10 +194,17 @@ const WHISPER_FILES = [
   'onnx/encoder_model_quantized.onnx',
   'onnx/decoder_model_merged_quantized.onnx',
 ];
+const OPUS_FILES = ['config.json', 'generation_config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/encoder_model_quantized.onnx', 'onnx/decoder_model_merged_quantized.onnx'];
 const AI_MODELS: Record<string, string[]> = {
   'Xenova/modnet': ['config.json', 'preprocessor_config.json', 'onnx/model.onnx'],
   'onnx-community/whisper-tiny': WHISPER_FILES,
   'onnx-community/whisper-base': WHISPER_FILES,
+  // Opus-MT (CC-BY 4.0, Helsinki-NLP): tradução inglês ⇄ línguas latinas.
+  'Xenova/opus-mt-en-ROMANCE': OPUS_FILES,
+  'Xenova/opus-mt-ROMANCE-en': OPUS_FILES,
+  // Swin2SR (Apache-2.0): ampliar imagem 2× (rápido) e 4× (fotos).
+  'Xenova/swin2SR-lightweight-x2-64': ['config.json', 'preprocessor_config.json', 'onnx/model.onnx'],
+  'Xenova/swin2SR-realworld-sr-x4-64-bsrgan-psnr': ['config.json', 'preprocessor_config.json', 'onnx/model_quantized.onnx'],
 };
 /** Modelos que não estão no Hugging Face: caminho em ai/models → endereço de origem (usado só no build). */
 const AI_EXTRA: Record<string, string> = {

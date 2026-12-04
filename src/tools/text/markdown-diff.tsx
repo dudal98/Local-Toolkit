@@ -29,6 +29,9 @@ O app funciona **100% offline** no navegador, sem servidores.
 
 Veja a [documentação](#docs) para detalhes.`;
 
+/** Início estrutural de uma linha: título, citação, marcador de lista e caixa de tarefa ([ ] / [x]). */
+const LINE_PREFIX = /^(\s*(?:#{1,6}\s|>\s|(?:[-*+]|\d+\.)\s+(?:\[[ xX]\]\s+)?)?)/;
+
 const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /**
@@ -39,20 +42,44 @@ function renderRedline(oldMd: string, newMd: string): string {
   if (typeof window === 'undefined' || !DOMPurify.isSupported) return '';
   const lines = diffLines(oldMd, newMd);
   let merged = '';
+  const prefixOf = (line: string) => LINE_PREFIX.exec(line)?.[1] ?? '';
+  const markLines = (value: string, tag: 'ins' | 'del') =>
+    value.replace(/^.+$/gm, (line) => {
+      const p = prefixOf(line);
+      const body = line.slice(p.length);
+      return body ? `${p}<${tag}>${escapeHtml(body)}</${tag}>` : p;
+    });
   for (let i = 0; i < lines.length; i++) {
     const part = lines[i];
     const next = lines[i + 1];
     if (part.removed && next?.added) {
-      // Linha alterada: diferença por palavra preservando a estrutura Markdown da versão nova.
-      const prefix = /^(\s*(?:#{1,6}\s|[-*+]\s|\d+\.\s|>\s)?)/.exec(next.value)?.[1] ?? '';
-      const oldBody = part.value.startsWith(prefix) ? part.value.slice(prefix.length) : part.value;
-      const words = diffWords(oldBody, next.value.slice(prefix.length));
-      merged += prefix + words.map((w) => (w.added ? `<ins>${escapeHtml(w.value)}</ins>` : w.removed ? `<del>${escapeHtml(w.value)}</del>` : w.value)).join('');
+      // Linha alterada: diferença por palavra preservando a estrutura Markdown da versão nova
+      // (marcador de lista, título, citação e caixa de tarefa ficam fora das marcações).
+      // Um bloco pode ter várias linhas: compara linha a linha para cada uma manter o seu início.
+      const oldLines = part.value.replace(/\n$/, '').split('\n');
+      const newLines = next.value.replace(/\n$/, '').split('\n');
+      const out: string[] = [];
+      for (let k = 0; k < Math.max(oldLines.length, newLines.length); k++) {
+        const o = oldLines[k];
+        const n = newLines[k];
+        if (n === undefined) {
+          out.push(markLines(o, 'del'));
+          continue;
+        }
+        if (o === undefined) {
+          out.push(markLines(n, 'ins'));
+          continue;
+        }
+        const prefix = prefixOf(n);
+        const words = diffWords(o.slice(prefixOf(o).length), n.slice(prefix.length));
+        out.push(prefix + words.map((w) => (w.added ? `<ins>${escapeHtml(w.value)}</ins>` : w.removed ? `<del>${escapeHtml(w.value)}</del>` : w.value)).join(''));
+      }
+      merged += out.join('\n') + (next.value.endsWith('\n') ? '\n' : '');
       i++;
     } else if (part.added) {
-      merged += part.value.replace(/^(\s*(?:#{1,6}\s|[-*+]\s|\d+\.\s|>\s)?)(.+)$/gm, (_, p: string, body: string) => `${p}<ins>${escapeHtml(body)}</ins>`);
+      merged += markLines(part.value, 'ins');
     } else if (part.removed) {
-      merged += part.value.replace(/^(\s*(?:#{1,6}\s|[-*+]\s|\d+\.\s|>\s)?)(.+)$/gm, (_, p: string, body: string) => `${p}<del>${escapeHtml(body)}</del>`);
+      merged += markLines(part.value, 'del');
     } else merged += part.value;
   }
   const raw = marked.parse(merged, { async: false, gfm: true });

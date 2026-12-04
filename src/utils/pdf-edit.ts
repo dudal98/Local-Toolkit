@@ -122,18 +122,137 @@ const PAGE_SIZES: Record<MarkdownPdfOptions['pageSize'], [number, number]> = {
   letter: [612, 792],
 };
 
-/** Converte tokens inline do marked em texto plano. */
-function inlineText(tokens: Token[] | undefined, fallback: string): string {
-  if (!tokens) return decodeEntities(fallback);
-  return tokens
-    .map((t) => {
-      if (t.type === 'br') return '\n';
-      if (t.type === 'image') return `[${(t as Tokens.Image).text || 'imagem'}]`;
-      if (t.type === 'link') return inlineText((t as Tokens.Link).tokens, (t as Tokens.Link).text);
-      if ('tokens' in t && Array.isArray(t.tokens)) return inlineText(t.tokens as Token[], 'text' in t ? String(t.text) : '');
-      return decodeEntities('text' in t ? String(t.text) : t.raw);
-    })
-    .join('');
+export interface InlineStyle {
+  bold?: boolean;
+  italic?: boolean;
+  code?: boolean;
+  link?: boolean;
+  strike?: boolean;
+}
+/** Trecho de texto com um só estilo (negrito, itálico, código...). */
+export interface TextRun {
+  text: string;
+  style: InlineStyle;
+}
+
+/** Converte tokens inline do marked em trechos com estilo, mantendo negrito, itálico, código e links. */
+export function inlineRuns(tokens: Token[] | undefined, fallback: string, style: InlineStyle = {}): TextRun[] {
+  if (!tokens) return fallback ? [{ text: decodeEntities(fallback), style }] : [];
+  const out: TextRun[] = [];
+  for (const t of tokens) {
+    switch (t.type) {
+      case 'checkbox':
+        break;
+      case 'br':
+        out.push({ text: '\n', style });
+        break;
+      case 'image':
+        out.push({ text: `[${(t as Tokens.Image).text || 'imagem'}]`, style });
+        break;
+      case 'strong':
+        out.push(...inlineRuns((t as Tokens.Strong).tokens, (t as Tokens.Strong).text, { ...style, bold: true }));
+        break;
+      case 'em':
+        out.push(...inlineRuns((t as Tokens.Em).tokens, (t as Tokens.Em).text, { ...style, italic: true }));
+        break;
+      case 'del':
+        out.push(...inlineRuns((t as Tokens.Del).tokens, (t as Tokens.Del).text, { ...style, strike: true }));
+        break;
+      case 'codespan':
+        out.push({ text: decodeEntities((t as Tokens.Codespan).text), style: { ...style, code: true } });
+        break;
+      case 'link':
+        out.push(...inlineRuns((t as Tokens.Link).tokens, (t as Tokens.Link).text, { ...style, link: true }));
+        break;
+      case 'html':
+        out.push({ text: decodeEntities(t.raw.replace(/<[^>]*>/g, '')), style });
+        break;
+      default:
+        if ('tokens' in t && Array.isArray(t.tokens) && t.tokens.length) out.push(...inlineRuns(t.tokens as Token[], '', style));
+        else out.push({ text: decodeEntities('text' in t ? String(t.text) : t.raw), style });
+    }
+  }
+  return out;
+}
+
+const sameStyle = (a: InlineStyle, b: InlineStyle) => !!a.bold === !!b.bold && !!a.italic === !!b.italic && !!a.code === !!b.code && !!a.link === !!b.link && !!a.strike === !!b.strike;
+
+/**
+ * Quebra trechos com estilo em linhas de até `maxWidth`. Uma palavra que atravessa dois estilos
+ * (ex.: "**navegador**,") não é separada no meio. `measure` mede um texto num estilo.
+ */
+export function wrapRuns(runs: readonly TextRun[], maxWidth: number, measure: (text: string, style: InlineStyle) => number): TextRun[][] {
+  type Piece = { kind: 'word' | 'space' | 'newline'; parts: TextRun[] };
+  const pieces: Piece[] = [];
+  for (const run of runs) {
+    for (const chunk of run.text.split(/(\n|\s+)/)) {
+      if (!chunk) continue;
+      if (chunk === '\n') pieces.push({ kind: 'newline', parts: [] });
+      else if (/^\s+$/.test(chunk)) pieces.push({ kind: 'space', parts: [{ text: ' ', style: run.style }] });
+      else {
+        const last = pieces[pieces.length - 1];
+        if (last?.kind === 'word') last.parts.push({ text: chunk, style: run.style });
+        else pieces.push({ kind: 'word', parts: [{ text: chunk, style: run.style }] });
+      }
+    }
+  }
+  const width = (parts: TextRun[]) => parts.reduce((w, p) => w + measure(p.text, p.style), 0);
+  const lines: TextRun[][] = [];
+  let line: TextRun[] = [];
+  let lineW = 0;
+  let pendingSpace: TextRun | null = null;
+  const push = (parts: TextRun[]) => {
+    for (const p of parts) {
+      const prev = line[line.length - 1];
+      if (prev && sameStyle(prev.style, p.style)) prev.text += p.text;
+      else line.push({ ...p });
+    }
+  };
+  const breakLine = () => {
+    lines.push(line);
+    line = [];
+    lineW = 0;
+    pendingSpace = null;
+  };
+  for (const piece of pieces) {
+    if (piece.kind === 'newline') {
+      breakLine();
+      continue;
+    }
+    if (piece.kind === 'space') {
+      if (line.length) pendingSpace = piece.parts[0];
+      continue;
+    }
+    const w = width(piece.parts);
+    const spaceW = pendingSpace ? measure(' ', pendingSpace.style) : 0;
+    if (line.length && lineW + spaceW + w > maxWidth) breakLine();
+    if (pendingSpace && line.length) {
+      push([pendingSpace]);
+      lineW += spaceW;
+    }
+    pendingSpace = null;
+    if (w <= maxWidth || line.length) {
+      push(piece.parts);
+      lineW += w;
+      continue;
+    }
+    // Palavra maior que a linha inteira: corta letra por letra.
+    for (const part of piece.parts) {
+      for (const ch of part.text) {
+        const cw = measure(ch, part.style);
+        if (line.length && lineW + cw > maxWidth) breakLine();
+        push([{ text: ch, style: part.style }]);
+        lineW += cw;
+      }
+    }
+  }
+  if (line.length || !lines.length) lines.push(line);
+  return lines;
+}
+
+/** Texto plano de trechos (para títulos de tabela, testes etc.). */
+function runsText(runs: readonly TextRun[]): string {
+  return runs.map((r) => r.text).join('');
 }
 
 function decodeEntities(s: string): string {
@@ -153,8 +272,14 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
     regular: await doc.embedFont(StandardFonts.Helvetica),
     bold: await doc.embedFont(StandardFonts.HelveticaBold),
     italic: await doc.embedFont(StandardFonts.HelveticaOblique),
+    boldItalic: await doc.embedFont(StandardFonts.HelveticaBoldOblique),
     mono: await doc.embedFont(StandardFonts.Courier),
+    monoBold: await doc.embedFont(StandardFonts.CourierBold),
   };
+  const fontFor = (st: InlineStyle): PDFFont =>
+    st.code ? (st.bold ? fonts.monoBold : fonts.mono) : st.bold ? (st.italic ? fonts.boldItalic : fonts.bold) : st.italic ? fonts.italic : fonts.regular;
+  // Código inline fica um pouco menor, como nos editores de Markdown.
+  const sizeFor = (st: InlineStyle, size: number) => (st.code ? size * 0.92 : size);
   const [pw, ph] = PAGE_SIZES[o.pageSize];
   const margin = Math.max(5, o.marginMm) * MM_TO_PT;
   const contentW = pw - margin * 2;
@@ -183,6 +308,53 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
     });
   };
 
+  /** Escreve trechos com estilo (negrito, itálico, código, link, riscado), quebrando as linhas. */
+  const writeRich = (
+    runs: TextRun[],
+    size: number,
+    opts: { indent?: number; color?: ReturnType<typeof rgb>; lineGap?: number; prefix?: string; task?: boolean; checked?: boolean } = {},
+  ) => {
+    const indent = opts.indent ?? 0;
+    const lineH = size * (opts.lineGap ?? 1.4);
+    const color = opts.color ?? rgb(0.1, 0.1, 0.12);
+    const safe = runs.map((r) => ({ text: normalizePdfWinAnsiText(r.text), style: r.style }));
+    const measure = (text: string, st: InlineStyle) => fontFor(st).widthOfTextAtSize(text, sizeFor(st, size));
+    const lines = wrapRuns(safe, contentW - indent, measure);
+    lines.forEach((line, i) => {
+      ensure(lineH);
+      y -= lineH;
+      if (i === 0 && opts.task) {
+        // Caixa de seleção desenhada (a fonte padrão do PDF não tem o símbolo ☑).
+        const box = size * 0.78;
+        const bx = margin + indent - box - 5;
+        const by = y - size * 0.08;
+        page.drawRectangle({ x: bx, y: by, width: box, height: box, borderColor: rgb(0.35, 0.37, 0.42), borderWidth: 0.9, color: opts.checked ? rgb(0.88, 0.97, 0.8) : undefined });
+        if (opts.checked) {
+          const c = rgb(0.13, 0.45, 0.2);
+          page.drawLine({ start: { x: bx + box * 0.2, y: by + box * 0.5 }, end: { x: bx + box * 0.42, y: by + box * 0.25 }, thickness: 1.3, color: c });
+          page.drawLine({ start: { x: bx + box * 0.42, y: by + box * 0.25 }, end: { x: bx + box * 0.82, y: by + box * 0.8 }, thickness: 1.3, color: c });
+        }
+      } else if (i === 0 && opts.prefix) {
+        page.drawText(opts.prefix, { x: margin + indent - fonts.regular.widthOfTextAtSize(opts.prefix, size) - 4, y, size, font: fonts.regular, color });
+      }
+      let x = margin + indent;
+      for (const run of line) {
+        if (!run.text) continue;
+        const font = fontFor(run.style);
+        const s2 = sizeFor(run.style, size);
+        const w = font.widthOfTextAtSize(run.text, s2);
+        if (run.style.code) {
+          page.drawRectangle({ x: x - 1.5, y: y - size * 0.22, width: w + 3, height: size * 1.05, color: rgb(0.93, 0.94, 0.96) });
+        }
+        const c = run.style.link ? rgb(0.15, 0.35, 0.8) : run.style.code ? rgb(0.6, 0.12, 0.25) : color;
+        page.drawText(run.text, { x, y, size: s2, font, color: c });
+        if (run.style.link) page.drawLine({ start: { x, y: y - 1.5 }, end: { x: x + w, y: y - 1.5 }, thickness: 0.5, color: c });
+        if (run.style.strike) page.drawLine({ start: { x, y: y + size * 0.3 }, end: { x: x + w, y: y + size * 0.3 }, thickness: 0.7, color: c });
+        x += w;
+      }
+    });
+  };
+
   const renderBlock = (token: Token, listIndent = 0) => {
     switch (token.type) {
       case 'heading': {
@@ -190,7 +362,7 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
         const size = base * ([0, 2, 1.6, 1.3, 1.15, 1.05, 1][t.depth] ?? 1);
         y -= size * 0.6;
         ensure(size * 2);
-        writeLines(inlineText(t.tokens, t.text), fonts.bold, size, { lineGap: 1.25 });
+        writeRich(inlineRuns(t.tokens, t.text, { bold: true }), size, { lineGap: 1.25 });
         if (t.depth <= 2) {
           y -= 4;
           page.drawLine({ start: { x: margin, y }, end: { x: pw - margin, y }, thickness: 0.6, color: rgb(0.8, 0.82, 0.86) });
@@ -200,7 +372,7 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
       }
       case 'paragraph': {
         const t = token as Tokens.Paragraph;
-        writeLines(inlineText(t.tokens, t.text), fonts.regular, base);
+        writeRich(inlineRuns(t.tokens, t.text), base);
         y -= base * 0.6;
         break;
       }
@@ -209,10 +381,9 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
         const start = typeof t.start === 'number' ? t.start : 1;
         t.items.forEach((item, idx) => {
           const prefix = t.ordered ? `${start + idx}.` : '-';
-          const marker = item.task ? (item.checked ? '[x] ' : '[ ] ') : '';
           const textTokens = item.tokens.filter((x) => x.type === 'text' || x.type === 'paragraph');
-          const text = marker + textTokens.map((x) => inlineText((x as Tokens.Text).tokens, (x as Tokens.Text).text)).join(' ');
-          writeLines(text, fonts.regular, base, { indent: listIndent + 18, prefix });
+          const runs = textTokens.flatMap((x, i) => [...(i ? [{ text: ' ', style: {} }] : []), ...inlineRuns((x as Tokens.Text).tokens, (x as Tokens.Text).text)]);
+          writeRich(runs, base, { indent: listIndent + 18, prefix, task: item.task, checked: !!item.checked });
           item.tokens.filter((x) => x.type === 'list').forEach((nested) => renderBlock(nested, listIndent + 18));
         });
         y -= base * 0.5;
@@ -240,7 +411,7 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
         const top = y;
         t.tokens.forEach((inner) => {
           if (inner.type === 'paragraph') {
-            writeLines(inlineText((inner as Tokens.Paragraph).tokens, (inner as Tokens.Paragraph).text), fonts.italic, base, { indent: 14, color: rgb(0.35, 0.37, 0.42) });
+            writeRich(inlineRuns((inner as Tokens.Paragraph).tokens, (inner as Tokens.Paragraph).text, { italic: true }), base, { indent: 14, color: rgb(0.35, 0.37, 0.42) });
           } else renderBlock(inner, listIndent);
         });
         if (y < top) page.drawLine({ start: { x: margin + 3, y: Math.min(top, ph - margin) }, end: { x: margin + 3, y }, thickness: 2, color: rgb(0.6, 0.62, 0.9) });
@@ -260,7 +431,7 @@ export async function markdownToPdf(markdown: string, o: MarkdownPdfOptions): Pr
         const size = base * 0.9;
         const rows = [t.header, ...t.rows];
         rows.forEach((row, ri) => {
-          const cellLines = row.map((cell) => wrapPdfLines(inlineText(cell.tokens, cell.text), colW - 8, ri === 0 ? fonts.bold : fonts.regular, size));
+          const cellLines = row.map((cell) => wrapPdfLines(runsText(inlineRuns(cell.tokens, cell.text)), colW - 8, ri === 0 ? fonts.bold : fonts.regular, size));
           const rowH = Math.max(...cellLines.map((l) => l.length)) * size * 1.3 + 6;
           ensure(rowH);
           if (ri === 0) page.drawRectangle({ x: margin, y: y - rowH, width: contentW, height: rowH, color: rgb(0.94, 0.95, 0.97) });

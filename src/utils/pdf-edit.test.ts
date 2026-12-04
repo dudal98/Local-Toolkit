@@ -8,11 +8,14 @@ import {
   cropPdfMargins,
   formatMinutes,
   hasEncryptDictionary,
+  inlineRuns,
   isPdfEncrypted,
   markdownToPdf,
   overlayToPdfRect,
   replacePagesWithImages,
+  wrapRuns,
 } from './pdf-edit';
+import { Lexer, type Tokens } from 'marked';
 
 async function makePdf(pages: number, text = 'Texto da pagina'): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
@@ -154,5 +157,49 @@ describe('pdf-edit: scan filters', () => {
     const color = { data: data.slice(), width: 3, height: 1 };
     applyScanFilter(color, 'color');
     expect(Array.from(color.data)).toEqual(Array.from(data));
+  });
+});
+
+describe('pdf-edit: Markdown com estilo', () => {
+  const para = (md: string) => (new Lexer({ gfm: true }).lex(md)[0] as Tokens.Paragraph).tokens;
+
+  it('mantém negrito, itálico, código, riscado e link', () => {
+    const runs = inlineRuns(para('Feito **100% no navegador**, *rápido*, `npm i`, ~~velho~~ e [site](http://a).'), '');
+    const styled = (text: string) => runs.find((r) => r.text === text)?.style;
+    expect(styled('100% no navegador')).toEqual({ bold: true });
+    expect(styled('rápido')).toEqual({ italic: true });
+    expect(styled('npm i')).toEqual({ code: true });
+    expect(styled('velho')).toEqual({ strike: true });
+    expect(styled('site')).toEqual({ link: true });
+    expect(runs.map((r) => r.text).join('')).toBe('Feito 100% no navegador, rápido, npm i, velho e site.');
+  });
+
+  it('negrito dentro de itálico vira negrito itálico', () => {
+    const runs = inlineRuns(para('*a **b** c*'), '');
+    expect(runs.find((r) => r.text === 'b')?.style).toEqual({ italic: true, bold: true });
+  });
+
+  it('quebra linhas sem separar a palavra que muda de estilo no meio', () => {
+    const measure = (t: string) => t.length;
+    const lines = wrapRuns(
+      [
+        { text: 'gerado ', style: {} },
+        { text: 'no navegador', style: { bold: true } },
+        { text: ', sem enviar', style: {} },
+      ],
+      13,
+      measure,
+    );
+    const text = lines.map((l) => l.map((r) => r.text).join(''));
+    expect(text).toEqual(['gerado no', 'navegador,', 'sem enviar']);
+    expect(lines[1]).toEqual([
+      { text: 'navegador', style: { bold: true } },
+      { text: ',', style: {} },
+    ]);
+  });
+
+  it('corta palavra maior que a linha e respeita quebra manual', () => {
+    const lines = wrapRuns([{ text: 'abcdefghij\nxy', style: {} }], 4, (t) => t.length);
+    expect(lines.map((l) => l.map((r) => r.text).join(''))).toEqual(['abcd', 'efgh', 'ij', 'xy']);
   });
 });

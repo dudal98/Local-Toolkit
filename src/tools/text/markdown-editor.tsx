@@ -49,7 +49,7 @@ function wrapHtmlDocument(body: string, title: string): string {
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1e293b}
 code{background:#f1f5f9;padding:.1em .3em;border-radius:4px}pre{background:#f1f5f9;padding:1rem;overflow:auto;border-radius:8px}pre code{background:none;padding:0}
-table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:.3rem .6rem}blockquote{border-left:4px solid #cbd5e1;margin:0;padding-left:1rem;color:#475569}
+li:has(>input[type=checkbox]){list-style:none;margin-left:-1.25rem}li>input[type=checkbox]{margin:0 .4rem 0 0}table{border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:.3rem .6rem}blockquote{border-left:4px solid #cbd5e1;margin:0;padding-left:1rem;color:#475569}
 </style>
 </head>
 <body>

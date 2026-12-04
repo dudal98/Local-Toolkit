@@ -243,3 +243,34 @@ label.border.border-slate-300 {
     box-shadow: 8px 8px 0 0 #f7f4dc;
   }
 }
+
+/* Listas de tarefas do Markdown (- [x] / - [ ]): sem bolinha e caixa no estilo do site. */
+@layer components {
+  .nb-md li:has(> input[type='checkbox']) {
+    list-style: none;
+    margin-left: -1.25rem;
+  }
+  .nb-md li > input[type='checkbox'] {
+    appearance: none;
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin: 0 0.4rem 0 0;
+    vertical-align: -0.15rem;
+    border: 2px solid #0f0f0f;
+    border-radius: 3px;
+    background: #fffef0;
+    opacity: 1;
+  }
+  .nb-md li > input[type='checkbox']:checked {
+    background: #b9ff66 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230f0f0f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 90% no-repeat;
+  }
+  .dark .nb-md li > input[type='checkbox'] {
+    border-color: #f7f4dc;
+    background-color: #262626;
+  }
+  .dark .nb-md li > input[type='checkbox']:checked {
+    background-color: #b9ff66;
+    border-color: #b9ff66;
+  }
+}

@@ -80,7 +80,7 @@ export function Layout({ activeToolId, onSelectTool, children }: LayoutProps) {
         }}
         className={`flex w-full items-center gap-2 rounded-lg border-2 px-2 py-1 text-left text-sm transition-colors ${
           activeToolId === tool.id
-            ? 'border-ink bg-lime font-bold text-ink shadow-hard-sm'
+            ? 'border-ink bg-lime font-bold text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm'
             : 'border-transparent text-slate-700 hover:border-ink hover:bg-white hover:text-ink dark:text-slate-300 dark:hover:border-slate-100 dark:hover:bg-slate-800 dark:hover:text-slate-100'
         }`}
       >

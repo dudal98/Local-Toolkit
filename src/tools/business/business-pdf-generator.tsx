@@ -31,7 +31,7 @@ export default function BusinessPdfGenerator() {
   const [discountMode, setDiscountMode] = useState<DiscountMode>('percent');
   const [discountValue, setDiscountValue] = useState(0);
   const [taxPercent, setTaxPercent] = useState(0);
-  const [notes, setNotes] = useState('Pagamento via PIX ou transferência bancária. Documento gerado localmente.');
+  const [notes, setNotes] = useState('Pagamento via PIX ou transferência bancária.');
 
   const [logoName, setLogoName] = useState<string | null>(null);
   const [logoBytes, setLogoBytes] = useState<Uint8Array | null>(null);

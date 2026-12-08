@@ -530,6 +530,8 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
       cursorY -= 15;
     }
 
+    // Espaço extra: o quadro do total começa 18 pt acima da linha base e cobria o subtotal.
+    cursorY -= 10;
     page.drawRectangle({
       x: labelX - 8,
       y: cursorY - 6,
@@ -564,7 +566,7 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
   for (let i = 0; i < pages.length; i++) {
     const p = pages[i]!;
     const footer = normalizePdfWinAnsiText(
-      `Documento gerado localmente (100% offline) · Página ${i + 1} de ${pages.length}`,
+      `Página ${i + 1} de ${pages.length}`,
     );
     p.drawText(footer, {
       x: marginX,

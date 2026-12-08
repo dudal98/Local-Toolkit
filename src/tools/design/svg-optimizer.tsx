@@ -96,7 +96,7 @@ export default function SvgOptimizer() {
                   )}
                 </Checkerboard>
               </div>
-              <div className="space-y-3">
+              <div className="min-w-0 space-y-3">
                 <div className="flex flex-wrap items-center gap-3 text-sm">
                   <span className="rounded-lg bg-slate-100 px-2.5 py-1 dark:bg-slate-800">Antes: {formatBytes(result.beforeBytes)}</span>
                   <span className="rounded-lg bg-slate-100 px-2.5 py-1 dark:bg-slate-800">Depois: {formatBytes(result.afterBytes)}</span>

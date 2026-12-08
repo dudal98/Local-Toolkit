@@ -271,7 +271,7 @@ export function CopyButton({ text, label = 'Copiar' }: { text: string; label?: s
 
 export function CodeBlock({ code, label }: { code: string; label?: string }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-ink bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+    <div className="overflow-hidden rounded-xl border border-ink bg-slate-50 shadow-hard dark:border-slate-700 dark:bg-slate-950 dark:shadow-hard-light">
       <div className="flex items-center justify-between bg-ink px-3 py-1.5 dark:bg-slate-900">
         <span className="text-xs font-medium text-lime">{tx(label) ?? 'CSS'}</span>
         <CopyButton text={code} />
@@ -347,7 +347,7 @@ export function downloadTextFile(text: string, filename: string, mime = 'text/pl
 /** Tabela simples para pré-visualização de dados tabulares. */
 export function DataTable({ headers, rows, maxRows = 100 }: { headers: readonly string[]; rows: readonly (readonly (string | number | boolean)[])[]; maxRows?: number }) {
   return (
-    <div className="max-h-96 overflow-auto rounded-xl border border-ink dark:border-slate-700">
+    <div className="max-h-96 overflow-auto rounded-xl border border-ink shadow-hard dark:border-slate-700 dark:shadow-hard-light">
       <table className="w-full text-left text-xs">
         <thead className="sticky top-0 bg-lime text-ink dark:bg-slate-800">
           <tr>

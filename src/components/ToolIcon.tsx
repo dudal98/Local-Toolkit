@@ -272,6 +272,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   'video-frame-extractor': Camera,
   'audio-waveform': AudioWaveform,
   'audio-inspector': AudioLines,
+  'audio-tag-editor': Tags,
   'audio-trimmer': Scissors,
   'audio-joiner': Combine,
   'media-converter': Repeat,

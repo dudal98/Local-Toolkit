@@ -186,4 +186,12 @@ export const MEDIA_TOOLS: ToolDefinition[] = [
     keywords: ['áudio', 'silêncio', 'cortar', 'dividir', 'fatiar', 'podcast', 'wav', 'zip'],
     component: lazy(() => import('../../tools/media/audio-silence-splitter')),
   },
+  {
+    id: 'audio-tag-editor',
+    name: 'Editor de Tags de Áudio',
+    description: 'Edite título, artista, álbum, data de lançamento, faixa, gênero e capa de MP3 e FLAC, um a um ou em massa.',
+    category: 'media',
+    keywords: ['tags', 'id3', 'metadados', 'mp3', 'flac', 'artista', 'título', 'álbum', 'capa', 'faixa', 'gênero', 'em massa', 'lote', 'mp3tag'],
+    component: lazy(() => import('../../tools/media/audio-tag-editor')),
+  },
 ];

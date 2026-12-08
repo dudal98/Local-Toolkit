@@ -140,6 +140,7 @@ export const TOOLS_EN: Record<string, readonly [string, string]> = {
   'image-vectorizer': ['Image Vectorizer (PNG/JPG → SVG)', 'Convert logos, icons and illustrations into vector SVG locally with color reduction and curve smoothing.'],
   'video-frame-extractor': ['Video Frame Extractor', 'Capture video frames as PNG/JPG: the current one, N evenly spaced or every X seconds.'],
   'audio-waveform': ['Waveform & Spectrogram', 'Visualize the waveform or spectrogram of an audio file and export as PNG.'],
+  'audio-tag-editor': ['Audio Tag Editor', 'Edit title, artist, album, release date, track, genre and cover art of MP3 and FLAC files, one by one or in bulk.'],
   'audio-inspector': ['Audio Inspector', 'See format, sample rate, channels, bitrate, peak, RMS and clipping of an audio file.'],
   'audio-trimmer': ['Audio Trimmer', 'Cut sections, change speed, tempo and pitch, reverse, convert to mono, remove silence and adjust volume.'],
   'audio-joiner': ['Join Audio', 'Join several audio files into one, in any order, with silence or crossfade between them.'],

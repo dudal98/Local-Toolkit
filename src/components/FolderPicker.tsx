@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { FilePlus, FolderOpen } from 'lucide-react';
+import { FilePlus, FolderOpen, Upload } from 'lucide-react';
 import { t, tx } from '../i18n';
 
 export interface PickedFile {
@@ -70,9 +70,14 @@ export function FolderPicker({ onFiles, label = 'Arraste arquivos ou pastas aqui
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
       className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 text-center transition-colors ${
-        dragging ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/30' : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'
+        dragging
+          ? 'border-ink bg-lime/40 dark:border-lime dark:bg-lime/10'
+          : 'border-ink bg-white hover:bg-lime/20 dark:border-slate-400 dark:bg-slate-900 dark:hover:border-lime'
       }`}
     >
+      <span className="flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
+        <Upload className="h-6 w-6" strokeWidth={2.25} />
+      </span>
       <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{busy ? t('Lendo a pasta…') : tx(label)}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <button type="button" onClick={() => dirRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-lime hover:text-ink dark:border-slate-600">

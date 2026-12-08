@@ -190,6 +190,19 @@ label.border.border-slate-300 {
 }
 
 /*
+ * Caixas brancas das ferramentas antigas (opções abaixo do upload, painéis de
+ * resultado): mesma sombra de 5px do .nb-card, nos dois temas.
+ */
+div.border.bg-white.rounded-xl,
+div.border.bg-white.rounded-2xl {
+  box-shadow: 5px 5px 0 0 #0f0f0f;
+}
+.dark div.border.bg-white.rounded-xl,
+.dark div.border.bg-white.rounded-2xl {
+  box-shadow: 5px 5px 0 0 #f7f4dc;
+}
+
+/*
  * Opção selecionada: além do verde, um ✓ antes do texto, para o estado não
  * depender só da cor (botões sem texto, como as grades de posição, também ganham o ✓).
  */

@@ -3,7 +3,7 @@ import { ChipGroup, ErrorNote, NumberField, Panel, RangeField, SelectField, Text
 import { StatCard, StatGrid, num } from '../../components/calc-ui';
 import { ACTIVITY_LEVELS, ageOn, BMI_CLASSES, bmi, calories, formatClock, GOALS, MACRO_STYLES, macroPlan, paceFrom, parseClock, RACES, riegel, type Goal, type MacroPlan, type Sex } from '../../utils/health-costs';
 import { formatBr } from '../../utils/dates';
-import { locale } from '../../i18n';
+import { locale, pick, tx } from '../../i18n';
 
 type View = 'bmi' | 'calories' | 'age' | 'pace';
 
@@ -23,7 +23,7 @@ function BmiView() {
   const r = attempt(() => bmi(weight, height));
   return (
     <Panel title="IMC (índice de massa corporal)">
-      <div className="grid max-w-md gap-3 sm:grid-cols-2">
+      <div className="grid max-w-xl items-end gap-3 sm:grid-cols-2">
         <NumberField label="Peso (kg)" value={weight} min={1} step={0.1} onChange={setWeight} />
         <NumberField label="Altura (cm)" value={height} min={50} onChange={setHeight} />
       </div>
@@ -200,15 +200,15 @@ function AgeView() {
     <Panel title="Calculadora de idade">
       <div className="grid max-w-md gap-3 sm:grid-cols-2">
         {dateInput('Data de nascimento', birth, setBirth)}
-        {dateInput('Na data (hoje por padrão)', ref, setRef)}
+        {dateInput('Calcular na data', ref, setRef)}
       </div>
       <ErrorNote message={r.error} />
       {r.value && (
         <>
           <StatGrid>
-            <StatCard label="Idade" value={`${r.value.years} anos`} highlight hint={`${r.value.months} mês(es) e ${r.value.days} dia(s)`} />
-            <StatCard label="Próximo aniversário" value={r.value.daysToBirthday === 0 ? 'Hoje! 🎉' : `em ${r.value.daysToBirthday} dia(s)`} hint={`${formatBr(r.value.nextBirthday)}, faz ${r.value.nextAge} anos`} />
-            <StatCard label="Nasceu numa" value={r.value.bornWeekday} />
+            <StatCard label="Idade" value={pick(`${r.value.years} anos`, `${r.value.years} years`)} highlight hint={`${r.value.months} mês(es) e ${r.value.days} dia(s)`} />
+            <StatCard label="Próximo aniversário" value={r.value.daysToBirthday === 0 ? 'Hoje! 🎉' : `em ${r.value.daysToBirthday} dia(s)`} hint={pick(`${formatBr(r.value.nextBirthday)}, faz ${r.value.nextAge} anos`, `${new Date(`${r.value.nextBirthday}T12:00`).toLocaleDateString(locale())}, turns ${r.value.nextAge}`)} />
+            <StatCard label="Nasceu numa" value={tx(r.value.bornWeekday)} />
           </StatGrid>
           <StatGrid>
             <StatCard label="Meses vividos" value={r.value.totalMonths.toLocaleString(locale())} />

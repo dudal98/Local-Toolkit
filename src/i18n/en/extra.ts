@@ -87,4 +87,12 @@ export default {
   "· sua imagem atende ✓": "· your image is big enough ✓",
   "links externos ou javascript:": "external links or javascript:",
   "· atende girando a imagem ✓": "· big enough if you rotate the image ✓",
+  "Calcular na data": "Calculate on",
+  "domingo": "Sunday",
+  "segunda-feira": "Monday",
+  "terça-feira": "Tuesday",
+  "quarta-feira": "Wednesday",
+  "quinta-feira": "Thursday",
+  "sexta-feira": "Friday",
+  "sábado": "Saturday",
 };

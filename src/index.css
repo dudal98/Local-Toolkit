@@ -203,6 +203,14 @@ div.border.bg-white.rounded-2xl {
 }
 
 /*
+ * Caixa dentro de outra caixa: só a de fora leva sombra (a de dentro fica só com a borda).
+ */
+:is(.nb-card, div.border.bg-white.rounded-xl, div.border.bg-white.rounded-2xl)
+  :is(.nb-card, div.border.bg-white.rounded-xl, div.border.bg-white.rounded-2xl, div[class*='shadow-hard']) {
+  box-shadow: none;
+}
+
+/*
  * Botões secundários das ferramentas antigas (exemplos, predefinições, Limpar, Copiar…):
  * mesmo visual dos botões de opção não selecionados (fundo claro, texto em negrito,
  * verde ao passar o mouse).

@@ -198,7 +198,6 @@ export function analyzeJwtClaims(decoded: DecodedJwt, nowMs = Date.now()): { cla
   } else warnings.push({ level: 'warn', message: 'Sem claim "exp": o token não expira.' });
   if (typeof nbf === 'number' && nbf * 1000 > nowMs) warnings.push({ level: 'warn', message: `Ainda não é válido (nbf ${formatRelative(nbf * 1000 - nowMs)}).` });
   if (typeof iat === 'number' && iat * 1000 > nowMs + 60_000) warnings.push({ level: 'warn', message: 'iat está no futuro: verifique o relógio do emissor.' });
-  if (typeof exp === 'number' && typeof iat === 'number' && exp - iat > 60 * 60 * 24 * 30) warnings.push({ level: 'info', message: 'Validade longa (mais de 30 dias).' });
   return { claims, warnings };
 }
 

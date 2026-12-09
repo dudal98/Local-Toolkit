@@ -318,7 +318,6 @@ export default {
   "Sem claim \"exp\": o token não expira.": "No \"exp\" claim: the token never expires.",
   "Ainda não é válido (nbf {0}).": "Not valid yet (nbf {0}).",
   "iat está no futuro: verifique o relógio do emissor.": "iat is in the future: check the issuer's clock.",
-  "Validade longa (mais de 30 dias).": "Long validity (more than 30 days).",
   "mês": "month",
   "O alfabeto deve ter entre 2 e 256 caracteres distintos.": "The alphabet must have between 2 and 256 distinct characters.",
   "Digite um texto ou URL para gerar o QR Code.": "Type a text or URL to generate the QR Code.",

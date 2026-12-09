@@ -196,7 +196,7 @@ function Countdown() {
       )}
       <div className="mt-3 flex flex-wrap justify-center gap-2">
         {[1, 3, 5, 10, 15, 30, 60].map((min) => (
-          <button key={min} type="button" onClick={() => preset(min)} className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs hover:bg-lime hover:text-ink dark:border-slate-600">
+          <button key={min} type="button" onClick={() => preset(min)} aria-pressed={h * 60 + m === min && s === 0} className={`rounded-lg px-2.5 py-1 text-xs ${h * 60 + m === min && s === 0 ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}>
             {min < 60 ? `${min} min` : '1 h'}
           </button>
         ))}

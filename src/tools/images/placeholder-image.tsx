@@ -73,8 +73,18 @@ export default function PlaceholderImage() {
       <Panel title="Imagem">
         <div className="mb-3 flex flex-wrap gap-2">
           {PRESETS.map(([w, h, label]) => (
-            <button key={label} type="button" onClick={() => setO((p) => ({ ...p, width: w, height: h }))} className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs hover:bg-lime hover:text-ink dark:border-slate-600">
-              {label} <span className="text-slate-500">{w}×{h}</span>
+            <button
+              key={label}
+              type="button"
+              aria-pressed={o.width === w && o.height === h}
+              onClick={() => setO((p) => ({ ...p, width: w, height: h }))}
+              className={`rounded-lg px-2.5 py-1 text-xs ${
+                o.width === w && o.height === h
+                  ? 'nb-btn nb-on bg-lime text-ink'
+                  : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
+              }`}
+            >
+              {label} <span className="opacity-60">{w}×{h}</span>
             </button>
           ))}
         </div>

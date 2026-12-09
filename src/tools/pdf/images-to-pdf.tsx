@@ -241,7 +241,7 @@ export default function ImagesToPdf() {
                   onClick={() => setPageSize(opt.value)}
                   className={
                     pageSize === opt.value
-                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                       : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
@@ -264,7 +264,7 @@ export default function ImagesToPdf() {
                   onClick={() => setOrientation(opt.value)}
                   className={
                     orientation === opt.value && pageSize !== 'fit'
-                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-50 nb-btn bg-lime text-ink'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium disabled:opacity-50 nb-btn nb-on bg-lime text-ink'
                       : 'rounded-lg px-3 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
@@ -291,7 +291,7 @@ export default function ImagesToPdf() {
                   onClick={() => setMarginPreset(opt.value)}
                   className={
                     marginPreset === opt.value
-                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                       : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >

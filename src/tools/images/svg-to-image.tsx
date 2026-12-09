@@ -485,7 +485,7 @@ export default function SvgToImage() {
                   onClick={() => setScale(option)}
                   className={
                     scale === option
-                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                       : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
@@ -512,7 +512,7 @@ export default function SvgToImage() {
                   onClick={() => setFormat(option.value)}
                   className={
                     format === option.value
-                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                      ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                       : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }
                 >
@@ -552,7 +552,7 @@ export default function SvgToImage() {
                 onClick={() => setTransparentBg(true)}
                 className={
                   transparentBg
-                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                     : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
@@ -563,7 +563,7 @@ export default function SvgToImage() {
                 onClick={() => setTransparentBg(false)}
                 className={
                   !transparentBg
-                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                     : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >

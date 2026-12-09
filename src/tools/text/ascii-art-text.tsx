@@ -108,10 +108,11 @@ export default function AsciiArtText() {
                 key={s.id}
                 type="button"
                 onClick={() => setFont(s.id)}
-                className={`rounded-lg border border-ink p-3 text-left ${font === s.id ? 'bg-lime-soft dark:bg-slate-800' : 'bg-white dark:bg-slate-900'}`}
+                aria-pressed={font === s.id}
+                className={`nb-btn rounded-lg p-3 text-left ${font === s.id ? 'nb-on bg-lime text-ink' : 'bg-white hover:bg-lime-soft dark:bg-slate-900 dark:hover:bg-slate-800'}`}
               >
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{s.label}</span>
-                <pre className="nb-prose mt-1 overflow-hidden font-mono text-[10px] leading-[1.1] text-ink dark:text-slate-100">{s.art}</pre>
+                <span className={`text-xs font-bold ${font === s.id ? 'text-ink' : 'text-slate-600 dark:text-slate-300'}`}>{s.label}</span>
+                <pre className={`nb-prose mt-1 overflow-hidden font-mono text-[10px] leading-[1.1] ${font === s.id ? 'text-ink' : 'text-ink dark:text-slate-100'}`}>{s.art}</pre>
               </button>
             ))}
           </div>

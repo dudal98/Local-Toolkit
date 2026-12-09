@@ -46,7 +46,8 @@ export default function CronHelper() {
               key={p.expr}
               type="button"
               onClick={() => setExpr(p.expr)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-700 hover:bg-lime hover:text-ink dark:border-slate-600 dark:text-slate-200"
+              aria-pressed={expr.trim() === p.expr}
+              className={`rounded-lg px-2.5 py-1 text-xs ${expr.trim() === p.expr ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
             >
               {p.label}
             </button>

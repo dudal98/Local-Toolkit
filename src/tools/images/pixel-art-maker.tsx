@@ -19,6 +19,7 @@ import {
   Trash2,
   Undo2,
   X,
+  Check,
 } from 'lucide-react';
 import { DropZone } from '../../components/DropZone';
 import { ActionButton, CheckboxField, ChipGroup, ColorField, CopyButton, DownloadButton, ErrorNote, NumberField, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
@@ -406,7 +407,7 @@ export default function PixelArtMaker() {
   return (
     <div className="space-y-4">
       <ErrorNote message={error} />
-      <div className="grid gap-4 lg:grid-cols-[260px_1fr_280px]">
+      <div className="grid gap-4 lg:grid-cols-[300px_1fr_260px]">
         {/* Barra esquerda: ferramentas e cor */}
         <Panel title="Ferramentas">
           <div className="grid grid-cols-2 gap-1.5">
@@ -419,12 +420,13 @@ export default function PixelArtMaker() {
                   type="button"
                   onClick={() => setTool(t.id)}
                   aria-pressed={active}
-                  className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium ${
+                  className={`flex min-w-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs before:!hidden ${
                     active ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0" />
-                  {t.label}
+                  {/* Selecionada: o ✓ entra no lugar do ícone, para caber na coluna. */}
+                  {active ? <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={3} /> : <Icon className="h-3.5 w-3.5 shrink-0" />}
+                  <span className="min-w-0 truncate">{t.label}</span>
                 </button>
               );
             })}

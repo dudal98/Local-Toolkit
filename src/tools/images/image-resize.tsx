@@ -383,6 +383,11 @@ export default function ImageResize() {
     }
   };
 
+  const isPresetActive = (preset: ResizePreset) =>
+    preset.mode === 'percent'
+      ? mode === 'percent' && percent === preset.percent
+      : mode === 'pixels' && targetWidth === preset.width && targetHeight === preset.height;
+
   const handlePresetClick = (preset: ResizePreset) => {
     if (preset.mode === 'percent' && preset.percent !== undefined) {
       setMode('percent');
@@ -456,7 +461,7 @@ export default function ImageResize() {
                 onClick={() => setMode('pixels')}
                 className={
                   mode === 'pixels'
-                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                     : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
@@ -467,7 +472,7 @@ export default function ImageResize() {
                 onClick={() => setMode('percent')}
                 className={
                   mode === 'percent'
-                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-lime text-ink'
+                    ? 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn nb-on bg-lime text-ink'
                     : 'rounded-lg px-3 py-1.5 text-xs font-medium nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }
               >
@@ -482,7 +487,8 @@ export default function ImageResize() {
                   key={preset.id}
                   type="button"
                   onClick={() => handlePresetClick(preset)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-400 hover:bg-indigo-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-500 dark:hover:bg-slate-700"
+                  aria-pressed={isPresetActive(preset)}
+                  className={`rounded-lg px-2.5 py-1 text-xs ${isPresetActive(preset) ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
                 >
                   {preset.label}
                 </button>
@@ -518,7 +524,7 @@ export default function ImageResize() {
                 title={lockAspect ? 'Proporção travada' : 'Proporção livre'}
                 className={`nb-btn inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-3 text-xs ${
                   lockAspect
-                    ? 'bg-lime text-ink'
+                    ? 'nb-on bg-lime text-ink'
                     : 'bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
                 }`}
               >

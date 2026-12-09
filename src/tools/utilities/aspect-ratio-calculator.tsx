@@ -89,7 +89,8 @@ export default function AspectRatioCalculator() {
               key={p.id}
               type="button"
               onClick={() => applyPreset(p.exampleWidth, p.exampleHeight, p.ratioW, p.ratioH)}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              aria-pressed={width === p.exampleWidth && height === p.exampleHeight}
+              className={`rounded-lg px-3 py-1.5 text-xs ${width === p.exampleWidth && height === p.exampleHeight ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
             >
               {p.label}
             </button>

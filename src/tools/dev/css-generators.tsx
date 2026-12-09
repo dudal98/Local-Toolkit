@@ -202,14 +202,14 @@ export default function CssGenerators() {
       <div
         role="tablist"
         aria-label="Tipo de gerador CSS"
-        className="inline-flex rounded-2xl border border-ink bg-white p-1 shadow-hard-sm dark:border-slate-700 dark:bg-slate-900 dark:shadow-none"
+        className="flex flex-wrap gap-2"
       >
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'gradient'}
           onClick={() => setTab('gradient')}
-          className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+          className={`rounded-lg px-3 py-1.5 text-xs ${
             tab === 'gradient'
               ? 'nb-btn nb-on bg-lime text-ink'
               : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
@@ -222,7 +222,7 @@ export default function CssGenerators() {
           role="tab"
           aria-selected={tab === 'shadow'}
           onClick={() => setTab('shadow')}
-          className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+          className={`rounded-lg px-3 py-1.5 text-xs ${
             tab === 'shadow'
               ? 'nb-btn nb-on bg-lime text-ink'
               : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'

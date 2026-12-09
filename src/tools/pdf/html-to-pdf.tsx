@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { FileDown, ShieldCheck } from 'lucide-react';
+import { FileDown } from 'lucide-react';
 import { DropZone } from '../../components/DropZone';
 import { CodeArea, SandboxFrame } from '../../components/sandbox';
 import { ActionButton, CheckboxField, ChipGroup, ErrorNote, Panel, RangeField, SelectField, TextField } from '../../components/ui';
@@ -114,9 +114,6 @@ export default function HtmlToPdf() {
       </Panel>
       {doc && (
         <Panel title="Prévia">
-          <div className="mb-2 flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
-            <ShieldCheck className="h-4 w-4" /> Renderizado isolado e sem acesso à internet. As quebras de página finais aparecem na janela de impressão.
-          </div>
           <SandboxFrame srcDoc={doc} title="Prévia do PDF" frameRef={frame} className="h-[70vh] w-full rounded-lg border border-slate-200 dark:border-slate-700" />
         </Panel>
       )}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { KeyRound, ShieldCheck } from 'lucide-react';
+import { KeyRound } from 'lucide-react';
 import { ActionButton, ChipGroup, CodeBlock, CopyButton, DownloadButton, ErrorNote, Panel, TextField, downloadTextFile } from '../../components/ui';
 import { defaultKeyFile, generateSshKey, supportsEd25519, type SshKeyPair, type SshKeyType } from '../../utils/ssh-keys';
 
@@ -63,9 +63,6 @@ export default function SshKeyGenerator() {
           <ActionButton icon={<KeyRound className="h-4 w-4" />} onClick={() => void generate()} disabled={busy || (type === 'ed25519' && ed === false)}>
             {busy ? 'Gerando…' : key ? 'Gerar outra' : 'Gerar chave'}
           </ActionButton>
-          <span className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400">
-            <ShieldCheck className="h-4 w-4" /> Gerada com a criptografia do navegador; a chave privada nunca sai daqui.
-          </span>
         </div>
         <ErrorNote message={error} />
       </Panel>

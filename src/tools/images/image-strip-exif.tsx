@@ -5,7 +5,6 @@ import {
   Check,
   Download,
   RefreshCw,
-  ShieldCheck,
   Sliders,
   Trash2,
   X,
@@ -220,14 +219,6 @@ export default function ImageStripExif() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-        <p>
-          A re-codificação via HTML5 Canvas descarta automaticamente dados EXIF, coordenadas GPS,
-          modelo da câmera, data de captura e blocos XMP/IPTC, preservando a orientação visual.
-        </p>
-      </div>
-
       <DropZone
         accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
         multiple

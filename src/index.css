@@ -203,6 +203,32 @@ div.border.bg-white.rounded-2xl {
 }
 
 /*
+ * Botões secundários das ferramentas antigas (exemplos, predefinições, Limpar, Copiar…):
+ * mesmo visual dos botões de opção não selecionados (fundo claro, texto em negrito,
+ * verde ao passar o mouse).
+ */
+main button.border.border-slate-200:not(.nb-btn):not(.rounded-full):not(.bg-lime),
+main button.border.border-slate-300:not(.nb-btn):not(.rounded-full):not(.bg-lime),
+main button.border.border-ink:not(.nb-btn):not(.rounded-full):not(.bg-lime) {
+  background-color: #fff;
+  color: #0f0f0f;
+  font-weight: 700;
+  border-radius: 4px;
+}
+.dark main button.border.border-slate-200:not(.nb-btn):not(.rounded-full):not(.bg-lime),
+.dark main button.border.border-slate-300:not(.nb-btn):not(.rounded-full):not(.bg-lime),
+.dark main button.border.border-ink:not(.nb-btn):not(.rounded-full):not(.bg-lime) {
+  background-color: #262626;
+  color: #f7f4dc;
+}
+main button.border.border-slate-200:not(.nb-btn):not(.rounded-full):not(.bg-lime):not(:disabled):hover,
+main button.border.border-slate-300:not(.nb-btn):not(.rounded-full):not(.bg-lime):not(:disabled):hover,
+main button.border.border-ink:not(.nb-btn):not(.rounded-full):not(.bg-lime):not(:disabled):hover {
+  background-color: #b9ff66;
+  color: #0f0f0f;
+}
+
+/*
  * Opção selecionada: além do verde, um ✓ antes do texto, para o estado não
  * depender só da cor (botões sem texto, como as grades de posição, também ganham o ✓).
  */

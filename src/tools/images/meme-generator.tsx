@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ColorField, DownloadButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
+import { ColorField, DownloadButton, FileButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
 import { canvasToBlob, createCanvas, get2d, loadImageToCanvas, type LoadedImage } from '../../utils/canvas';
 import { downloadBlob } from '../../utils/file';
 import { wrapTextLines } from '../../utils/image-edit';
@@ -108,10 +108,7 @@ export default function MemeGenerator() {
         <ErrorNote message={error} />
         <Panel title="Imagem e textos">
           <div className="space-y-3">
-            <label className="block">
-              <span className="nb-label mb-1 block">Sua imagem</span>
-              <input type="file" accept="image/*" onChange={(e) => onFile(e.target.files?.[0])} className="block w-full text-xs text-slate-600 dark:text-slate-300" />
-            </label>
+            <FileButton label="Sua imagem" accept="image/*" button="Escolher imagem" onFiles={(f) => void onFile(f[0])} />
             <TextField label="Texto superior" value={o.top} onChange={(v) => set('top', v)} multiline rows={2} />
             <TextField label="Texto inferior" value={o.bottom} onChange={(v) => set('bottom', v)} multiline rows={2} />
             <RangeField label="Tamanho do texto" value={o.fontScale} onChange={(v) => set('fontScale', v)} min={4} max={16} unit="%" />

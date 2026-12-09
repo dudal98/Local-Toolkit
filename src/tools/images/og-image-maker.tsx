@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChipGroup, ColorField, DownloadButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
+import { ChipGroup, ColorField, FileButton, DownloadButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
 import { canvasToBlob, createCanvas, get2d, loadImageToCanvas, type LoadedImage } from '../../utils/canvas';
 import { downloadBlob } from '../../utils/file';
 import { fitFontSize } from '../../utils/image-edit';
@@ -160,10 +160,7 @@ export default function OgImageMaker() {
             />
             <ColorField label="Cor 1" value={o.colorA} onChange={(v) => set('colorA', v)} />
             <ColorField label="Cor 2" value={o.colorB} onChange={(v) => set('colorB', v)} />
-            <label className="block">
-              <span className="nb-label mb-1 block">Imagem de fundo (opcional)</span>
-              <input type="file" accept="image/*" onChange={(e) => onBackground(e.target.files?.[0])} className="block w-full text-xs text-slate-600 dark:text-slate-300" />
-            </label>
+            <FileButton label="Imagem de fundo (opcional)" accept="image/*" button="Escolher imagem" onFiles={(f) => void onBackground(f[0])} />
             {background && o.layout !== 'split' && (
               <RangeField label="Escurecer fundo" value={o.overlay} onChange={(v) => set('overlay', v)} min={0} max={90} unit="%" />
             )}

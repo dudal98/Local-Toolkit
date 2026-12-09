@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AlertCircle, Check, Copy, Download } from 'lucide-react';
+import { AlertCircle, Check, Copy, Download, Upload } from 'lucide-react';
 import { takePendingFiles } from '../utils/drop-router';
 import { t, tx } from '../i18n';
 
@@ -378,3 +378,51 @@ export function DataTable({ headers, rows, maxRows = 100 }: { headers: readonly 
 /** Estilos de leitura para HTML gerado a partir de Markdown (sem plugin de tipografia). */
 export const MARKDOWN_PROSE =
   'nb-md text-sm leading-relaxed text-slate-800 dark:text-slate-200 [&_h1]:mb-3 [&_h1]:mt-4 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:mb-2 [&_h2]:mt-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mb-2 [&_h3]:mt-3 [&_h3]:text-lg [&_h3]:font-semibold [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-0.5 [&_a]:text-ink [&_a]:underline [&_a]:decoration-lime [&_a]:decoration-2 dark:[&_a]:text-lime [&_blockquote]:my-2 [&_blockquote]:border-l-4 [&_blockquote]:border-lime [&_blockquote]:pl-3 [&_blockquote]:text-slate-600 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:font-mono [&_code]:text-xs dark:[&_code]:bg-slate-800 [&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-100 [&_pre]:p-3 dark:[&_pre]:bg-slate-800 [&_table]:my-2 [&_table]:border-collapse [&_td]:border [&_td]:border-slate-300 [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:border-slate-300 [&_th]:bg-slate-50 [&_th]:px-2 [&_th]:py-1 dark:[&_th]:bg-slate-800 [&_hr]:my-4 [&_img]:max-w-full [&_ins]:bg-emerald-100 [&_ins]:no-underline dark:[&_ins]:bg-emerald-900/50 [&_del]:bg-red-100 dark:[&_del]:bg-red-900/50';
+
+/** Botão padrão para escolher arquivo(s) num formulário (no lugar do campo nativo do navegador). */
+export function FileButton({
+  label,
+  accept,
+  multiple = false,
+  onFiles,
+  button = 'Escolher arquivo',
+  shown,
+}: {
+  label?: string;
+  accept?: string;
+  multiple?: boolean;
+  onFiles: (files: FileList) => void;
+  button?: string;
+  /** Nome a mostrar quando quem usa controla o arquivo (null = nenhum). */
+  shown?: string | null;
+}) {
+  const ref = useRef<HTMLInputElement>(null);
+  const [picked, setPicked] = useState('');
+  const names = shown === undefined ? picked : (shown ?? '');
+  return (
+    <div>
+      {label && <span className="nb-label mb-1 block">{tx(label)}</span>}
+      <div className="flex flex-wrap items-center gap-3">
+        <ActionButton variant="secondary" icon={<Upload className="h-4 w-4" />} onClick={() => ref.current?.click()}>
+          {button}
+        </ActionButton>
+        <span className="min-w-0 truncate text-xs text-slate-600 dark:text-slate-300">{names || t('Nenhum arquivo escolhido')}</span>
+      </div>
+      <input
+        ref={ref}
+        type="file"
+        accept={accept}
+        multiple={multiple}
+        className="hidden"
+        onChange={(e) => {
+          const list = e.target.files;
+          if (list && list.length) {
+            setPicked(Array.from(list).map((f) => f.name).join(', '));
+            onFiles(list);
+          }
+          e.target.value = '';
+        }}
+      />
+    </div>
+  );
+}

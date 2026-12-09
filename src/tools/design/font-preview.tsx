@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { ChipGroup, CodeBlock, ColorField, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
+import { ChipGroup, CodeBlock, ColorField, FileButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
 import { formatBytes, stripExtension } from '../../utils/file';
 import { FONT_PAIRINGS, FONT_SAMPLE_TEXTS, detectFontFormat, type FontFormat } from '../../utils/design';
 
@@ -74,10 +74,7 @@ export default function FontPreview() {
   return (
     <div className="space-y-4">
       <Panel title="Suas fontes (ficam só neste navegador)">
-        <label className="block">
-          <span className="nb-label mb-1 block">Adicionar arquivos .ttf, .otf, .woff ou .woff2</span>
-          <input type="file" multiple accept=".ttf,.otf,.woff,.woff2,font/*" onChange={(e) => addFiles(e.target.files)} className="block w-full text-xs text-slate-600 dark:text-slate-300" />
-        </label>
+        <FileButton label="Adicionar arquivos .ttf, .otf, .woff ou .woff2" accept=".ttf,.otf,.woff,.woff2,font/*" multiple button="Escolher fontes" onFiles={(f) => void addFiles(f)} />
         <ErrorNote message={error} />
       </Panel>
 

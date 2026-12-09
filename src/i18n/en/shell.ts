@@ -167,4 +167,8 @@ export default {
   protegido: 'protected',
   '— fim da execução —': '— end of run —',
   'Erro ao executar ferramenta:': 'Error running the tool:',
+  'Nenhum arquivo escolhido': 'No file chosen',
+  'Escolher fontes': 'Choose fonts',
+  'Escolher logo': 'Choose logo',
+  'Logo opcional (PNG ou JPEG)': 'Optional logo (PNG or JPEG)',
 } as Record<string, string>;

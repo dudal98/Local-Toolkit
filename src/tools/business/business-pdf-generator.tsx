@@ -1,5 +1,6 @@
-import { useMemo, useState, type ChangeEvent } from 'react';
-import { AlertCircle, Download, FileText, Plus, Trash2, Upload } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { AlertCircle, Download, FileText, Plus, Trash2 } from 'lucide-react';
+import { FileButton } from '../../components/ui';
 import {
   BUSINESS_TEMPLATES,
   businessTemplateLabels,
@@ -43,8 +44,7 @@ export default function BusinessPdfGenerator() {
     [discountMode, discountValue, items, taxPercent],
   );
 
-  const handleLogoChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleLogoFile = async (file: File | undefined) => {
     if (!file) return;
     setError(null);
     try {
@@ -165,19 +165,9 @@ export default function BusinessPdfGenerator() {
             Dados do Emissor & Logotipo
           </h2>
 
-          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950">
-            <Upload className="h-4 w-4 text-indigo-500" />
-            <div className="flex-1 text-xs">
-              <label htmlFor="biz-logo" className="cursor-pointer font-medium text-indigo-600 hover:underline dark:text-indigo-400">
-                {logoName ? `Logo: ${logoName}` : 'Enviar logo opcional (PNG ou JPEG)'}
-              </label>
-              <input
-                id="biz-logo"
-                type="file"
-                accept="image/png,image/jpeg"
-                onChange={handleLogoChange}
-                className="mt-1 block w-full text-[11px] text-slate-500 file:mr-2 file:rounded file:border-0 file:bg-indigo-50 file:px-2 file:py-1 file:text-xs file:font-medium file:text-indigo-700 dark:file:bg-indigo-950 dark:file:text-indigo-300"
-              />
+          <div className="flex flex-wrap items-end gap-3">
+            <div className="min-w-0 flex-1">
+              <FileButton label="Logo opcional (PNG ou JPEG)" accept="image/png,image/jpeg" button="Escolher logo" shown={logoName} onFiles={(f) => void handleLogoFile(f[0])} />
             </div>
             {logoBytes && (
               <button
@@ -186,9 +176,9 @@ export default function BusinessPdfGenerator() {
                   setLogoBytes(null);
                   setLogoName(null);
                 }}
-                className="text-xs text-rose-600 hover:underline"
+                className="text-xs font-bold text-rose-600 underline"
               >
-                Remover
+                Remover logo
               </button>
             )}
           </div>

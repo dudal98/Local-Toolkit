@@ -1,6 +1,5 @@
 import ffmpegCoreUrl from '@ffmpeg/core?url';
 import ffmpegWasmUrl from '@ffmpeg/core/wasm?url';
-import { bigFileUrl } from './big-files';
 import type { FFmpeg, FFMessageLoadConfig, LogEventCallback, ProgressEventCallback } from '@ffmpeg/ffmpeg';
 
 export const FFMPEG_CORE_URL: string = ffmpegCoreUrl;
@@ -22,7 +21,7 @@ function resolveSameOriginUrl(assetUrl: string): string {
 export function getFFmpegLoadConfig(): FFmpegLocalConfig {
   return {
     coreURL: resolveSameOriginUrl(FFMPEG_CORE_URL),
-    wasmURL: bigFileUrl(FFMPEG_WASM_URL),
+    wasmURL: resolveSameOriginUrl(FFMPEG_WASM_URL),
   };
 }
 

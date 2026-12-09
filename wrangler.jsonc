@@ -1,0 +1,11 @@
+// Publicação na Cloudflare (npm run deploy:cloudflare): a pasta dist como site estático
+// e os arquivos acima de 25 MB vindos do R2 (veja scripts/cloudflare-deploy.mjs).
+{
+  "name": "local-toolkit",
+  "main": "scripts/cloudflare-worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist"
+  },
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "local-toolkit-arquivos" }]
+}

@@ -7,6 +7,8 @@ import type * as Transformers from '@huggingface/transformers';
 import ortMjsUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url';
 import ortWasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 
+import { bigFileUrl } from './big-files';
+
 type TransformersModule = typeof Transformers;
 
 let modulePromise: Promise<TransformersModule> | null = null;
@@ -22,13 +24,13 @@ export function loadTransformers(): Promise<TransformersModule> {
       // Assim nada é buscado em huggingface.co ou em qualquer outro endereço.
       t.env.allowLocalModels = false;
       t.env.allowRemoteModels = true;
-      t.env.remoteHost = absolute(`${base}ai/models/`);
+      t.env.remoteHost = bigFileUrl(`${base}ai/models/`);
       t.env.remotePathTemplate = '{model}/';
       const onnx = t.env.backends.onnx as { wasm?: { wasmPaths?: unknown; numThreads?: number } };
       if (onnx.wasm) {
         onnx.wasm.wasmPaths = {
           mjs: absolute(ortMjsUrl),
-          wasm: absolute(ortWasmUrl),
+          wasm: bigFileUrl(ortWasmUrl),
         };
         // Sem isolamento de origem (GitHub Pages) não há SharedArrayBuffer: uma thread só.
         onnx.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
@@ -76,7 +78,7 @@ let ortPromise: Promise<OrtModule> | null = null;
 export function loadOrt(): Promise<OrtModule> {
   ortPromise ??= import('onnxruntime-web/webgpu')
     .then((ort) => {
-      ort.env.wasm.wasmPaths = { mjs: absolute(ortMjsUrl), wasm: absolute(ortWasmUrl) };
+      ort.env.wasm.wasmPaths = { mjs: absolute(ortMjsUrl), wasm: bigFileUrl(ortWasmUrl) };
       ort.env.wasm.numThreads = globalThis.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
       return ort;
     })
@@ -88,4 +90,4 @@ export function loadOrt(): Promise<OrtModule> {
 }
 
 /** Endereço de um arquivo de modelo hospedado no próprio site. */
-export const modelUrl = (path: string) => absolute(`${import.meta.env.BASE_URL}ai/models/${path}`);
+export const modelUrl = (path: string) => bigFileUrl(`${import.meta.env.BASE_URL}ai/models/${path}`);

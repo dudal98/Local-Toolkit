@@ -3,6 +3,7 @@ node_modules/
 
 # Builds e caches
 dist/
+dist-r2/
 build/
 .vite/
 coverage/

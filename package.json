@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy:cloudflare": "node scripts/cloudflare-deploy.mjs"
   },
   "dependencies": {
     "@ffmpeg/core": "^0.12.10",

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { ActionButton, CheckboxField, ChipGroup, CopyButton, Panel } from '../../components/ui';
 import { FONT_STYLES, toPlainText, zalgo, type ZalgoLevel } from '../../utils/unicode-fonts';
+import { pick } from '../../i18n';
 
 type Mode = 'styles' | 'zalgo' | 'plain';
 
@@ -21,7 +22,7 @@ const fieldClass =
 
 export default function UnicodeFonts() {
   const [mode, setMode] = useState<Mode>('styles');
-  const [text, setText] = useState('Ferramentas no seu navegador 2026');
+  const [text, setText] = useState(() => pick('Ferramentas no seu navegador 2026', 'Tools in your browser 2026'));
   const [level, setLevel] = useState<ZalgoLevel>(2);
   const [parts, setParts] = useState({ up: true, mid: true, down: true });
   const [seed, setSeed] = useState(0);

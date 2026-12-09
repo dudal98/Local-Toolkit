@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Play, ShieldCheck } from 'lucide-react';
 import { CodeArea, ConsoleView, SandboxFrame } from '../../components/sandbox';
 import { ActionButton, CheckboxField, ChipGroup, DownloadButton, Panel, SelectField, downloadTextFile } from '../../components/ui';
-import { PLAYGROUND_TEMPLATES, buildPlaygroundDoc, buildStandaloneHtml, type ConsoleMessage } from '../../utils/playground';
+import { playgroundTemplates, buildPlaygroundDoc, buildStandaloneHtml, type ConsoleMessage } from '../../utils/playground';
 
 type Tab = 'html' | 'css' | 'js';
 type Device = 'full' | 'tablet' | 'phone';
@@ -10,8 +10,12 @@ type Device = 'full' | 'tablet' | 'phone';
 const DRAFT_KEY = 'local-toolkit:editor-web';
 const DEVICE_WIDTH: Record<Device, string> = { full: '100%', tablet: '768px', phone: '375px' };
 
+/** Rascunho igual ao exemplo inicial (em qualquer idioma) não é trabalho do usuário. */
+const isStarterHtml = (html: string) => html.includes('<h1>Olá, mundo!</h1>') || html.includes('<h1>Hello, world!</h1>');
+
 export default function WebPlayground() {
-  const start = PLAYGROUND_TEMPLATES.find((t) => t.id === 'hello')!;
+  const TEMPLATES = playgroundTemplates();
+  const start = TEMPLATES.find((t) => t.id === 'hello')!;
   const [code, setCode] = useState({ html: start.html, css: start.css, js: start.js });
   const [tab, setTab] = useState<Tab>('html');
   const [auto, setAuto] = useState(true);
@@ -28,7 +32,8 @@ export default function WebPlayground() {
       const saved = localStorage.getItem(DRAFT_KEY);
       if (saved) {
         const d = JSON.parse(saved) as { html?: string; css?: string; js?: string };
-        if (typeof d.html === 'string') setCode({ html: d.html, css: d.css ?? '', js: d.js ?? '' });
+        // O exemplo inicial sem alterações segue o idioma escolhido.
+        if (typeof d.html === 'string' && !isStarterHtml(d.html)) setCode({ html: d.html, css: d.css ?? '', js: d.js ?? '' });
       }
     } catch {
       /* sem rascunho */
@@ -61,7 +66,7 @@ export default function WebPlayground() {
   }, [doc, run]);
 
   const pickTemplate = (id: string) => {
-    const t = PLAYGROUND_TEMPLATES.find((x) => x.id === id);
+    const t = TEMPLATES.find((x) => x.id === id);
     if (!t) return;
     setTemplate(id);
     setCode({ html: t.html, css: t.css, js: t.js });
@@ -75,7 +80,7 @@ export default function WebPlayground() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <div className="w-56">
-          <SelectField label="Modelo" value={template} onChange={pickTemplate} options={PLAYGROUND_TEMPLATES.map((t) => ({ id: t.id, label: t.label }))} />
+          <SelectField label="Modelo" value={template} onChange={pickTemplate} options={TEMPLATES.map((t) => ({ id: t.id, label: t.label }))} />
         </div>
         <ActionButton icon={<Play className="h-4 w-4" />} onClick={run}>
           Executar

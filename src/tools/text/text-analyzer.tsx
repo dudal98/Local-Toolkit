@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Panel, TextFileButton } from '../../components/ui';
 import { TEXT_LIMITS, computeReadability, computeTextStats, formatMinutes } from '../../utils/text-tools';
-import { locale } from '../../i18n';
+import { locale, pick } from '../../i18n';
 
 const SAMPLE =
   'O Local Toolkit reúne ferramentas que funcionam inteiramente no navegador. Nenhum arquivo é enviado para servidores, então seus documentos continuam privados.\n\nCole aqui o seu texto para contar palavras, caracteres, frases e parágrafos, estimar o tempo de leitura e avaliar a legibilidade.';
 
+const SAMPLE_EN =
+  'Local Toolkit brings together tools that run entirely in your browser. No file is sent to any server, so your documents stay private.\n\nPaste your text here to count words, characters, sentences and paragraphs, estimate reading time and check readability.';
+
 export default function TextAnalyzer() {
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const stats = useMemo(() => computeTextStats(text, 12), [text]);
   const read = useMemo(() => computeReadability(text), [text]);
   const lines = text ? text.split('\n').length : 0;

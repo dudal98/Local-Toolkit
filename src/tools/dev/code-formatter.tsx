@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, CopyButton, DownloadButton, Panel, SelectField, TextField, TextFileButton, downloadTextFile } from '../../components/ui';
 import { formatBytes } from '../../utils/file';
 import { formatCss, formatHtml, minifyCss, minifyHtml } from '../../utils/code-format';
+import { pick } from '../../i18n';
 
 type Lang = 'html' | 'css';
 type Mode = 'format' | 'minify';
@@ -11,10 +12,15 @@ const SAMPLES: Record<Lang, string> = {
   css: `/* Botões */ .btn,.btn-primario{display:inline-flex;align-items:center;padding:8px 16px;border-radius:8px}.btn:hover{opacity:.9}@media (max-width:600px){.btn{width:100%;padding:12px}}`,
 };
 
+const SAMPLES_EN: Record<Lang, string> = {
+  html: `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Shop</title><style>body{margin:0;font-family:sans-serif}.card{padding:16px;border-radius:8px}</style></head><body><header class="top"><h1>Welcome</h1><nav><ul><li><a href="/">Home</a></li><li><a href="/products">Products</a></li></ul></nav></header><main><p>Free shipping over <strong>$199</strong>.</p><!-- showcase --><div class="card"><img src="coffee.png" alt="Coffee"><button type="button">Buy</button></div></main></body></html>`,
+  css: `/* Buttons */ .btn,.btn-primary{display:inline-flex;align-items:center;padding:8px 16px;border-radius:8px}.btn:hover{opacity:.9}@media (max-width:600px){.btn{width:100%;padding:12px}}`,
+};
+
 export default function CodeFormatter() {
   const [lang, setLang] = useState<Lang>('html');
   const [mode, setMode] = useState<Mode>('format');
-  const [inputs, setInputs] = useState<Record<Lang, string>>(SAMPLES);
+  const [inputs, setInputs] = useState<Record<Lang, string>>(() => pick(SAMPLES, SAMPLES_EN));
   const [indent, setIndent] = useState<'2' | '4'>('2');
   const [keepComments, setKeepComments] = useState(false);
   const input = inputs[lang];

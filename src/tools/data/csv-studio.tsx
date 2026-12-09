@@ -21,7 +21,7 @@ import {
   type SqlInsertOptions,
   type Table,
 } from '../../utils/data-extra';
-import { locale } from '../../i18n';
+import { locale, pick } from '../../i18n';
 
 function svgDataUri(svg: string): string {
   const bytes = new TextEncoder().encode(svg);
@@ -42,6 +42,14 @@ Carla Lima,,Recife,carla@exemplo.com.br
 ,,,
 Diego Rocha,42,Porto Alegre,diego@exemplo.com.br`;
 
+const SAMPLE_EN = `name,age,city,email
+Ana Silva,28,New York,ana@example.com
+Bruno Costa,35,Chicago,bruno@example.com
+  Ana Silva ,28,New York,ana@example.com
+Carla Lima,,Boston,carla@example.com
+,,,
+Diego Rocha,42,Seattle,diego@example.com`;
+
 const DELIMS: ReadonlyArray<{ id: Delim; label: string }> = [
   { id: 'auto', label: 'Detectar' },
   { id: ',', label: 'Vírgula (,)' },
@@ -51,8 +59,8 @@ const DELIMS: ReadonlyArray<{ id: Delim; label: string }> = [
 ];
 
 export default function CsvStudio() {
-  const [text, setText] = useState(SAMPLE);
-  const [fileName, setFileName] = useState('dados.csv');
+  const [text, setText] = useState(() => pick(SAMPLE, SAMPLE_EN));
+  const [fileName, setFileName] = useState(() => pick('dados.csv', 'data.csv'));
   const [delim, setDelim] = useState<Delim>('auto');
   const [hasHeader, setHasHeader] = useState(true);
   const [view, setView] = useState<View>('preview');

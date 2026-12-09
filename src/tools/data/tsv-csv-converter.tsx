@@ -3,6 +3,7 @@ import { ArrowLeftRight } from 'lucide-react';
 import { ActionButton, CheckboxField, CodeBlock, DownloadButton, ErrorNote, Panel, SelectField, TextFileButton, downloadTextFile } from '../../components/ui';
 import { detectCsvDelimiter, parseCsv } from '../../utils/data';
 import { serializeCsv } from '../../utils/data-studio';
+import { pick } from '../../i18n';
 
 type Delim = ',' | ';' | '\t' | '|';
 type InDelim = 'auto' | Delim;
@@ -16,8 +17,10 @@ const OPTIONS: ReadonlyArray<{ id: Delim; label: string }> = [
 
 const SAMPLE = 'nome\tidade\tcidade\n"Silva, Ana"\t28\tSP\nBruno\t35\tPR';
 
+const SAMPLE_EN = 'name\tage\tstate\n"Silva, Ana"\t28\tNY\nBruno\t35\tCA';
+
 export default function TsvCsvConverter() {
-  const [input, setInput] = useState(SAMPLE);
+  const [input, setInput] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [from, setFrom] = useState<InDelim>('auto');
   const [to, setTo] = useState<Delim>(',');
   const [crlf, setCrlf] = useState(false);

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DropZone } from '../../components/DropZone';
 import { DataTable, DownloadButton, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
 import { parseCsvTable, pivotCsvTable, serializeCsvTable, type AggregateOp } from '../../utils/csv-ops';
+import { pick } from '../../i18n';
 
 const SAMPLE = `categoria,produto,valor
 Eletrônicos,Teclado,250
@@ -10,10 +11,17 @@ Móveis,Cadeira,890
 Eletrônicos,Monitor,1400
 Móveis,Mesa,650`;
 
+const SAMPLE_EN = `category,product,amount
+Electronics,Keyboard,250
+Electronics,Mouse,120
+Furniture,Chair,890
+Electronics,Monitor,1400
+Furniture,Desk,650`;
+
 export default function CsvPivot() {
-  const [csv, setCsv] = useState(SAMPLE);
-  const [groupCol, setGroupCol] = useState('categoria');
-  const [valueCol, setValueCol] = useState('valor');
+  const [csv, setCsv] = useState(() => pick(SAMPLE, SAMPLE_EN));
+  const [groupCol, setGroupCol] = useState(() => pick('categoria', 'category'));
+  const [valueCol, setValueCol] = useState(() => pick('valor', 'amount'));
   const [op, setOp] = useState<AggregateOp>('sum');
 
   const table = useMemo(() => parseCsvTable(csv), [csv]);

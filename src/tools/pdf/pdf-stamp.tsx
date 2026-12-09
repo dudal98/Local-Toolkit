@@ -5,6 +5,7 @@ import { ActionButton, CheckboxField, ChipGroup, ColorField, DownloadButton, Err
 import { downloadBlob, stripExtension } from '../../utils/file';
 import { formatPdfError, parsePageRanges, pdfBytesToBlob } from '../../utils/pdf';
 import { fillStampTemplate, formatBates, stampPdf, type StampSlot } from '../../utils/pdf-tools';
+import { pick } from '../../i18n';
 
 type Preset = 'numbers' | 'numbers-of' | 'header-footer' | 'bates' | 'custom';
 
@@ -15,6 +16,15 @@ const PRESETS: ReadonlyArray<{ id: Preset; label: string; slots: Partial<Record<
   { id: 'bates', label: 'Bates (jurídico)', slots: { br: '{bates}' } },
   { id: 'custom', label: 'Personalizado', slots: {} },
 ];
+
+/** Modelos com as variáveis no idioma escolhido ({file}/{date} em inglês). */
+const localSlots = (s: Partial<Record<StampSlot, string>>): Partial<Record<StampSlot, string>> =>
+  pick(
+    s,
+    Object.fromEntries(
+      Object.entries(s).map(([k, v]) => [k, v?.replace('Página {n} de {total}', 'Page {n} of {total}').replace('{arquivo}', '{file}').replace('{data}', '{date}')]),
+    ) as Partial<Record<StampSlot, string>>,
+  );
 
 const SLOTS: ReadonlyArray<[StampSlot, string]> = [
   ['tl', 'Topo à esquerda'],
@@ -28,7 +38,7 @@ const SLOTS: ReadonlyArray<[StampSlot, string]> = [
 export default function PdfStamp() {
   const { pdf, error, setError, load } = usePdfFile();
   const [preset, setPreset] = useState<Preset>('numbers-of');
-  const [slots, setSlots] = useState<Partial<Record<StampSlot, string>>>(PRESETS[1].slots);
+  const [slots, setSlots] = useState<Partial<Record<StampSlot, string>>>(() => localSlots(PRESETS[1].slots));
   const [fontSize, setFontSize] = useState(10);
   const [color, setColor] = useState('#333333');
   const [marginMm, setMarginMm] = useState(10);
@@ -44,7 +54,7 @@ export default function PdfStamp() {
   const pickPreset = (p: Preset) => {
     setPreset(p);
     const found = PRESETS.find((x) => x.id === p);
-    if (found && p !== 'custom') setSlots(found.slots);
+    if (found && p !== 'custom') setSlots(localSlots(found.slots));
     dirty();
   };
 
@@ -114,7 +124,11 @@ export default function PdfStamp() {
           ))}
         </div>
         <p className="mt-2 text-xs text-slate-500">
-          Variáveis: {'{n}'} página, {'{total}'} total, {'{data}'} data de hoje, {'{arquivo}'} nome do arquivo, {'{bates}'} número Bates. Exemplo: <strong>{sample || '—'}</strong>
+          {pick(
+            'Variáveis: {n} página, {total} total, {data} data de hoje, {arquivo} nome do arquivo, {bates} número Bates. Exemplo: ',
+            'Variables: {n} page, {total} total, {date} today\'s date, {file} file name, {bates} Bates number. Example: ',
+          )}
+          <strong>{sample || '—'}</strong>
         </p>
         {usesBates && (
           <div className="mt-3 grid gap-3 sm:grid-cols-4">

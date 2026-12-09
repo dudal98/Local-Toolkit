@@ -10,6 +10,7 @@ import {
 } from '../../utils/dev';
 import { ChipGroup } from '../../components/ui';
 import { RegexEscapePanel, RegexSplitPanel } from './dev-extra-panels';
+import { tx } from '../../i18n';
 
 const FLAG_DESCRIPTIONS: Record<RegexFlag, string> = {
   g: 'Global: encontra todas as ocorrências',
@@ -24,7 +25,7 @@ function MatchTester() {
   const defaultPreset = REGEX_PRESETS[0];
   const [pattern, setPattern] = useState<string>(defaultPreset.pattern);
   const [flags, setFlags] = useState<string>(defaultPreset.flags);
-  const [text, setText] = useState<string>(defaultPreset.sampleText);
+  const [text, setText] = useState<string>(() => tx(defaultPreset.sampleText));
   const [copiedLiteral, setCopiedLiteral] = useState<boolean>(false);
 
   const normalizedFlags = useMemo(() => normalizeRegexFlags(flags), [flags]);
@@ -45,7 +46,7 @@ function MatchTester() {
   const applyPreset = (preset: RegexPreset) => {
     setPattern(preset.pattern);
     setFlags(normalizeRegexFlags(preset.flags));
-    setText(preset.sampleText);
+    setText(tx(preset.sampleText));
   };
 
   const handleCopyLiteral = async () => {

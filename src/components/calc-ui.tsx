@@ -38,8 +38,8 @@ export function ValueRows({ rows, labelWidth = 'w-44' }: { rows: ReadonlyArray<r
       {rows.map(([label, value]) => (
         <div key={label} className="flex items-center gap-2">
           <span className={`${labelWidth} shrink-0 text-xs font-medium text-slate-500`}>{tx(label)}</span>
-          <code className="min-w-0 flex-1 break-all font-mono text-xs text-slate-800 dark:text-slate-200">{value || '—'}</code>
-          {value && <CopyButton text={value} />}
+          <code className="min-w-0 flex-1 break-all font-mono text-xs text-slate-800 dark:text-slate-200">{tx(value) || '—'}</code>
+          {value && <CopyButton text={tx(value)} />}
         </div>
       ))}
     </div>

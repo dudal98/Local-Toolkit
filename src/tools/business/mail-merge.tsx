@@ -2,16 +2,21 @@ import { useMemo, useState } from 'react';
 import { DropZone } from '../../components/DropZone';
 import { CopyButton, DownloadButton, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
 import { parseCsvTable, renderTemplate, serializeCsvTable } from '../../utils/csv-ops';
+import { pick } from '../../i18n';
 
 const SAMPLE_CSV = `nome,email,empresa,valor
 Ana Silva,ana@exemplo.com,Loja Sul,R$ 250,00
 Bruno Costa,bruno@exemplo.com,Studio B,R$ 480,00`;
 
+const SAMPLE_CSV_EN = `name,email,company,amount
+Ana Silva,ana@example.com,South Shop,$250.00
+Bruno Costa,bruno@example.com,Studio B,$480.00`;
+
 export default function MailMerge() {
-  const [csvText, setCsvText] = useState(SAMPLE_CSV);
+  const [csvText, setCsvText] = useState(() => pick(SAMPLE_CSV, SAMPLE_CSV_EN));
   const [emailCol, setEmailCol] = useState('email');
-  const [subjectTpl, setSubjectTpl] = useState('Proposta para {{empresa}}');
-  const [bodyTpl, setBodyTpl] = useState('Olá {{nome}},\n\nSegue o resumo do pedido para {{empresa}} no valor de {{valor}}.\n\nAbraços!');
+  const [subjectTpl, setSubjectTpl] = useState(() => pick('Proposta para {{empresa}}', 'Proposal for {{company}}'));
+  const [bodyTpl, setBodyTpl] = useState(() => pick('Olá {{nome}},\n\nSegue o resumo do pedido para {{empresa}} no valor de {{valor}}.\n\nAbraços!', 'Hi {{name}},\n\nHere is the order summary for {{company}}, totaling {{amount}}.\n\nBest regards!'));
 
   const table = useMemo(() => parseCsvTable(csvText), [csvText]);
   const activeEmailCol = table.headers.includes(emailCol) ? emailCol : (table.headers.find((h) => /mail/i.test(h)) ?? table.headers[0] ?? '');

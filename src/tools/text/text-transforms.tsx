@@ -28,6 +28,7 @@ import {
   type NumberLinesOptions,
   type RepeatedItem,
 } from '../../utils/text-extra';
+import { pick } from '../../i18n';
 
 type Tab = 'case' | 'slug' | 'clean' | 'lines' | 'replace' | 'extract' | 'repeats' | 'lorem';
 type LineOp = 'reverse' | 'shuffle' | 'number' | 'whitespace';
@@ -69,7 +70,7 @@ function Output({ value, label = 'Resultado' }: { value: string; label?: string 
 
 export default function TextTransforms() {
   const [tab, setTab] = useState<Tab>('case');
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useState(() => pick(SAMPLE, 'Quick Café Tips: how to organize your tasks in 2026'));
   const [mode, setMode] = useState<CaseMode>('title');
   const [sep, setSep] = useState<'-' | '_'>('-');
   const [maxLen, setMaxLen] = useState(0);

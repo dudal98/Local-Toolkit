@@ -3,12 +3,20 @@ import { Copy } from 'lucide-react';
 import { ActionButton, CheckboxField, DownloadButton, ErrorNote, Panel, RangeField, SelectField, TextField } from '../../components/ui';
 import { downloadBlob } from '../../utils/file';
 import { CODE_LANGUAGES, CODE_THEMES, tokenize, tokenLines, type CodeLanguage, type CodeTheme, type Token } from '../../utils/highlight';
+import { pick } from '../../i18n';
 
 const SAMPLE = `// Soma os itens do carrinho com desconto
 export function totalCarrinho(itens, cupom = null) {
   const subtotal = itens.reduce((s, i) => s + i.preco * i.qtd, 0);
   if (!cupom) return subtotal;
   return Math.max(0, subtotal * (1 - cupom.percentual / 100));
+}`;
+
+const SAMPLE_EN = `// Adds up the cart items with a discount
+export function cartTotal(items, coupon = null) {
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  if (!coupon) return subtotal;
+  return Math.max(0, subtotal * (1 - coupon.percent / 100));
 }`;
 
 const BACKGROUNDS: ReadonlyArray<{ id: string; label: string; stops: string[] | null }> = [
@@ -119,7 +127,7 @@ function draw(canvas: HTMLCanvasElement, o: DrawOptions) {
 }
 
 export default function CodeToImage() {
-  const [code, setCode] = useState(SAMPLE);
+  const [code, setCode] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [lang, setLang] = useState<CodeLanguage>('javascript');
   const [themeId, setThemeId] = useState('positivus');
   const [bgId, setBgId] = useState('lime');
@@ -128,7 +136,7 @@ export default function CodeToImage() {
   const [tabSize, setTabSize] = useState<'2' | '4'>('2');
   const [chrome, setChrome] = useState(true);
   const [lineNumbers, setLineNumbers] = useState(false);
-  const [title, setTitle] = useState('carrinho.js');
+  const [title, setTitle] = useState(() => pick('carrinho.js', 'cart.js'));
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

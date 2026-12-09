@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DropZone } from '../../components/DropZone';
 import { ChipGroup, DataTable, DownloadButton, ErrorNote, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
 import { diffCsvTables, joinCsvTables, parseCsvTable, serializeCsvTable } from '../../utils/csv-ops';
+import { pick } from '../../i18n';
 
 type Mode = 'diff' | 'join';
 
@@ -15,10 +16,20 @@ const SAMPLE_B = `id,nome,status,plano
 2,Bruno,ativo,Básico
 4,Daniel,ativo,Pro`;
 
+const SAMPLE_A_EN = `id,name,status,city
+1,Ana,active,New York
+2,Bruno,pending,Chicago
+3,Carla,active,Boston`;
+
+const SAMPLE_B_EN = `id,name,status,plan
+1,Ana,active,Pro
+2,Bruno,active,Basic
+4,Daniel,active,Pro`;
+
 export default function CsvDiffJoin() {
   const [mode, setMode] = useState<Mode>('diff');
-  const [csvA, setCsvA] = useState(SAMPLE_A);
-  const [csvB, setCsvB] = useState(SAMPLE_B);
+  const [csvA, setCsvA] = useState(() => pick(SAMPLE_A, SAMPLE_A_EN));
+  const [csvB, setCsvB] = useState(() => pick(SAMPLE_B, SAMPLE_B_EN));
   const [keyA, setKeyA] = useState('id');
   const [keyB, setKeyB] = useState('id');
   const [joinType, setJoinType] = useState<'left' | 'inner'>('left');

@@ -14,6 +14,7 @@ import {
 } from '../../utils/business';
 import { downloadBlob } from '../../utils/file';
 import { pdfBytesToBlob } from '../../utils/pdf';
+import { pick } from '../../i18n';
 
 export default function BusinessPdfGenerator() {
   const [template, setTemplate] = useState<BusinessTemplateId>('invoice');
@@ -21,18 +22,18 @@ export default function BusinessPdfGenerator() {
   const [documentNumber, setDocumentNumber] = useState('2026-001');
   const [issueDate, setIssueDate] = useState('02/12/2026');
   const [dueDate, setDueDate] = useState('17/12/2026');
-  const [issuerName, setIssuerName] = useState('Minha Empresa Serviços Ltda');
-  const [issuerDetails, setIssuerDetails] = useState('CNPJ: 11.222.333/0001-81\nAv. Paulista, 1000 · São Paulo/SP');
-  const [clientName, setClientName] = useState('Cliente Exemplo S.A.');
-  const [clientDetails, setClientDetails] = useState('contato@exemplo.com.br\nRua das Flores, 123 · Centro');
+  const [issuerName, setIssuerName] = useState(() => pick('Minha Empresa Serviços Ltda', 'My Company Services LLC'));
+  const [issuerDetails, setIssuerDetails] = useState(() => pick('CNPJ: 11.222.333/0001-81\nAv. Paulista, 1000 · São Paulo/SP', 'Tax ID: 12-3456789\n1000 Main Street · New York, NY'));
+  const [clientName, setClientName] = useState(() => pick('Cliente Exemplo S.A.', 'Example Client Inc.'));
+  const [clientDetails, setClientDetails] = useState(() => pick('contato@exemplo.com.br\nRua das Flores, 123 · Centro', 'contact@example.com\n123 Flower Street · Downtown'));
   const [items, setItems] = useState<BusinessLineItem[]>([
-    { description: 'Desenvolvimento e consultoria técnica', quantity: 10, unitPrice: 180 },
-    { description: 'Configuração de ambiente offline', quantity: 1, unitPrice: 450 },
+    { description: pick('Desenvolvimento e consultoria técnica', 'Development and technical consulting'), quantity: 10, unitPrice: 180 },
+    { description: pick('Configuração de ambiente offline', 'Offline environment setup'), quantity: 1, unitPrice: 450 },
   ]);
   const [discountMode, setDiscountMode] = useState<DiscountMode>('percent');
   const [discountValue, setDiscountValue] = useState(0);
   const [taxPercent, setTaxPercent] = useState(0);
-  const [notes, setNotes] = useState('Pagamento via PIX ou transferência bancária.');
+  const [notes, setNotes] = useState(() => pick('Pagamento via PIX ou transferência bancária.', 'Payment by bank transfer.'));
 
   const [logoName, setLogoName] = useState<string | null>(null);
   const [logoBytes, setLogoBytes] = useState<Uint8Array | null>(null);

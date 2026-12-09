@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { Play, ShieldCheck, Square } from 'lucide-react';
 import { CodeArea, ConsoleView, SandboxFrame } from '../../components/sandbox';
 import { ActionButton, CopyButton, Panel, SelectField } from '../../components/ui';
-import { CONSOLE_EXAMPLES, buildConsoleDoc, type ConsoleMessage } from '../../utils/playground';
+import { consoleExamples, buildConsoleDoc, type ConsoleMessage } from '../../utils/playground';
 
 export default function JsConsole() {
-  const [code, setCode] = useState(CONSOLE_EXAMPLES[0].code);
-  const [example, setExample] = useState(CONSOLE_EXAMPLES[0].id);
+  const EXAMPLES = consoleExamples();
+  const [code, setCode] = useState(EXAMPLES[0].code);
+  const [example, setExample] = useState(EXAMPLES[0].id);
   const [doc, setDoc] = useState('');
   const [logs, setLogs] = useState<ConsoleMessage[]>([]);
   const [running, setRunning] = useState(false);
@@ -47,10 +48,10 @@ export default function JsConsole() {
               value={example}
               onChange={(id) => {
                 setExample(id);
-                const ex = CONSOLE_EXAMPLES.find((e) => e.id === id);
+                const ex = EXAMPLES.find((e) => e.id === id);
                 if (ex) setCode(ex.code);
               }}
-              options={CONSOLE_EXAMPLES.map((e) => ({ id: e.id, label: e.label }))}
+              options={EXAMPLES.map((e) => ({ id: e.id, label: e.label }))}
             />
           </div>
           <ActionButton icon={<Play className="h-4 w-4" />} onClick={run}>

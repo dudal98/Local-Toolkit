@@ -19,6 +19,7 @@ import {
   parseCsv,
   type CsvDelimiter,
 } from '../../utils/data';
+import { pick } from '../../i18n';
 
 type Direction = 'csv-to-json' | 'json-to-csv';
 type DelimiterChoice = 'auto' | CsvDelimiter;
@@ -37,6 +38,22 @@ const SAMPLE_JSON = JSON.stringify(
     { nome: 'Ana Silva', cargo: 'Engenheira', cidade: 'São Paulo', ativo: true },
     { nome: 'Bruno Costa', cargo: 'Designer', cidade: 'Curitiba', ativo: false },
     { nome: 'Carla Dias', cargo: 'Analista', cidade: 'Recife', ativo: true },
+  ],
+  null,
+  2,
+);
+
+const SAMPLE_CSV_EN = `name,role,city,notes
+"Silva, Ana",Engineer,New York,"Uses ""Local Toolkit"""
+Bruno Costa,Designer,Chicago,"Line 1
+Line 2"
+Carla Dias,Analyst,Boston,Active`;
+
+const SAMPLE_JSON_EN = JSON.stringify(
+  [
+    { name: 'Ana Silva', role: 'Engineer', city: 'New York', active: true },
+    { name: 'Bruno Costa', role: 'Designer', city: 'Chicago', active: false },
+    { name: 'Carla Dias', role: 'Analyst', city: 'Boston', active: true },
   ],
   null,
   2,
@@ -202,7 +219,7 @@ export default function CsvJsonConverter() {
   const handleLoadSample = () => {
     setFileError(null);
     setLoadedFileName(null);
-    setInput(direction === 'csv-to-json' ? SAMPLE_CSV : SAMPLE_JSON);
+    setInput(direction === 'csv-to-json' ? pick(SAMPLE_CSV, SAMPLE_CSV_EN) : pick(SAMPLE_JSON, SAMPLE_JSON_EN));
   };
 
   const handleClear = () => {

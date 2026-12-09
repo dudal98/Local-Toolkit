@@ -21,13 +21,13 @@ import {
   stripDataUrlPrefix,
   type UrlEncodeMode,
 } from '../../utils/data';
-import { locale } from '../../i18n';
+import { locale, pick } from '../../i18n';
 
 type ActiveTab = 'base64-text' | 'base64-file' | 'url';
 type Operation = 'encode' | 'decode';
 
-const SAMPLE_BASE64_TEXT = 'Olá, Local Toolkit! 🚀 Codificação UTF-8 & ação.';
-const SAMPLE_URL = `${'https'}://exemplo.local/busca?q=olá mundo&filtro=café+expresso&tag=pt-BR`;
+const SAMPLE_BASE64_TEXT_PT = 'Olá, Local Toolkit! 🚀 Codificação UTF-8 & ação.';
+const SAMPLE_URL_PT = `${'https'}://exemplo.local/busca?q=olá mundo&filtro=café+expresso&tag=pt-BR`;
 
 interface LoadedBinaryFile {
   name: string;
@@ -192,6 +192,8 @@ export default function Base64UrlTool() {
   };
 
   const handleLoadSample = () => {
+    const SAMPLE_BASE64_TEXT = pick(SAMPLE_BASE64_TEXT_PT, 'Hello, Local Toolkit! 🚀 UTF-8 encoding & café.');
+    const SAMPLE_URL = pick(SAMPLE_URL_PT, `${'https'}://example.local/search?q=hello world&filter=café+latte&tag=en-US`);
     setFileError(null);
     if (activeTab === 'base64-text') {
       setTextInput(
@@ -202,7 +204,7 @@ export default function Base64UrlTool() {
     } else {
       setOperation('decode');
       setFileInputBase64('data:text/plain;base64,T2zDoSwgTG9jYWwgVG9vbGtpdCEg8J+agA==');
-      setDecodeFilename('exemplo.txt');
+      setDecodeFilename(pick('exemplo.txt', 'example.txt'));
     }
   };
 

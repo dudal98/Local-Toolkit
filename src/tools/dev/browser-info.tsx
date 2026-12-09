@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { ActionButton, ChipGroup, Panel, TextField } from '../../components/ui';
 import { ValueRows } from '../../components/calc-ui';
 import { parseUserAgent } from '../../utils/user-agent';
+import { pick } from '../../i18n';
 
 type View = 'info' | 'ua' | 'keyboard';
 
@@ -40,13 +41,13 @@ function InfoView() {
     ['Tipo de aparelho', nav.userAgentData?.mobile ? 'Celular' : ua.device],
     ['Idiomas', navigator.languages?.join(', ') ?? navigator.language],
     ['Fuso horário', `${tz} (UTC${-new Date().getTimezoneOffset() >= 0 ? '+' : '−'}${Math.abs(new Date().getTimezoneOffset() / 60)})`],
-    ['Tela', `${screen.width} × ${screen.height} px (área útil ${screen.availWidth} × ${screen.availHeight})`],
+    ['Tela', `${screen.width} × ${screen.height} px (${pick('área útil', 'usable area')} ${screen.availWidth} × ${screen.availHeight})`],
     ['Janela', `${vp.w} × ${vp.h} px`],
-    ['Densidade de pixels', `${vp.dpr}× (${Math.round(screen.width * vp.dpr)} × ${Math.round(screen.height * vp.dpr)} pixels físicos)`],
+    ['Densidade de pixels', `${vp.dpr}× (${Math.round(screen.width * vp.dpr)} × ${Math.round(screen.height * vp.dpr)} ${pick('pixels físicos', 'physical pixels')})`],
     ['Profundidade de cor', `${screen.colorDepth} bits`],
     ['Núcleos de CPU (lógicos)', String(navigator.hardwareConcurrency ?? '—')],
-    ['Memória (aprox.)', nav.deviceMemory ? `${nav.deviceMemory} GB ou mais` : 'não informado'],
-    ['Toque', navigator.maxTouchPoints > 0 ? `sim (${navigator.maxTouchPoints} pontos)` : 'não'],
+    ['Memória (aprox.)', nav.deviceMemory ? `${nav.deviceMemory} ${pick('GB ou mais', 'GB or more')}` : 'não informado'],
+    ['Toque', navigator.maxTouchPoints > 0 ? pick(`sim (${navigator.maxTouchPoints} pontos)`, `yes (${navigator.maxTouchPoints} points)`) : 'não'],
     ['Tema escuro preferido', media('(prefers-color-scheme: dark)')],
     ['Reduzir animações', media('(prefers-reduced-motion: reduce)')],
     ['Cookies habilitados', navigator.cookieEnabled ? 'sim' : 'não'],

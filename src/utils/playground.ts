@@ -1,3 +1,5 @@
+import { pick } from '../i18n';
+
 /**
  * Documentos isolados para rodar código do usuário (editor web, console JavaScript e HTML → PDF).
  *
@@ -211,6 +213,36 @@ export const CONSOLE_EXAMPLES: ReadonlyArray<{ id: string; label: string; code: 
   { id: 'dates', label: 'Datas e Intl', code: "const agora = new Date();\nconsole.log(agora.toLocaleDateString('pt-BR', { dateStyle: 'full' }));\nconsole.log(new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(1234.5));" },
   { id: 'error', label: 'Erro proposital', code: "function dividir(a, b) {\n  if (b === 0) throw new Error('divisão por zero');\n  return a / b;\n}\nconsole.log(dividir(10, 2));\nconsole.log(dividir(1, 0));" },
 ];
+
+/** Textos dos exemplos em inglês (o código é o mesmo). */
+const PLAYGROUND_EN: Readonly<Record<string, Partial<PlaygroundTemplate>>> = {
+  hello: {
+    html: '<main>\n  <h1>Hello, world!</h1>\n  <p>Clicks: <strong id="n">0</strong></p>\n  <button id="btn">Click here</button>\n</main>',
+    js: "let n = 0;\ndocument.getElementById('btn').addEventListener('click', () => {\n  n++;\n  document.getElementById('n').textContent = n;\n  console.log('click', n);\n});",
+  },
+  flexbox: { html: '<div class="cards">\n  <article>One</article>\n  <article>Two</article>\n  <article>Three</article>\n</div>' },
+  form: {
+    html: '<form id="f">\n  <label>Email <input type="email" required id="email"></label>\n  <button>Send</button>\n  <p id="out"></p>\n</form>',
+    js: "document.getElementById('f').addEventListener('submit', (e) => {\n  e.preventDefault();\n  const email = document.getElementById('email').value;\n  document.getElementById('out').textContent = 'Received: ' + email;\n  console.info('Form validated', { email });\n});",
+  },
+};
+
+const CONSOLE_EN: Readonly<Record<string, string>> = {
+  basics: "const names = ['Ana', 'Bruno', 'Carla'];\nconsole.log(names.map((n) => n.toUpperCase()));\nconsole.log({ total: names.length, first: names[0] });",
+  async: "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nconsole.log('started');\nawait wait(500);\nconsole.log('half a second later');",
+  dates: "const now = new Date();\nconsole.log(now.toLocaleDateString('en-US', { dateStyle: 'full' }));\nconsole.log(new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(1234.5));",
+  error: "function divide(a, b) {\n  if (b === 0) throw new Error('division by zero');\n  return a / b;\n}\nconsole.log(divide(10, 2));\nconsole.log(divide(1, 0));",
+};
+
+/** Modelos do editor web no idioma escolhido. */
+export function playgroundTemplates(): readonly PlaygroundTemplate[] {
+  return pick(PLAYGROUND_TEMPLATES, PLAYGROUND_TEMPLATES.map((t) => ({ ...t, ...PLAYGROUND_EN[t.id] })));
+}
+
+/** Exemplos do console no idioma escolhido. */
+export function consoleExamples(): ReadonlyArray<{ id: string; label: string; code: string }> {
+  return pick(CONSOLE_EXAMPLES, CONSOLE_EXAMPLES.map((e) => ({ ...e, code: CONSOLE_EN[e.id] ?? e.code })));
+}
 
 // ============================================================================
 // HTML → PDF

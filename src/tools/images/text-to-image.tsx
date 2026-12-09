@@ -4,6 +4,7 @@ import { CheckboxField, ChipGroup, ColorField, DownloadButton, Panel, RangeField
 import { canvasToBlob } from '../../utils/canvas';
 import { downloadBlob } from '../../utils/file';
 import { renderTextImage, type Align, type TextImageOptions } from '../../utils/text-image';
+import { pick } from '../../i18n';
 
 const FONTS: ReadonlyArray<{ id: string; label: string }> = [
   { id: "'Space Grotesk', sans-serif", label: 'Space Grotesk' },
@@ -31,7 +32,7 @@ const FORMATS: ReadonlyArray<{ id: Format; label: string }> = [
 const EXT: Record<Format, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 
 export default function TextToImage() {
-  const [text, setText] = useState('Ferramentas que trabalham\nno seu navegador.');
+  const [text, setText] = useState(() => pick('Ferramentas que trabalham\nno seu navegador.', 'Tools that work\nin your browser.'));
   const [font, setFont] = useState(FONTS[0].id);
   const [size, setSize] = useState(56);
   const [bold, setBold] = useState(true);

@@ -3,6 +3,7 @@ import { ColorField, DownloadButton, FileButton, ErrorNote, Panel, RangeField, T
 import { canvasToBlob, createCanvas, get2d, loadImageToCanvas, type LoadedImage } from '../../utils/canvas';
 import { downloadBlob } from '../../utils/file';
 import { wrapTextLines } from '../../utils/image-edit';
+import { pick } from '../../i18n';
 
 const MEME_FONT = "Impact, 'Arial Black', 'Helvetica Neue', sans-serif";
 
@@ -61,8 +62,8 @@ function renderMeme(base: HTMLCanvasElement, o: MemeOptions): HTMLCanvasElement 
 export default function MemeGenerator() {
   const [image, setImage] = useState<LoadedImage | null>(null);
   const [o, setO] = useState<MemeOptions>({
-    top: 'quando o arquivo nunca sai do navegador',
-    bottom: 'privacidade de verdade',
+    top: pick('quando o arquivo nunca sai do navegador', 'when the file never leaves the browser'),
+    bottom: pick('privacidade de verdade', 'real privacy'),
     fontScale: 9,
     fill: '#ffffff',
     stroke: '#000000',

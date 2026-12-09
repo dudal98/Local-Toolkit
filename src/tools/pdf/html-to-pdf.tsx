@@ -5,6 +5,7 @@ import { CodeArea, SandboxFrame } from '../../components/sandbox';
 import { ActionButton, CheckboxField, ChipGroup, ErrorNote, Panel, RangeField, SelectField, TextField } from '../../components/ui';
 import { stripExtension } from '../../utils/file';
 import { PRINT_SIZES, buildPrintDoc, inlineAssets, type AssetFile, type PrintOptions } from '../../utils/playground';
+import { pick } from '../../i18n';
 
 type Source = 'paste' | 'files';
 
@@ -27,6 +28,12 @@ const SAMPLE = `<h1>Relatório mensal</h1>
   tr { break-inside: avoid; }
 </style>`;
 
+const SAMPLE_EN = SAMPLE.replace('Relatório mensal', 'Monthly report')
+  .replace('Este documento foi gerado a partir de HTML, direto no navegador.', 'This document was generated from HTML, right in the browser.')
+  .replace('<th>Valor</th>', '<th>Amount</th>')
+  .replace('Receitas</td><td>R$ 12.400,00', 'Revenue</td><td>$12,400.00')
+  .replace('Despesas</td><td>R$ 8.150,00', 'Expenses</td><td>$8,150.00');
+
 const readAs = (f: File, how: 'text' | 'dataUrl') =>
   new Promise<string>((resolve, reject) => {
     const r = new FileReader();
@@ -38,7 +45,7 @@ const readAs = (f: File, how: 'text' | 'dataUrl') =>
 
 export default function HtmlToPdf() {
   const [source, setSource] = useState<Source>('paste');
-  const [code, setCode] = useState(SAMPLE);
+  const [code, setCode] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [fileHtml, setFileHtml] = useState<{ name: string; html: string; assets: AssetFile[] } | null>(null);
   const [o, setO] = useState<PrintOptions>({ size: 'A4', landscape: false, marginMm: 15, background: true, runScripts: false, title: 'documento' });
   const [error, setError] = useState<string | null>(null);

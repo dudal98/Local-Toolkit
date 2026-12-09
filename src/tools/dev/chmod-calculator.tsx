@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActionButton, CheckboxField, ErrorNote, Panel, TextField } from '../../components/ui';
 import { ValueRows } from '../../components/calc-ui';
 import { applySymbolicMode, chmodToAssignment, chmodToOctal, chmodToSymbolic, parseChmod, type ChmodState } from '../../utils/unix';
+import { t } from '../../i18n';
 
 const WHO = ['Dono (u)', 'Grupo (g)', 'Outros (o)'];
 const BITS = ['Leitura (r)', 'Escrita (w)', 'Execução (x)'];
@@ -77,7 +78,7 @@ export default function ChmodCalculator() {
                   <td className="py-2 pr-4 text-xs font-medium text-slate-700 dark:text-slate-300">{w}</td>
                   {BITS.map((b, j) => (
                     <td key={b} className="py-2 pr-4">
-                      <input type="checkbox" aria-label={`${w}: ${b}`} checked={state.perms[i][j]} onChange={(e) => toggle(i, j, e.target.checked)} className="h-4 w-4 accent-ink dark:accent-lime" />
+                      <input type="checkbox" aria-label={`${t(w)}: ${t(b)}`} checked={state.perms[i][j]} onChange={(e) => toggle(i, j, e.target.checked)} className="h-4 w-4 accent-ink dark:accent-lime" />
                     </td>
                   ))}
                   <td className="py-2 font-mono">{octal.slice(-3)[i]}</td>

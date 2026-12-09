@@ -59,7 +59,8 @@ export function createTranslator(dict: Dict): (text: string) => string | null {
     if (!key || !/\p{L}/u.test(key)) return null;
     let hit = cache.get(key);
     if (hit === undefined) {
-      hit = dict[key] ?? null;
+      // Textos com quebra de linha (dicas de campo) são procurados também como estão.
+      hit = dict[key] ?? dict[text.trim()] ?? null;
       if (hit === null) {
         for (const p of patterns) {
           const m = p.re.exec(key);
@@ -134,8 +135,14 @@ export function startDomTranslation(dict: Dict, root: Node = document.body): () 
     }
     attrs(el);
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-      acceptNode: (n) =>
-        n.nodeType === Node.ELEMENT_NODE && (n as Element).matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+      acceptNode: (n) => {
+        if (n.nodeType === Node.ELEMENT_NODE && (n as Element).matches(SKIP)) {
+          // O conteúdo fica como está, mas placeholder e rótulos acessíveis do campo são traduzidos.
+          attrs(n as Element);
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
     });
     let n: Node | null = w.nextNode();
     while (n) {

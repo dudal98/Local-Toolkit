@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { CheckboxField, ChipGroup, CopyButton, ErrorNote, NumberField, Panel, SelectField, TextField, downloadTextFile, ActionButton } from '../../components/ui';
 import { formatHashtags, measure, splitThread, suggestHashtags, THREAD_PLATFORMS, type HashtagCase, type HashtagOptions, type NumberingStyle } from '../../utils/social-text';
-import { locale } from '../../i18n';
+import { locale, pick, tx } from '../../i18n';
 
 type View = 'thread' | 'hashtags';
 
 const SAMPLE =
   'Passei o ano testando ferramentas que rodam 100% no navegador, sem enviar nada para servidor nenhum. Aprendi algumas coisas.\n\nPrimeiro: quase tudo dá para fazer localmente. Comprimir imagem, juntar PDF, converter vídeo, gerar QR Code. O navegador moderno é um computador inteiro.\n\nSegundo: privacidade vira padrão, não opção. Se o arquivo nunca sai da máquina, não existe vazamento, termo de uso ou "lemos seus dados para melhorar o serviço".\n\nTerceiro: funciona offline. No avião, no metrô, na roça. Isso muda a forma como você confia na ferramenta.';
 
+const SAMPLE_EN =
+  'I spent the year testing tools that run 100% in the browser, without sending anything to any server. I learned a few things.\n\nFirst: almost everything can be done locally. Compressing images, merging PDFs, converting video, making QR Codes. A modern browser is a whole computer.\n\nSecond: privacy becomes the default, not an option. If the file never leaves your machine, there is no leak, no terms of use and no "we read your data to improve the service".\n\nThird: it works offline. On a plane, on the subway, in the countryside. That changes how much you trust the tool.';
+
 function ThreadView() {
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [platform, setPlatform] = useState('x');
   const [custom, setCustom] = useState(280);
   const [numbering, setNumbering] = useState<NumberingStyle>('slash');
@@ -30,7 +33,7 @@ function ThreadView() {
       <Panel title="Texto">
         <TextField label={`Texto completo · ${measure(text, weighted).toLocaleString(locale())} caracteres`} value={text} onChange={setText} multiline rows={9} />
         <div className="mt-3 grid gap-3 sm:grid-cols-4">
-          <SelectField label="Rede" value={platform} onChange={setPlatform} options={[...THREAD_PLATFORMS.map((x) => ({ id: x.id, label: `${x.label} (${x.limit})` })), { id: 'custom', label: 'Limite personalizado' }]} />
+          <SelectField label="Rede" value={platform} onChange={setPlatform} options={[...THREAD_PLATFORMS.map((x) => ({ id: x.id, label: `${tx(x.label)} (${x.limit})` })), { id: 'custom', label: 'Limite personalizado' }]} />
           {platform === 'custom' && <NumberField label="Limite de caracteres" value={custom} min={20} onChange={setCustom} />}
           <SelectField<NumberingStyle>
             label="Numeração"
@@ -82,7 +85,7 @@ function ThreadView() {
 }
 
 function HashtagView() {
-  const [input, setInput] = useState('marketing digital\nempreendedorismo\nPequenas empresas\nSão Paulo\nmarketing digital');
+  const [input, setInput] = useState(() => pick('marketing digital\nempreendedorismo\nPequenas empresas\nSão Paulo\nmarketing digital', 'digital marketing\nentrepreneurship\nSmall businesses\nNew York\ndigital marketing'));
   const [o, setO] = useState<HashtagOptions>({ style: 'pascal', removeAccents: true, dedupe: true, max: 30, separator: 'space' });
   const [source, setSource] = useState('');
   const set = <K extends keyof HashtagOptions>(k: K, v: HashtagOptions[K]) => setO((p) => ({ ...p, [k]: v }));

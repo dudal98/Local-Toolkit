@@ -25,6 +25,7 @@ import { downloadBlob } from '../../utils/file';
 import { ChipGroup } from '../../components/ui';
 import BarcodeView from './barcode-view';
 import QrPresetForms from './qr-presets';
+import { pick } from '../../i18n';
 
 const ECL_LABELS: Record<QrErrorCorrectionLevel, string> = {
   L: 'L (7%)',
@@ -46,7 +47,7 @@ function dataUrlToBlob(dataUrl: string): Blob {
 }
 
 function QrView() {
-  const [text, setText] = useState('https://exemplo.com.br');
+  const [text, setText] = useState(() => pick('https://exemplo.com.br', 'https://example.com'));
   const [ecl, setEcl] = useState<QrErrorCorrectionLevel>(DEFAULT_QR_OPTIONS.errorCorrectionLevel);
   const [size, setSize] = useState<number>(DEFAULT_QR_OPTIONS.width);
   const [margin, setMargin] = useState<number>(DEFAULT_QR_OPTIONS.margin);
@@ -220,7 +221,7 @@ function QrView() {
             <span className="text-xs text-slate-500 dark:text-slate-400">Exemplos:</span>
             <button
               type="button"
-              onClick={() => setText('https://exemplo.com.br')}
+              onClick={() => setText(pick('https://exemplo.com.br', 'https://example.com'))}
               className="rounded-md border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               URL exemplo

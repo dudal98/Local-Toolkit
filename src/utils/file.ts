@@ -1,4 +1,5 @@
 import JSZip from 'jszip';
+import { tx } from '../i18n';
 
 /** Formata bytes em unidade legível (B, KB, MB, GB). */
 export function formatBytes(bytes: number): string {
@@ -14,7 +15,8 @@ export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = filename;
+  // Nomes fixos (ex.: imagens-comprimidas.zip) saem no idioma escolhido.
+  anchor.download = tx(filename);
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();

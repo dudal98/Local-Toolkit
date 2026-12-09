@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, CodeBlock, NumberField, Panel, SelectField, TextField } from '../../components/ui';
 import { buildInClause, formatSql, minifySql } from '../../utils/data-studio';
+import { pick } from '../../i18n';
 
 type Mode = 'format' | 'minify' | 'in';
 
@@ -9,15 +10,18 @@ const SAMPLE_SQL =
 
 const SAMPLE_LIST = "Ana\nO'Reilly\nBob\nAna";
 
+const SAMPLE_SQL_EN =
+  "select u.id, u.name, count(o.id) as total from users u left join orders o on o.user_id = u.id where u.active = 1 and u.city in ('New York', 'Boston') group by u.id, u.name having count(o.id) > 2 order by total desc limit 10;";
+
 export default function SqlFormatter() {
   const [mode, setMode] = useState<Mode>('format');
-  const [sql, setSql] = useState(SAMPLE_SQL);
+  const [sql, setSql] = useState(() => pick(SAMPLE_SQL, SAMPLE_SQL_EN));
   const [uppercase, setUppercase] = useState(true);
   const [indent, setIndent] = useState<'2' | '4'>('2');
   const [list, setList] = useState(SAMPLE_LIST);
   const [quote, setQuote] = useState<'auto' | 'single' | 'none'>('auto');
   const [dedupe, setDedupe] = useState(true);
-  const [column, setColumn] = useState('nome');
+  const [column, setColumn] = useState(() => pick('nome', 'name'));
   const [chunk, setChunk] = useState(1000);
 
   const output = useMemo(() => {

@@ -1,3 +1,5 @@
+import { getLang } from '../i18n';
+
 // Cron (5 campos) e permissões chmod, em TypeScript puro.
 
 // ---------------------------------------------------------------------------
@@ -128,8 +130,64 @@ function describeField(field: string, spec: FieldSpec, fmt: (n: number) => strin
   return joinPt(parts);
 }
 
-/** Descrição em português de uma expressão cron. */
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const DOW_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+function joinEn(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+}
+
+/** Igual a describeField, em inglês. */
+function describeFieldEn(field: string, spec: FieldSpec, fmt: (n: number) => string, unitPlural: string): string | null {
+  if (field === '*' || field === '?') return null;
+  const step = /^\*\/(\d+)$/.exec(field);
+  if (step) return `every ${step[1]} ${unitPlural}`;
+  const parts = field.split(',').map((p) => {
+    const [range, st] = p.split('/');
+    if (range.includes('-')) {
+      const [a, b] = range.split('-').map((x) => parseValue(x, spec));
+      return `${st ? `every ${st} ${unitPlural} ` : ''}from ${fmt(a)} through ${fmt(b)}`;
+    }
+    if (range === '*') return `every ${st} ${unitPlural}`;
+    const v = parseValue(range, spec);
+    return st ? `every ${st} ${unitPlural} starting at ${fmt(v)}` : fmt(v);
+  });
+  return joinEn(parts);
+}
+
+/** Descrição em inglês de uma expressão cron. */
+function describeCronEn(expression: string): string {
+  const s = parseCron(expression);
+  const [mF, hF, dF, moF, wF] = s.fields;
+  let time: string;
+  const simpleMinute = /^\d+$/.test(mF);
+  const hourList = /^\d+(,\d+)*$/.test(hF);
+  if (simpleMinute && hourList) {
+    time = `At ${joinEn(s.hours.map((h) => `${pad2(h)}:${pad2(s.minutes[0])}`))}`;
+  } else {
+    const min = mF === '*' ? 'Every minute' : /^\*\/\d+$/.test(mF) ? `E${describeFieldEn(mF, FIELDS[0], String, 'minutes')!.slice(1)}` : `At minute${s.minutes.length > 1 ? 's' : ''} ${describeFieldEn(mF, FIELDS[0], String, 'minutes')}`;
+    const hr = hF === '*' ? (simpleMinute ? ' past every hour' : '') : /^\*\/\d+$/.test(hF) ? `, ${describeFieldEn(hF, FIELDS[1], String, 'hours')}` : `, ${hF.includes('-') && !hF.includes(',') ? `from ${pad2(s.hours[0])}:00 to ${pad2(s.hours.at(-1)!)}:59` : `during hours ${describeFieldEn(hF, FIELDS[1], String, 'hours')}`}`;
+    time = min + hr;
+  }
+  const dayText = describeFieldEn(dF, FIELDS[2], String, 'days');
+  const dowText = /^[^-/*]+(,[^-/*]+)*$/.test(wF)
+    ? `on ${joinEn([...new Set(wF.split(',').map((x) => parseValue(x, FIELDS[4]) % 7))].map((n) => `${DOW_EN[n]}s`))}`
+    : describeFieldEn(wF, FIELDS[4], (n) => DOW_EN[n % 7], 'days');
+  const monthText = describeFieldEn(moF, FIELDS[3], (n) => MONTHS_EN[n - 1], 'months');
+  const when: string[] = [];
+  const dayPart = dayText ? (/^every/.test(dayText) ? dayText : `on day ${dayText}`) : null;
+  const dowPart = dowText ? (/^every/.test(dowText) ? `${dowText} of the week` : wF === '1-5' ? 'Monday through Friday' : /^on /.test(dowText) ? dowText : `on ${dowText}`) : null;
+  if (dayPart && dowPart) when.push(`${dayPart} or ${dowPart}`);
+  else if (dayPart) when.push(dayPart);
+  else if (dowPart) when.push(dowPart);
+  if (monthText) when.push(/^every/.test(monthText) ? monthText : `in ${monthText}`);
+  return `${time}${when.length ? `, ${when.join(', ')}` : ''}.`;
+}
+
+/** Descrição de uma expressão cron no idioma escolhido. */
 export function describeCron(expression: string): string {
+  if (getLang() === 'en') return describeCronEn(expression);
   const s = parseCron(expression);
   const [mF, hF, dF, moF, wF] = s.fields;
   let time: string;

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, CodeBlock, Panel, TextField, TextFileButton } from '../../components/ui';
 import { compareEnvs, envToDockerArgs, envToJson, parseEnv, toEnvExample } from '../../utils/env-tools';
+import { pick } from '../../i18n';
 
 type Tab = 'inspect' | 'compare' | 'export';
 
@@ -17,9 +18,16 @@ DATABASE_URL=
 JWT_SECRET=
 REDIS_URL=`;
 
+const SAMPLE_ENV_EN = `# Local settings
+PORT=3000
+NODE_ENV=development
+DATABASE_URL=postgres://user:password123@localhost:5432/app
+JWT_SECRET=super-local-secret
+EMPTY_VAR=`;
+
 export default function EnvInspector() {
   const [tab, setTab] = useState<Tab>('inspect');
-  const [envText, setEnvText] = useState(SAMPLE_ENV);
+  const [envText, setEnvText] = useState(() => pick(SAMPLE_ENV, SAMPLE_ENV_EN));
   const [exampleText, setExampleText] = useState(SAMPLE_EXAMPLE);
   const [maskAll, setMaskAll] = useState(false);
 

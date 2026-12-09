@@ -18,6 +18,7 @@ import {
   type TocOptions,
 } from '../../utils/markdown-tools';
 import { peekPendingNames } from '../../utils/drop-router';
+import { pick } from '../../i18n';
 
 type Mode = 'html' | 'toc' | 'links' | 'format';
 
@@ -52,10 +53,41 @@ const SAMPLE_HTML = `<h1>Relatório</h1>
 </ul>
 <pre><code class="language-js">console.log("olá");</code></pre>`;
 
+const SAMPLE_MD_EN = `# My project
+
+A [100% local](#privacy) tool made with care.
+
+## Installation
+Download the package and see the [full guide](docs/guide.md).
+
+### On Windows
+![Screenshot](img/windows.png)
+
+## Usage
+* open the file
+* click __Convert__
+
+## FAQ
+See the [help section](#help).
+
+| Feature | Status |
+|:-|:-:|
+| Offline | yes |
+| No trackers | yes |
+`;
+
+const SAMPLE_HTML_EN = `<h1>Report</h1>
+<p>This text came from a <strong>web page</strong> or an <em>email</em>.</p>
+<ul>
+  <li>Item with a <a href="/docs">link</a></li>
+  <li>Another item</li>
+</ul>
+<pre><code class="language-js">console.log("hello");</code></pre>`;
+
 const TARGET_LABEL: Record<LinkTarget, string> = { externo: 'Externo', âncora: 'Âncora', relativo: 'Relativo', 'e-mail': 'E-mail', outro: 'Outro' };
 
 function HtmlMode() {
-  const [html, setHtml] = useState(SAMPLE_HTML);
+  const [html, setHtml] = useState(() => pick(SAMPLE_HTML, SAMPLE_HTML_EN));
   const [o, setO] = useState<HtmlToMdOptions>(DEFAULT_HTML_TO_MD);
   const [md, setMd] = useState('');
 
@@ -228,7 +260,7 @@ function FormatMode({ md, setMd }: { md: string; setMd: (v: string) => void }) {
 export default function MarkdownTools() {
   // HTML vindo de "Solte qualquer coisa" abre direto na aba de conversão.
   const [mode, setMode] = useState<Mode>(() => (peekPendingNames().some((n) => /\.html?$/i.test(n)) ? 'html' : 'toc'));
-  const [md, setMd] = useState(SAMPLE_MD);
+  const [md, setMd] = useState(() => pick(SAMPLE_MD, SAMPLE_MD_EN));
   return (
     <div className="space-y-4">
       <ChipGroup

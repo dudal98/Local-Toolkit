@@ -5,6 +5,7 @@ import { ActionButton, CheckboxField, NumberField, Panel, SelectField } from '..
 import { downloadBlob, formatBytes, stripExtension } from '../../utils/file';
 import { MEDIA_TARGETS, buildConvertArgs, type MediaTargetFormat } from '../../utils/media';
 import { bytesToBlob, runFfmpegJob } from '../../utils/media-browser';
+import { t as tr } from '../../i18n';
 
 interface Job {
   id: string;
@@ -80,7 +81,7 @@ export default function MediaConverter() {
               setTarget(v);
               setJobs((prev) => prev.map((j) => ({ ...j, status: 'pending', output: undefined, progress: 0 })));
             }}
-            options={MEDIA_TARGETS.map((t) => ({ id: t.id, label: `${t.label} · ${t.kind === 'audio' ? 'áudio' : 'vídeo'}` }))}
+            options={MEDIA_TARGETS.map((t) => ({ id: t.id, label: `${t.label} · ${t.kind === 'audio' ? tr('áudio') : tr('vídeo')}` }))}
           />
           {lossy && <NumberField label="Bitrate (kbps)" value={bitrate} min={32} max={320} step={32} onChange={setBitrate} />}
           {meta.kind === 'audio' && (

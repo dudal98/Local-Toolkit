@@ -21,6 +21,7 @@ import {
   type CodePointFormat,
   type HtmlEncodeMode,
 } from '../../utils/encoders';
+import { pick } from '../../i18n';
 
 type Mode = 'html' | 'bytes' | 'base32' | 'rot' | 'morse' | 'codepoints' | 'numbase';
 type Direction = 'encode' | 'decode';
@@ -44,7 +45,7 @@ const textareaClass =
 export default function Encoders() {
   const [mode, setMode] = useState<Mode>('html');
   const [direction, setDirection] = useState<Direction>('encode');
-  const [input, setInput] = useState(SAMPLE);
+  const [input, setInput] = useState(() => pick(SAMPLE, 'Hello, world! <b>Café</b> & crème ☕'));
   const [htmlMode, setHtmlMode] = useState<HtmlEncodeMode>('named');
   const [radix, setRadix] = useState<ByteRadix>(16);
   const [separator, setSeparator] = useState(' ');

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { DropZone } from '../../components/DropZone';
 import { CheckboxField, CodeBlock, CopyButton, DownloadButton, Panel, TextField, downloadTextFile } from '../../components/ui';
 import { cleanEmailList } from '../../utils/email-list';
+import { pick } from '../../i18n';
 
 const SAMPLE = `Ana.Silva@gmial.com
 contato@empresa.com.br
@@ -11,10 +12,18 @@ joao@outlok.com
 invalido@
 suporte@empresa.com.br`;
 
+const SAMPLE_EN = `Ana.Silva@gmial.com
+contact@company.com
+12345678900@nomail.com
+ana.silva@gmail.com
+joao@outlok.com
+invalid@
+support@company.com`;
+
 export default function EmailListCleaner() {
-  const [raw, setRaw] = useState(SAMPLE);
+  const [raw, setRaw] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [fixTypos, setFixTypos] = useState(true);
-  const [excludeText, setExcludeText] = useState('@cpf.com');
+  const [excludeText, setExcludeText] = useState(() => pick('@cpf.com', '@nomail.com'));
   const [excludeNumericLocal, setExcludeNumericLocal] = useState(false);
 
   const report = useMemo(

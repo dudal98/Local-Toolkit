@@ -13,11 +13,12 @@ import {
   type NeuShape,
   type TextShadowLayer,
 } from '../../utils/design-calc';
+import { pick } from '../../i18n';
 
 type Tab = 'text' | 'neu' | 'brutal';
 
 function TextShadowTab() {
-  const [text, setText] = useState('Sombra de texto');
+  const [text, setText] = useState(() => pick('Sombra de texto', 'Text shadow'));
   const [layers, setLayers] = useState<TextShadowLayer[]>(TEXT_SHADOW_PRESETS[0].layers);
   const [color, setColor] = useState('#1e293b');
   const [bg, setBg] = useState('#f1f5f9');
@@ -115,7 +116,7 @@ function NeumorphismTab() {
 
 function BrutalTab() {
   const [o, setO] = useState<BrutalOptions>({ background: '#fde047', border: '#000000', borderWidth: 3, shadowX: 6, shadowY: 6, shadowColor: '#000000', radius: 8 });
-  const [label, setLabel] = useState('Clique aqui');
+  const [label, setLabel] = useState(() => pick('Clique aqui', 'Click here'));
   const [pressed, setPressed] = useState(false);
   const set = <K extends keyof BrutalOptions>(k: K, v: BrutalOptions[K]) => setO((p) => ({ ...p, [k]: v }));
   const css = buildBrutalCss(o);

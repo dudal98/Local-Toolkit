@@ -14,6 +14,7 @@ import {
   type SqlInsertOptions,
   type TsOptions,
 } from '../../utils/data-extra';
+import { pick } from '../../i18n';
 
 type Mode = 'format' | 'schema' | 'diff' | 'query' | 'flatten' | 'escape' | 'typescript' | 'sql';
 
@@ -37,6 +38,28 @@ const SAMPLE_B = `{
     { "id": 1, "email": "ana@exemplo.com.br", "admin": false }
   ],
   "versao": 2
+}`;
+
+const SAMPLE_EN = `{
+  "id": 1,
+  "name": "Local Toolkit",
+  "active": true,
+  "createdAt": "2026-01-15T10:30:00Z",
+  "tags": ["offline", "privacy"],
+  "users": [
+    { "id": 1, "email": "ana@example.com", "admin": true },
+    { "id": 2, "email": "bruno@example.com" }
+  ]
+}`;
+
+const SAMPLE_B_EN = `{
+  "id": 1,
+  "name": "Local Toolkit Pro",
+  "tags": ["offline"],
+  "users": [
+    { "id": 1, "email": "ana@example.com", "admin": false }
+  ],
+  "version": 2
 }`;
 
 function parse(text: string, label: string): { value: unknown; error: string | null } {
@@ -71,11 +94,11 @@ const OUTPUT_META: Record<Mode, { label: string; file: string; mime: string }> =
 
 export default function JsonStudio() {
   const [mode, setMode] = useState<Mode>('format');
-  const [text, setText] = useState(SAMPLE);
-  const [other, setOther] = useState(SAMPLE_B);
+  const [text, setText] = useState(() => pick(SAMPLE, SAMPLE_EN));
+  const [other, setOther] = useState(() => pick(SAMPLE_B, SAMPLE_B_EN));
   const [indent, setIndent] = useState<'2' | '4' | 'tab' | 'min'>('2');
   const [sortKeys, setSortKeys] = useState(false);
-  const [path, setPath] = useState('$.usuarios[*].email');
+  const [path, setPath] = useState(() => pick('$.usuarios[*].email', '$.users[*].email'));
   const [flatDir, setFlatDir] = useState<'flatten' | 'unflatten'>('flatten');
   const [flatSep, setFlatSep] = useState('.');
   const [bracket, setBracket] = useState(false);

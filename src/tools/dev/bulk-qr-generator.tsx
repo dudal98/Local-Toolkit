@@ -5,6 +5,7 @@ import { ActionButton, ChipGroup, ColorField, DownloadButton, ErrorNote, NumberF
 import { createCanvas, get2d, loadImageToCanvas, type LoadedImage } from '../../utils/canvas';
 import { parseCsvTable } from '../../utils/csv-ops';
 import { downloadAsZip, downloadBlob } from '../../utils/file';
+import { pick } from '../../i18n';
 
 interface BulkItem {
   filename: string;
@@ -83,8 +84,12 @@ const SAMPLE = `site,https://dudal98.github.io/Local-Toolkit/
 contato,mailto:contato@exemplo.com
 wifi,WIFI:T:WPA;S:MinhaRede;P:12345678;;`;
 
+const SAMPLE_EN = `site,https://dudal98.github.io/Local-Toolkit/
+contact,mailto:contact@example.com
+wifi,WIFI:T:WPA;S:MyNetwork;P:12345678;;`;
+
 export default function BulkQrGenerator() {
-  const [raw, setRaw] = useState(SAMPLE);
+  const [raw, setRaw] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [format, setFormat] = useState<'png' | 'svg'>('png');
   const [size, setSize] = useState(400);
   const [margin, setMargin] = useState(2);

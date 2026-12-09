@@ -5,6 +5,7 @@ import { diffLines, diffWords, type Change } from 'diff';
 import { ArrowLeftRight } from 'lucide-react';
 import { ActionButton, ChipGroup, CodeBlock, DownloadButton, MARKDOWN_PROSE, Panel, TextFileButton, downloadTextFile } from '../../components/ui';
 import { formatUnifiedPatch } from '../../utils/data';
+import { pick } from '../../i18n';
 
 type View = 'rendered' | 'source' | 'side' | 'patch';
 
@@ -28,6 +29,27 @@ O app funciona **100% offline** no navegador, sem servidores.
 - WebAssembly habilitado
 
 Veja a [documentação](#docs) para detalhes.`;
+
+const OLD_EN = `# Installation guide
+
+The app works **offline** in the browser.
+
+## Requirements
+- Modern browser
+- 200 MB free
+
+See the [documentation](#docs) for details.`;
+
+const NEW_EN = `# Installation guide
+
+The app works **100% offline** in the browser, with no servers.
+
+## Requirements
+- Modern browser (Chrome, Firefox, Edge or Safari)
+- 300 MB free
+- WebAssembly enabled
+
+See the [documentation](#docs) for details.`;
 
 /** Início estrutural de uma linha: título, citação, marcador de lista e caixa de tarefa ([ ] / [x]). */
 const LINE_PREFIX = /^(\s*(?:#{1,6}\s|>\s|(?:[-*+]|\d+\.)\s+(?:\[[ xX]\]\s+)?)?)/;
@@ -96,8 +118,8 @@ function lineCount(changes: Change[], kind: 'added' | 'removed'): number {
 }
 
 export default function MarkdownDiff() {
-  const [oldMd, setOldMd] = useState(OLD);
-  const [newMd, setNewMd] = useState(NEW);
+  const [oldMd, setOldMd] = useState(() => pick(OLD, OLD_EN));
+  const [newMd, setNewMd] = useState(() => pick(NEW, NEW_EN));
   const [view, setView] = useState<View>('rendered');
   const [html, setHtml] = useState({ redline: '', left: '', right: '' });
 

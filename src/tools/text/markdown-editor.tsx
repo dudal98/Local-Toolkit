@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import { Bold, Code, Heading2, Italic, Link2, List, ListOrdered, Quote, Table } from 'lucide-react';
 import { ChipGroup, CopyButton, DownloadButton, MARKDOWN_PROSE, Panel, TextFileButton, downloadTextFile } from '../../components/ui';
 import { computeTextStats, formatMinutes } from '../../utils/text-tools';
+import { pick } from '../../i18n';
 
 type Layout = 'split' | 'editor' | 'preview';
 
@@ -27,6 +28,28 @@ const SAMPLE = `# Notas da reunião
 |------|-------------|-------|
 | Roteiro | Ana | 20/01 |
 | Demo | Bruno | 25/01 |
+`;
+
+const SAMPLE_EN = `# Meeting notes
+
+**Date:** 01/15/2026 · _Product team_
+
+## Decisions
+- Ship version 2.0 in **March**
+- Keep everything \`offline\` and tracker-free
+- [x] Review copy
+- [ ] Update screenshots
+
+## Next steps
+1. Ana: review the script
+2. Bruno: prepare the demo
+
+> The preview HTML goes through DOMPurify: \`<script>\` and \`onerror\` are removed.
+
+| Item | Owner | Due |
+|------|-------|-----|
+| Script | Ana | 01/20 |
+| Demo | Bruno | 01/25 |
 `;
 
 const STORAGE_KEY = 'local-toolkit:markdown-editor';
@@ -60,7 +83,7 @@ ${body}
 }
 
 export default function MarkdownEditor() {
-  const [md, setMd] = useState(SAMPLE);
+  const [md, setMd] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [layout, setLayout] = useState<Layout>('split');
   const [safeHtml, setSafeHtml] = useState('');
   const [restored, setRestored] = useState(false);
@@ -70,7 +93,8 @@ export default function MarkdownEditor() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) setMd(saved);
+      // O exemplo sem alterações segue o idioma escolhido.
+      if (saved && saved !== SAMPLE && saved !== SAMPLE_EN) setMd(saved);
     } catch {
       // localStorage indisponível (modo privado): seguir com o exemplo.
     }

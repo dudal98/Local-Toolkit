@@ -1,14 +1,18 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup, CodeBlock, DownloadButton, ErrorNote, Panel, SelectField, TextFileButton, downloadTextFile } from '../../components/ui';
 import { formatXml, minifyXml, validateXml } from '../../utils/data-studio';
+import { pick } from '../../i18n';
 
 type Mode = 'format' | 'minify';
 
 const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
 <catalogo><!-- produtos --><produto id="1" ativo="true"><nome>Caderno</nome><preco moeda="BRL">19.90</preco></produto><produto id="2"><nome>Caneta</nome><preco moeda="BRL">3.50</preco><tags/></produto></catalogo>`;
 
+const SAMPLE_EN = `<?xml version="1.0" encoding="UTF-8"?>
+<catalog><!-- products --><product id="1" active="true"><name>Notebook</name><price currency="USD">19.90</price></product><product id="2"><name>Pen</name><price currency="USD">3.50</price><tags/></product></catalog>`;
+
 export default function XmlFormatter() {
-  const [input, setInput] = useState(SAMPLE);
+  const [input, setInput] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [mode, setMode] = useState<Mode>('format');
   const [indent, setIndent] = useState<'2' | '4'>('2');
 

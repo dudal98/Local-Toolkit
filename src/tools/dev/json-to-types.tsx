@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup, CodeBlock, ErrorNote, Panel, TextField } from '../../components/ui';
 import { generateTypesFromJson, type TargetLang } from '../../utils/json-types';
+import { pick } from '../../i18n';
 
 const SAMPLE_JSON = JSON.stringify(
   {
@@ -18,6 +19,22 @@ const SAMPLE_JSON = JSON.stringify(
   2,
 );
 
+const SAMPLE_JSON_EN = JSON.stringify(
+  {
+    id: 1,
+    name: 'Maria Silva',
+    active: true,
+    balance: 1540.5,
+    tags: ['vip', 'monthly'],
+    address: {
+      city: 'New York',
+      state: 'NY',
+    },
+  },
+  null,
+  2,
+);
+
 const LANGS: ReadonlyArray<{ id: TargetLang; label: string }> = [
   { id: 'ts', label: 'TypeScript' },
   { id: 'zod', label: 'Zod' },
@@ -27,8 +44,8 @@ const LANGS: ReadonlyArray<{ id: TargetLang; label: string }> = [
 ];
 
 export default function JsonToTypes() {
-  const [json, setJson] = useState(SAMPLE_JSON);
-  const [rootName, setRootName] = useState('Usuario');
+  const [json, setJson] = useState(() => pick(SAMPLE_JSON, SAMPLE_JSON_EN));
+  const [rootName, setRootName] = useState(() => pick('Usuario', 'User'));
   const [lang, setLang] = useState<TargetLang>('ts');
 
   const result = useMemo(() => {

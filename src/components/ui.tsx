@@ -337,7 +337,7 @@ export function downloadTextFile(text: string, filename: string, mime = 'text/pl
   const url = URL.createObjectURL(new Blob([text], { type: `${mime};charset=utf-8` }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = filename;
+  a.download = tx(filename);
   document.body.appendChild(a);
   a.click();
   a.remove();

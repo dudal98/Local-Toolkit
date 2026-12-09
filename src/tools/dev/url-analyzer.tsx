@@ -4,6 +4,7 @@ import { ActionButton, ChipGroup, CopyButton, ErrorNote, Panel, TextField } from
 import { ValueRows } from '../../components/calc-ui';
 import { GithubResult } from './dev-extra-panels';
 import { analyzeAddress, buildUtmLink, EMPTY_UTM, replaceQuery, stripTracking, type UtmFields } from '../../utils/web-dev';
+import { pick } from '../../i18n';
 
 type View = 'analyze' | 'utm' | 'clean' | 'github';
 
@@ -137,7 +138,7 @@ function CleanView({ address }: { address: string }) {
 
 export default function UrlAnalyzer() {
   const [view, setView] = useState<View>('analyze');
-  const [address, setAddress] = useState(SAMPLE);
+  const [address, setAddress] = useState(() => pick(SAMPLE, 'https://shop.example.com:8443/products/caf%C3%A9?color=blue&size=L&utm_source=instagram#reviews'));
   return (
     <div className="space-y-4">
       <ChipGroup

@@ -20,6 +20,7 @@ import {
   evaluatePlatformLimits,
   extractHashtagsAndMentions,
 } from '../../utils/social';
+import { pick } from '../../i18n';
 
 type SocialTab = 'resize' | 'limits' | 'utm';
 
@@ -43,13 +44,19 @@ export default function SocialMediaKit() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   // Tab 2: Character Limits
-  const [postText, setPostText] = useState(
-    'Lançamento local 100% offline! Confira em https://exemplo.com.br/ferramentas #produtividade @localtoolkit 🚀',
+  const [postText, setPostText] = useState(() =>
+    pick(
+      'Lançamento local 100% offline! Confira em https://exemplo.com.br/ferramentas #produtividade @localtoolkit 🚀',
+      'Local launch, 100% offline! Check it out at https://example.com/tools #productivity @localtoolkit 🚀',
+    ),
   );
 
   // Tab 3: URL & UTM Cleaner
-  const [urlsRaw, setUrlsRaw] = useState(
-    'https://loja.local/produto?id=42&utm_source=newsletter&utm_medium=email&fbclid=xyz123#avaliacoes\nhttps://exemplo.com.br/artigo?gclid=abc&si=987&pagina=2',
+  const [urlsRaw, setUrlsRaw] = useState(() =>
+    pick(
+      'https://loja.local/produto?id=42&utm_source=newsletter&utm_medium=email&fbclid=xyz123#avaliacoes\nhttps://exemplo.com.br/artigo?gclid=abc&si=987&pagina=2',
+      'https://shop.local/product?id=42&utm_source=newsletter&utm_medium=email&fbclid=xyz123#reviews\nhttps://example.com/article?gclid=abc&si=987&page=2',
+    ),
   );
   const [keepParamsRaw, setKeepParamsRaw] = useState('');
   const [customStripRaw, setCustomStripRaw] = useState('');

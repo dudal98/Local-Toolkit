@@ -193,7 +193,7 @@ export default {
   "Lista de entrada e filtros de remoção": "Input list and removal filters",
   "Cole e-mails separados por linha, vírgula ou ponto e vírgula": "Paste emails separated by line, comma or semicolon",
   "Remover domínios ou trechos (separados por vírgula ou espaço)": "Remove domains or fragments (separated by comma or space)",
-  "Ex.: @cpf.com, @teste.com, noreply@, sememail": "E.g.: @cpf.com, @teste.com, noreply@, noemail",
+  "Ex.: @cpf.com, @teste.com, noreply@, sememail": "E.g.: @nomail.com, @test.com, noreply@, noemail",
   "Corrigir erros comuns de domínio (@gmial → @gmail, @outlok → @outlook…)": "Fix common domain typos (@gmial → @gmail, @outlok → @outlook…)",
   "Remover e-mails onde antes do @ há apenas números (ex.: 18478424881@...)": "Remove emails where only numbers come before the @ (e.g. 18478424881@...)",
   "Resumo da higienização": "Cleanup summary",

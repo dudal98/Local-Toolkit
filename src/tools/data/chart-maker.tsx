@@ -3,6 +3,7 @@ import { ChipGroup, DownloadButton, Panel, SelectField, TextField, downloadTextF
 import { canvasToBlob, createCanvas, get2d } from '../../utils/canvas';
 import { CHART_PALETTES, buildChartSvg, parseChartCsv, type ChartType } from '../../utils/chart-svg';
 import { downloadBlob } from '../../utils/file';
+import { pick } from '../../i18n';
 
 const SAMPLE_DATA = `Mês,Vendas
 Jan,120
@@ -12,10 +13,18 @@ Abr,240
 Mai,310
 Jun,275`;
 
+const SAMPLE_DATA_EN = `Month,Sales
+Jan,120
+Feb,185
+Mar,150
+Apr,240
+May,310
+Jun,275`;
+
 export default function ChartMaker() {
-  const [raw, setRaw] = useState(SAMPLE_DATA);
+  const [raw, setRaw] = useState(() => pick(SAMPLE_DATA, SAMPLE_DATA_EN));
   const [type, setType] = useState<ChartType>('bar');
-  const [title, setTitle] = useState('Vendas por mês');
+  const [title, setTitle] = useState(() => pick('Vendas por mês', 'Sales by month'));
   const [paletteId, setPaletteId] = useState('vibrant');
 
   const series = useMemo(() => parseChartCsv(raw), [raw]);

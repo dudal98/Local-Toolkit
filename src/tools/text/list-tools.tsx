@@ -15,7 +15,7 @@ import {
   type Separator,
   type SortMode,
 } from '../../utils/list-tools';
-import { locale } from '../../i18n';
+import { locale, pick } from '../../i18n';
 
 type Mode = 'sort' | 'filter' | 'count' | 'compare' | 'sum';
 
@@ -64,8 +64,8 @@ function Output({ items, sep, custom }: { items: string[]; sep: OutputSeparator;
 
 export default function ListTools() {
   const [mode, setMode] = useState<Mode>('sort');
-  const [text, setText] = useState('banana\nmaçã\nAbacaxi\nbanana\nuva\nMaçã\nkiwi');
-  const [textB, setTextB] = useState('maçã\nmelancia\nkiwi');
+  const [text, setText] = useState(() => pick('banana\nmaçã\nAbacaxi\nbanana\nuva\nMaçã\nkiwi', 'banana\napple\nPineapple\nbanana\ngrape\nApple\nkiwi'));
+  const [textB, setTextB] = useState(() => pick('maçã\nmelancia\nkiwi', 'apple\nwatermelon\nkiwi'));
   const [inSep, setInSep] = useState<Separator>('auto');
   const [inCustom, setInCustom] = useState('|');
   const [outSep, setOutSep] = useState<OutputSeparator>('newline');

@@ -5,6 +5,7 @@ import { downloadBlob } from '../../utils/file';
 import { fitFontSize } from '../../utils/image-edit';
 import { computeCoverContainGeometry } from '../../utils/social';
 import { bestTextColor } from '../../utils/design';
+import { pick } from '../../i18n';
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
@@ -96,9 +97,9 @@ function renderOg(o: OgOptions, background: LoadedImage | null): HTMLCanvasEleme
 
 export default function OgImageMaker() {
   const [o, setO] = useState<OgOptions>({
-    title: 'Ferramentas que rodam 100% no seu navegador',
-    subtitle: 'Sem upload, sem cadastro, sem rastreamento.',
-    site: 'meusite.com.br',
+    title: pick('Ferramentas que rodam 100% no seu navegador', 'Tools that run 100% in your browser'),
+    subtitle: pick('Sem upload, sem cadastro, sem rastreamento.', 'No upload, no sign-up, no tracking.'),
+    site: pick('meusite.com.br', 'mysite.com'),
     layout: 'left',
     colorA: '#4f46e5',
     colorB: '#0f172a',

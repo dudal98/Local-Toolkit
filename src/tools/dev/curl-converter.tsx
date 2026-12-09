@@ -3,6 +3,7 @@ import { Plus, X } from 'lucide-react';
 import { ActionButton, CheckboxField, ChipGroup, CodeBlock, ErrorNote, Panel, SelectField, TextField } from '../../components/ui';
 import { curlToAxios, curlToFetch, curlToPython, parseCurl, type CurlRequest } from '../../utils/web-dev';
 import { EMPTY_DRAFT, draftToRequest, requestToCurl, requestToHttpie, type AuthKind, type BodyKind, type RequestDraft } from '../../utils/request-builder';
+import { pick } from '../../i18n';
 
 type Target = 'curl' | 'httpie' | 'fetch' | 'axios' | 'python';
 type Mode = 'convert' | 'build';
@@ -11,6 +12,11 @@ const SAMPLE = `curl -X POST 'https://api.exemplo.com/v1/pedidos' \\
   -H 'Content-Type: application/json' \\
   -H 'Authorization: Bearer SEU_TOKEN' \\
   -d '{"cliente": "Ana", "itens": [{"sku": "CAFE-500", "qtd": 2}], "presente": false}'`;
+
+const SAMPLE_EN = `curl -X POST 'https://api.example.com/v1/orders' \\
+  -H 'Content-Type: application/json' \\
+  -H 'Authorization: Bearer YOUR_TOKEN' \\
+  -d '{"customer": "Ana", "items": [{"sku": "COFFEE-500", "qty": 2}], "gift": false}'`;
 
 const GENERATORS: Record<Target, { label: string; code: string; run: (r: CurlRequest) => string }> = {
   curl: { label: 'cURL', code: 'Terminal', run: (r) => requestToCurl(r) },
@@ -128,7 +134,7 @@ function Builder({ onRequest }: { onRequest: (r: { req: CurlRequest | null; erro
 
 export default function CurlConverter() {
   const [mode, setMode] = useState<Mode>('convert');
-  const [command, setCommand] = useState(SAMPLE);
+  const [command, setCommand] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [target, setTarget] = useState<Target>('fetch');
   const [oneLine, setOneLine] = useState(false);
   const [built, setBuilt] = useState<{ req: CurlRequest | null; error: string | null }>({ req: null, error: null });

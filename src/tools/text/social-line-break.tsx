@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckboxField, CopyButton, Panel, SelectField } from '../../components/ui';
 import { INVISIBLE_CHARS, UNICODE_STYLES, fancyToPlain, formatSocialLineBreaks, toUnicodeStyle, type InvisibleChar, type UnicodeStyle } from '../../utils/text-tools';
 import { countGraphemes } from '../../utils/social';
+import { pick } from '../../i18n';
 
 const SAMPLE = `Novidade no ar! 🚀
 
@@ -14,6 +15,25 @@ Agora você pode editar PDFs direto no navegador.
 
 Link na bio 👆`;
 
+const SAMPLE_EN = `Now live! 🚀
+
+You can now edit PDFs right in your browser.
+
+
+✅ No upload
+✅ No sign-up
+✅ Free
+
+Link in bio 👆`;
+
+/** Nome de cada estilo escrito no próprio estilo (em inglês quando o site está em inglês). */
+const STYLE_NAMES_EN: Record<UnicodeStyle, string> = {
+  bold: 'Bold', italic: 'Italic', boldItalic: 'Bold italic', sansBold: 'Sans bold', sans: 'Sans', monospace: 'Mono',
+  script: 'Cursive', bubble: 'Bubbles', smallCaps: 'Small caps', strike: 'Strikethrough', underline: 'Underlined', upsideDown: 'Upside down',
+};
+const styleOptions = () =>
+  pick(UNICODE_STYLES, UNICODE_STYLES.map((s) => ({ id: s.id, label: toUnicodeStyle(STYLE_NAMES_EN[s.id], s.id) })));
+
 const LIMITS = [
   { label: 'Instagram', max: 2200 },
   { label: 'LinkedIn', max: 3000 },
@@ -22,13 +42,13 @@ const LIMITS = [
 ];
 
 export default function SocialLineBreak() {
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [invisible, setInvisible] = useState<InvisibleChar>('u2063');
   const [trimTrailing, setTrimTrailing] = useState(true);
   const [keepMultiple, setKeepMultiple] = useState(false);
-  const [styleText, setStyleText] = useState('Texto em destaque');
+  const [styleText, setStyleText] = useState(() => pick('Texto em destaque', 'Highlighted text'));
   const [style, setStyle] = useState<UnicodeStyle>('bold');
-  const [fancy, setFancy] = useState('𝐓𝐞𝐱𝐭𝐨 ⓑⓞⓛⓗⓐ ᴠᴇʀꜱᴀʟᴇᴛᴇ');
+  const [fancy, setFancy] = useState(() => pick('𝐓𝐞𝐱𝐭𝐨 ⓑⓞⓛⓗⓐ ᴠᴇʀꜱᴀʟᴇᴛᴇ', '𝐁𝐨𝐥𝐝 ⓑⓤⓑⓑⓛⓔ ꜱᴍᴀʟʟ ᴄᴀᴘꜱ'));
 
   const output = useMemo(() => formatSocialLineBreaks(text, { invisible, trimTrailing, keepMultipleBlankLines: keepMultiple }), [text, invisible, trimTrailing, keepMultiple]);
   const graphemes = useMemo(() => countGraphemes(output), [output]);
@@ -90,7 +110,7 @@ export default function SocialLineBreak() {
               className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </label>
-          <SelectField label="Estilo" value={style} onChange={setStyle} options={UNICODE_STYLES} />
+          <SelectField label="Estilo" value={style} onChange={setStyle} options={styleOptions()} />
         </div>
         <div className="mt-3 flex items-center gap-3">
           <span className="text-lg text-slate-900 dark:text-slate-100">{styled}</span>

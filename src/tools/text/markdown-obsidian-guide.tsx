@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, CodeBlock, CopyButton, Panel, TextField } from '../../components/ui';
 import { extractWikilinks, obsidianToStandardMarkdown } from '../../utils/obsidian-md';
+import { pick } from '../../i18n';
 
 type Tab = 'guide' | 'converter';
 type Group = 'todos' | 'links' | 'basico' | 'avancado';
@@ -34,6 +35,20 @@ Veja [[Arquitetura do Sistema|a arquitetura]] e [[Notas de Reunião#Decisões]].
 
 > [!NOTE] Lembrete
 > Converter antes de publicar no blog.`;
+
+/** Exemplos em inglês, pelo código original. */
+const CODE_EN: Readonly<Record<string, string>> = {
+  '[[Nome da Nota]]': '[[Note Name]]',
+  '[[Nome da Nota|texto exibido]]': '[[Note Name|displayed text]]',
+  '[[Nota#Subtítulo]]\n[[Nota#^id-do-bloco]]': '[[Note#Subheading]]\n[[Note#^block-id]]',
+  '![[Outra Nota]]\n![[foto.png|400]]': '![[Another Note]]\n![[photo.png|400]]',
+  '# Título 1\n## Título 2\n**negrito** *itálico* ~~riscado~~ ==destacado==': '# Heading 1\n## Heading 2\n**bold** *italic* ~~strikethrough~~ ==highlighted==',
+  '- Item\n  - Subitem\n- [ ] Tarefa pendente\n- [x] Tarefa concluída': '- Item\n  - Sub-item\n- [ ] Pending task\n- [x] Completed task',
+  '[Local Toolkit](https://dudal98.github.io/Local-Toolkit/)\n\n> Citação em bloco': '[Local Toolkit](https://dudal98.github.io/Local-Toolkit/)\n\n> Block quote',
+  '> [!TIP] Dica rápida\n> Use `Ctrl+O` para abrir notas.\n\n> [!WARNING] Atenção\n> Confira antes de apagar.': '> [!TIP] Quick tip\n> Use `Ctrl+O` to open notes.\n\n> [!WARNING] Warning\n> Double-check before deleting.',
+  '| Coluna A | Centro | Direita |\n| :--- | :---: | ---: |\n| Valor 1 | ok | R$ 100 |': '| Column A | Center | Right |\n| :--- | :---: | ---: |\n| Value 1 | ok | $100 |',
+  '---\ntags: [estudo, projeto]\ndata: 2026-12-03\n---\n\nTexto com referência[^1].\n\n[^1]: Explicação no rodapé.': '---\ntags: [study, project]\ndate: 2026-12-03\n---\n\nText with a reference[^1].\n\n[^1]: Explanation in the footnote.',
+};
 
 export default function MarkdownObsidianGuide() {
   const [tab, setTab] = useState<Tab>('guide');
@@ -92,7 +107,7 @@ export default function MarkdownObsidianGuide() {
             {filtered.map((s) => (
               <Panel key={s.title} title={s.title}>
                 <p className="mb-3 text-xs text-slate-600 dark:text-slate-400">{s.desc}</p>
-                <CodeBlock code={s.code} label="Markdown" />
+                <CodeBlock code={pick(s.code, CODE_EN[s.code] ?? s.code)} label="Markdown" />
               </Panel>
             ))}
           </div>

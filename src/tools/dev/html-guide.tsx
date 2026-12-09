@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup, CodeBlock, Panel, TextField } from '../../components/ui';
-import { tx } from '../../i18n';
+import { tx, pick } from '../../i18n';
 
 type Category = 'todos' | 'estrutura' | 'semantica' | 'texto' | 'midia' | 'listas' | 'formularios';
 
@@ -144,6 +144,75 @@ const HTML_TAGS: readonly HtmlTagRef[] = [
   },
 ];
 
+/** Exemplos em inglês, pela tag. */
+const CODE_EN: Readonly<Record<string, string>> = {
+  '<!DOCTYPE html>': `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Page</title>
+</head>
+<body>
+  <main><h1>Hello!</h1></main>
+</body>
+</html>`,
+  '<link> & <script>': `<link rel="stylesheet" href="styles.css" />
+<script src="app.js" defer></script>`,
+  '<header>, <nav>, <main>, <footer>': `<header>
+  <nav aria-label="Main">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+<main>
+  <article>
+    <h1>Article title</h1>
+    <p>Main content.</p>
+  </article>
+</main>
+<footer>© 2026</footer>`,
+  '<section>, <aside>, <details>': `<section aria-labelledby="faq">
+  <h2 id="faq">Frequently asked questions</h2>
+  <details>
+    <summary>Does it work without JavaScript?</summary>
+    <p>Yes! The browser handles opening and closing.</p>
+  </details>
+</section>`,
+  '<h1>–<h6>, <p>, <strong>, <em>': `<h1>Main heading</h1>
+<p>Text with <strong>strong importance</strong>, <em>emphasis</em>, <mark>highlight</mark> and <code>code</code>.</p>`,
+  '<a href>': `<a href="/page" target="_blank" rel="noopener noreferrer">Open page</a>
+<a href="mailto:contact@example.com">Send email</a>`,
+  '<img>, <figure>, <picture>': `<figure>
+  <img src="photo.webp" alt="Photo description" width="800" height="450" loading="lazy" />
+  <figcaption>Image caption</figcaption>
+</figure>`,
+  '<ul>, <ol>, <table>': `<ul>
+  <li>Unordered item</li>
+</ul>
+<table>
+  <caption>Prices</caption>
+  <thead>
+    <tr><th scope="col">Plan</th><th scope="col">Price</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Basic</td><td>$29</td></tr>
+  </tbody>
+</table>`,
+  '<form>, <label>, <input>, <button>': `<form>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+  <label for="plan">Plan</label>
+  <select id="plan" name="plan">
+    <option value="free">Free</option>
+    <option value="pro">Pro</option>
+  </select>
+
+  <button type="submit">Send</button>
+</form>`,
+};
+
 export default function HtmlGuide() {
   const [cat, setCat] = useState<Category>('todos');
   const [search, setSearch] = useState('');
@@ -184,7 +253,7 @@ export default function HtmlGuide() {
         {filtered.map((item) => (
           <Panel key={item.tag} title={`${item.tag} — ${tx(item.title)}`}>
             <p className="mb-3 text-xs text-slate-600 dark:text-slate-400">{item.desc}</p>
-            <CodeBlock code={item.code} label="HTML" />
+            <CodeBlock code={pick(item.code, CODE_EN[item.tag] ?? item.code)} label="HTML" />
           </Panel>
         ))}
       </div>

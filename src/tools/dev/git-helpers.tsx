@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CheckboxField, ChipGroup, CodeBlock, CopyButton, DownloadButton, NumberField, Panel, SelectField, TextField, downloadTextFile } from '../../components/ui';
 import { buildBranchName, buildCommitMessage, buildGitignore, COMMIT_TYPES, EMPTY_COMMIT, GITIGNORE_TEMPLATES, lintCommitMessage, validateBranchName, type CommitInput } from '../../utils/git-helpers';
 import { GitCommandsPanel } from './dev-extra-panels';
+import { pick } from '../../i18n';
 
 type View = 'gitignore' | 'commit' | 'branch' | 'recipes';
 
@@ -43,7 +44,7 @@ function GitignoreView() {
 }
 
 function CommitView() {
-  const [c, setC] = useState<CommitInput>({ ...EMPTY_COMMIT, scope: 'login', description: 'permite entrar com código enviado por e-mail' });
+  const [c, setC] = useState<CommitInput>({ ...EMPTY_COMMIT, scope: 'login', description: pick('permite entrar com código enviado por e-mail', 'allow signing in with a code sent by email') });
   const [check, setCheck] = useState('');
   const set = <K extends keyof CommitInput>(k: K, v: CommitInput[K]) => setC((p) => ({ ...p, [k]: v }));
   const message = buildCommitMessage(c);
@@ -93,8 +94,8 @@ const PREFIXES = ['feature', 'feat', 'fix', 'bugfix', 'hotfix', 'release', 'chor
 
 function BranchView() {
   const [prefix, setPrefix] = useState('feature');
-  const [ticket, setTicket] = useState('LOJA-482');
-  const [title, setTitle] = useState('Adicionar pagamento por Pix na finalização');
+  const [ticket, setTicket] = useState(() => pick('LOJA-482', 'SHOP-482'));
+  const [title, setTitle] = useState(() => pick('Adicionar pagamento por Pix na finalização', 'Add Pix payment at checkout'));
   const [separator, setSeparator] = useState<'-' | '_'>('-');
   const [maxLength, setMaxLength] = useState(50);
   const name = buildBranchName({ prefix, ticket, title, separator, maxLength });

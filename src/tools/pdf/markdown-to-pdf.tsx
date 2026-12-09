@@ -4,6 +4,7 @@ import { CheckboxField, DownloadButton, ErrorNote, NumberField, Panel, SelectFie
 import { downloadBlob } from '../../utils/file';
 import { pdfBytesToBlob } from '../../utils/pdf';
 import { markdownToPdf, type MarkdownPdfOptions } from '../../utils/pdf-edit';
+import { pick } from '../../i18n';
 
 const SAMPLE = `# Relatório Mensal
 
@@ -27,8 +28,30 @@ total = vendas * ticket_medio
 \`\`\`
 `;
 
+const SAMPLE_EN = `# Monthly Report
+
+This document was generated **100% in the browser**, without sending anything to servers.
+
+## Highlights
+
+- Revenue grew 12% this month
+- 3 new customers
+- [x] Migration complete
+
+> Tip: the PDF text stays selectable and searchable.
+
+| Metric | Value |
+|--------|-------|
+| Sales  | 120   |
+| Tickets| 34    |
+
+\`\`\`
+total = sales * average_ticket
+\`\`\`
+`;
+
 export default function MarkdownToPdf() {
-  const [markdown, setMarkdown] = useState(SAMPLE);
+  const [markdown, setMarkdown] = useState(() => pick(SAMPLE, SAMPLE_EN));
   const [o, setO] = useState<MarkdownPdfOptions>({ pageSize: 'a4', fontSize: 11, marginMm: 20, title: 'Relatório', pageNumbers: true });
   const [bytes, setBytes] = useState<Uint8Array | null>(null);
   const [error, setError] = useState<string | null>(null);

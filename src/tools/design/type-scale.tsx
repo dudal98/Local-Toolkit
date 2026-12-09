@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChipGroup, CodeBlock, NumberField, Panel, RangeField, SelectField } from '../../components/ui';
 import { FONT_PAIRINGS, TYPE_SCALE_RATIOS, buildFluidClamp, buildTypeScale, typeScaleToCss } from '../../utils/design';
+import { tx } from '../../i18n';
 
 type PairingId = (typeof FONT_PAIRINGS)[number]['id'];
 
@@ -42,7 +43,7 @@ export default function TypeScale() {
             label="Proporção"
             value={ratioId}
             onChange={setRatioId}
-            options={[...TYPE_SCALE_RATIOS.map((r) => ({ id: r.id, label: `${r.label} (${r.value})` })), { id: 'custom', label: 'Personalizada' }]}
+            options={[...TYPE_SCALE_RATIOS.map((r) => ({ id: r.id, label: `${tx(r.label)} (${r.value})` })), { id: 'custom', label: 'Personalizada' }]}
           />
           {ratioId === 'custom' ? (
             <NumberField label="Proporção personalizada" value={customRatio} min={1.01} max={2} step={0.01} onChange={setCustomRatio} />

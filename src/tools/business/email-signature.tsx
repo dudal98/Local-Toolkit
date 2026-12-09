@@ -3,15 +3,16 @@ import { DropZone } from '../../components/DropZone';
 import { CodeBlock, ColorField, DownloadButton, Panel, TextField, downloadTextFile } from '../../components/ui';
 import { canvasToBlob, loadImageToCanvas, squareCanvas } from '../../utils/canvas';
 import { buildEmailSignatureHtml, type EmailSignatureData } from '../../utils/email-signature';
+import { pick } from '../../i18n';
 
 export default function EmailSignature() {
   const [d, setD] = useState<EmailSignatureData>({
     name: 'Ana Carolina Souza',
     role: 'Product Designer',
-    company: 'Estúdio Local',
-    email: 'ana@exemplo.com.br',
-    phone: '(11) 99999-0000',
-    website: 'exemplo.com.br',
+    company: pick('Estúdio Local', 'Local Studio'),
+    email: pick('ana@exemplo.com.br', 'ana@example.com'),
+    phone: pick('(11) 99999-0000', '+1 (555) 010-0000'),
+    website: pick('exemplo.com.br', 'example.com'),
     linkedin: '',
     accentColor: '#0f172a',
     avatarDataUrl: undefined,

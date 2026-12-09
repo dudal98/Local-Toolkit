@@ -8,6 +8,7 @@ import {
   type PiiCategory,
   type RedactionMode,
 } from '../../utils/security';
+import { pick } from '../../i18n';
 
 const SAMPLE_TEXT = `Relatório de Atendimento:
 Cliente: Ana Paula (CPF: 529.982.247-25)
@@ -15,6 +16,13 @@ E-mail: ana.paula@exemplo.com.br | Contato: (11) 98765-4321
 Empresa: Tech Local Ltda (CNPJ: 11.222.333/0001-81)
 IP de acesso: 192.168.10.42 | IPv6: 2001:0db8:85a3::8a2e:0370:7334
 Cartão teste (Luhn): 4532 0151 1283 0366`;
+
+const SAMPLE_TEXT_EN = `Support report:
+Customer: Ana Paula (CPF: 529.982.247-25)
+Email: ana.paula@example.com | Phone: (11) 98765-4321
+Company: Tech Local Ltd (CNPJ: 11.222.333/0001-81)
+Access IP: 192.168.10.42 | IPv6: 2001:0db8:85a3::8a2e:0370:7334
+Test card (Luhn): 4532 0151 1283 0366`;
 
 type BuiltinCategory = Exclude<PiiCategory, 'custom'>;
 
@@ -29,7 +37,7 @@ const BUILTIN_CATEGORIES: BuiltinCategory[] = [
 ];
 
 export default function TextRedactor() {
-  const [inputText, setInputText] = useState(SAMPLE_TEXT);
+  const [inputText, setInputText] = useState(() => pick(SAMPLE_TEXT, SAMPLE_TEXT_EN));
   const [categories, setCategories] = useState<Record<BuiltinCategory, boolean>>({
     email: true,
     phone: true,
@@ -44,7 +52,7 @@ export default function TextRedactor() {
   const [customRegex, setCustomRegex] = useState('');
   const [customRegexCaseInsensitive, setCustomRegexCaseInsensitive] = useState(true);
   const [mode, setMode] = useState<RedactionMode>('token');
-  const [customLabel, setCustomLabel] = useState('[REDIGIDO]');
+  const [customLabel, setCustomLabel] = useState(() => pick('[REDIGIDO]', '[REDACTED]'));
   const [excludedIds, setExcludedIds] = useState<Set<string>>(new Set());
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);

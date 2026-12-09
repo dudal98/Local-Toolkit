@@ -456,15 +456,15 @@ export function formatBates(prefix: string, n: number, digits: number, suffix = 
   return `${prefix}${String(n).padStart(Math.max(1, digits), '0')}${suffix}`;
 }
 
-/** Substitui {n}, {total}, {data}, {arquivo} e {bates}. */
+/** Substitui {n}, {total}, {data}/{date}, {arquivo}/{file} e {bates}. */
 export function fillStampTemplate(tpl: string, ctx: { n: number; total: number; date: Date; fileName: string; bates: string }): string {
   const d = ctx.date;
   const date = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
   return tpl
     .replace(/\{n\}/g, String(ctx.n))
     .replace(/\{total\}/g, String(ctx.total))
-    .replace(/\{data\}/g, date)
-    .replace(/\{arquivo\}/g, ctx.fileName)
+    .replace(/\{(?:data|date)\}/g, date)
+    .replace(/\{(?:arquivo|file)\}/g, ctx.fileName)
     .replace(/\{bates\}/g, ctx.bates);
 }
 

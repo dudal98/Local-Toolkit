@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { ChipGroup, CodeBlock, ColorField, FileButton, ErrorNote, Panel, RangeField, TextField } from '../../components/ui';
 import { formatBytes, stripExtension } from '../../utils/file';
 import { FONT_PAIRINGS, FONT_SAMPLE_TEXTS, detectFontFormat, type FontFormat } from '../../utils/design';
+import { tx } from '../../i18n';
 
 interface LoadedFont {
   id: string;
@@ -20,8 +21,9 @@ const SYSTEM_FONTS = [
 const FORMAT_KEYWORD: Record<FontFormat, string> = { ttf: 'truetype', otf: 'opentype', woff: 'woff', woff2: 'woff2' };
 
 export default function FontPreview() {
+  const samples = FONT_SAMPLE_TEXTS.map((s) => tx<string>(s));
   const [fonts, setFonts] = useState<LoadedFont[]>([]);
-  const [text, setText] = useState<string>(FONT_SAMPLE_TEXTS[0]);
+  const [text, setText] = useState<string>(() => tx<string>(FONT_SAMPLE_TEXTS[0]));
   const [size, setSize] = useState(40);
   const [weight, setWeight] = useState('400');
   const [italic, setItalic] = useState(false);
@@ -80,7 +82,7 @@ export default function FontPreview() {
 
       <Panel title="Texto de exemplo">
         <div className="space-y-3">
-          <ChipGroup value={text} onChange={setText} options={FONT_SAMPLE_TEXTS.map((t) => ({ id: t, label: t.slice(0, 22) + '…' }))} />
+          <ChipGroup value={text} onChange={setText} options={samples.map((t) => ({ id: t, label: t.slice(0, 22) + '…' }))} />
           <TextField label="Texto" value={text} onChange={setText} multiline rows={2} />
           <div className="grid gap-3 sm:grid-cols-4">
             <RangeField label="Tamanho" value={size} onChange={setSize} min={10} max={120} unit="px" />

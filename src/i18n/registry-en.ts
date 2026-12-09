@@ -116,6 +116,7 @@ export const TOOLS_EN: Record<string, readonly [string, string]> = {
   'image-color-replace': ['Replace Image Color', 'Swap one color for another in logos, icons and photos, with tolerance, soft edges and preserved light and shadow.'],
   'contact-sheet': ['Contact Sheet & Sprite Sheet', 'Combine several images into a captioned grid or build a sprite sheet with ready CSS and JSON.'],
   'ai-background-remover': ['AI Background Remover', 'Remove the background from photos of people with AI that runs in your browser: transparent PNG, new color or blurred background.'],
+  'ai-image-upscaler': ['AI Image Upscaler', 'Enlarge small or blurry photos 2× or 4× with AI that recreates the details, running in your browser.'],
   'face-blur': ['Blur Faces', 'The AI finds the faces in the photo on its own and you choose to blur, pixelate, black out or cover them with emoji, all in your browser.'],
   'photo-collage': ['Photo Collage', 'Build collages with up to 16 photos in ready-made layouts for feed, Stories or print, adjusting the framing of each photo.'],
   'image-compare': ['Compare Images', 'Compare two images with a slider, difference map, side by side or blinking.'],

@@ -286,6 +286,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   'video-compressor': Shrink,
   'photo-collage': LayoutDashboard,
   'ai-background-remover': Sparkles,
+  'ai-image-upscaler': Maximize2,
   'audio-transcriber': Captions,
   'audio-denoiser': MicOff,
   'video-subtitles': Subtitles,

@@ -139,6 +139,14 @@ export const IMAGES_PHASE2_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/images/ai-background-remover')),
   },
   {
+    id: 'ai-image-upscaler',
+    name: 'Ampliar Imagem com IA',
+    description: 'Aumente fotos pequenas ou borradas em 2× ou 4× com IA que recria os detalhes, rodando no seu navegador.',
+    category: 'images',
+    keywords: ['ampliar imagem', 'aumentar resolução', 'upscale', 'upscaler', 'melhorar qualidade', 'super resolução', 'foto borrada', 'nitidez', 'hd', '4k', 'ia', 'inteligência artificial'],
+    component: lazy(() => import('../../tools/images/ai-image-upscaler')),
+  },
+  {
     id: 'face-blur',
     name: 'Desfocar Rostos',
     description: 'A IA acha os rostos da foto sozinha e você escolhe desfocar, pixelizar, cobrir com tarja ou emoji, tudo no seu navegador.',

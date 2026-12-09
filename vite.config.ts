@@ -198,6 +198,9 @@ const AI_MODELS: Record<string, string[]> = {
   'Xenova/modnet': ['config.json', 'preprocessor_config.json', 'onnx/model.onnx'],
   'onnx-community/whisper-tiny': WHISPER_FILES,
   'onnx-community/whisper-base': WHISPER_FILES,
+  // Swin2SR (Apache-2.0): ampliar imagem 2× e 4× (4×: fp32 na placa de vídeo, q8 no processador).
+  'Xenova/swin2SR-lightweight-x2-64': ['config.json', 'preprocessor_config.json', 'onnx/model.onnx'],
+  'Xenova/swin2SR-realworld-sr-x4-64-bsrgan-psnr': ['config.json', 'preprocessor_config.json', 'onnx/model_quantized.onnx', 'onnx/model.onnx'],
 };
 /** Modelos que não estão no Hugging Face: caminho em ai/models → endereço de origem (usado só no build). */
 const AI_EXTRA: Record<string, string> = {

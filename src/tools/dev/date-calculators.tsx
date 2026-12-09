@@ -19,7 +19,7 @@ import {
   zoneTime,
 } from '../../utils/dates';
 import { COMMON_TIME_ZONES } from '../../utils/dev-tools';
-import { locale } from '../../i18n';
+import { locale, tx } from '../../i18n';
 
 function todayIso(): string {
   const d = new Date();
@@ -45,7 +45,7 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString(loc
 function describe(iso: string | null): string {
   if (!iso) return '—';
   const day = toDayNumber(iso);
-  return day === null ? '—' : `${formatBr(iso)} (${WEEKDAY_NAMES[weekdayOf(day)]})`;
+  return day === null ? '—' : `${formatBr(iso)} (${tx<string>(WEEKDAY_NAMES[weekdayOf(day)])})`;
 }
 
 function HolidayOptions({ holidays, setHolidays, optional, setOptional }: { holidays: boolean; setHolidays: (v: boolean) => void; optional: boolean; setOptional: (v: boolean) => void }) {

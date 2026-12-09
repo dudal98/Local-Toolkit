@@ -72,21 +72,18 @@ function CommitView() {
       </Panel>
       <Panel title="Mensagem">
         <CodeBlock code={message} label={`Título: ${headerLen} caracteres`} />
-        <p className="mt-2 text-xs text-slate-500">O corpo é quebrado em 72 colunas. Para usar no terminal: git commit -F arquivo.txt, ou cole no editor do git.</p>
       </Panel>
       <Panel title="Conferir uma mensagem">
         <TextField label="Cole uma mensagem existente (vazio confere a de cima)" value={check} onChange={setCheck} multiline rows={3} />
-        <ul className="mt-3 space-y-1 text-sm">
-          {issues.length === 0 ? (
-            <li className="font-medium text-emerald-600">Segue o padrão Conventional Commits.</li>
-          ) : (
-            issues.map((i) => (
+        {issues.length > 0 && (
+          <ul className="mt-3 space-y-1 text-sm">
+            {issues.map((i) => (
               <li key={i.message} className={i.level === 'erro' ? 'text-rose-600' : 'text-amber-600'}>
                 {i.level === 'erro' ? 'Erro' : 'Aviso'}: {i.message}
               </li>
-            ))
-          )}
-        </ul>
+            ))}
+          </ul>
+        )}
       </Panel>
     </>
   );
@@ -122,7 +119,6 @@ function BranchView() {
         ))}
       </div>
       {errors.length > 0 && <p className="mt-2 text-xs text-rose-600">{errors.join(' ')}</p>}
-      <p className="mt-2 text-xs text-slate-500">Acentos e símbolos viram texto simples; o corte respeita palavras inteiras.</p>
     </Panel>
   );
 }

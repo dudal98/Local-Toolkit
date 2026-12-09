@@ -1,4 +1,6 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage } from 'pdf-lib';
+import { getLang, t } from '../i18n';
+import { moneyToWords } from './extenso';
 
 // ============================================================================
 // Business PDF Generator (5 Templates, BRL/USD/EUR, WinAnsi Safe, A4 Pagination)
@@ -23,6 +25,8 @@ export interface BusinessLineItem {
   quantity: number;
   unitPrice: number;
   category?: string;
+  /** Data da despesa (relatório de despesas). */
+  date?: string;
 }
 
 export interface BusinessPdfInput {
@@ -41,6 +45,10 @@ export interface BusinessPdfInput {
   taxPercent: number;
   notes?: string;
   logoBytes?: Uint8Array | null;
+  /** Campos específicos do modelo (referência, forma de pagamento, endereço de entrega...). */
+  extra?: Partial<Record<BusinessExtraField, string>>;
+  /** Adiantamento já recebido (relatório de despesas). */
+  advance?: number;
 }
 
 export interface BusinessTotals {
@@ -68,8 +76,20 @@ export const BUSINESS_TEMPLATES: ReadonlyArray<{
   { id: 'hourly-invoice', title: 'Fatura por Horas', pdfHeading: 'FATURA DE SERVIÇOS', description: 'Cobrança de serviços por horas trabalhadas e valor da hora.' },
 ];
 
+/** Campos extras que cada modelo pode pedir (todos opcionais). */
+export type BusinessExtraField =
+  | 'reference'
+  | 'paidWith'
+  | 'payment'
+  | 'paymentInfo'
+  | 'deliveryTime'
+  | 'shipTo'
+  | 'carrier'
+  | 'volumes'
+  | 'reason';
+
 export interface BusinessTemplateLabels {
-  /** Rótulo da segunda data (vencimento, validade, entrega...). */
+  /** Rótulo da segunda data (vencimento, validade, entrega...). Vazio quando o modelo não usa. */
   dueLabel: string;
   /** Título do bloco da outra parte. */
   partyLabel: string;
@@ -78,27 +98,123 @@ export interface BusinessTemplateLabels {
   totalLabel: string;
   /** Frase fixa impressa antes das observações, quando houver. */
   legalNote?: string;
+  /** Campos extras deste modelo, na ordem em que aparecem. */
+  fields: readonly BusinessExtraField[];
+  /** Nome de cada campo extra (o de referência muda conforme o modelo). */
+  fieldLabels: Readonly<Record<BusinessExtraField, string>>;
+  /** Linhas de assinatura no fim do documento. */
+  signatures: readonly string[];
+  /** Mostra desconto e impostos. */
+  discountAndTax: boolean;
 }
 
-/** Textos que mudam conforme o modelo, usados no PDF e na tela. */
+const FIELD_LABELS: Record<BusinessExtraField, string> = {
+  reference: 'Referência',
+  paidWith: 'Forma de pagamento',
+  payment: 'Condições de pagamento',
+  paymentInfo: 'Dados para pagamento (PIX, banco)',
+  deliveryTime: 'Prazo de entrega / execução',
+  shipTo: 'Endereço de entrega',
+  carrier: 'Transportadora / rastreio',
+  volumes: 'Volumes / peso',
+  reason: 'Motivo',
+};
+
+/** Textos e campos que mudam conforme o modelo, usados no PDF e na tela. */
 export function businessTemplateLabels(id: BusinessTemplateId): BusinessTemplateLabels {
-  const base: BusinessTemplateLabels = { dueLabel: 'Vencimento', partyLabel: 'DESTINATÁRIO / CLIENTE', qtyLabel: 'QTD.', unitLabel: 'UNITÁRIO', totalLabel: 'TOTAL:' };
+  const base: BusinessTemplateLabels = {
+    dueLabel: 'Vencimento',
+    partyLabel: 'DESTINATÁRIO / CLIENTE',
+    qtyLabel: 'QTD.',
+    unitLabel: 'UNITÁRIO',
+    totalLabel: 'TOTAL:',
+    fields: ['payment', 'paymentInfo'],
+    fieldLabels: FIELD_LABELS,
+    signatures: [],
+    discountAndTax: true,
+  };
+  const ref = (label: string) => ({ ...FIELD_LABELS, reference: label });
   switch (id) {
+    case 'receipt':
+      return {
+        ...base,
+        dueLabel: 'Data do pagamento',
+        partyLabel: 'RECEBIDO DE',
+        totalLabel: 'VALOR RECEBIDO:',
+        fields: ['reference', 'paidWith'],
+        fieldLabels: ref('Referente a'),
+        signatures: ['Assinatura de quem recebeu'],
+      };
     case 'quote':
-      return { ...base, dueLabel: 'Validade' };
+      return {
+        ...base,
+        dueLabel: 'Validade',
+        fields: ['deliveryTime', 'payment'],
+        signatures: ['De acordo (cliente)'],
+      };
+    case 'packing-slip':
+      return {
+        ...base,
+        dueLabel: 'Data de envio',
+        partyLabel: 'DESTINATÁRIO',
+        fields: ['reference', 'shipTo', 'carrier', 'volumes'],
+        fieldLabels: ref('Pedido / nota fiscal'),
+        signatures: ['Conferido por', 'Recebido por (nome e data)'],
+        discountAndTax: false,
+      };
     case 'expense-report':
-      return { ...base, partyLabel: 'COLABORADOR / CENTRO DE CUSTO' };
+      return {
+        ...base,
+        dueLabel: '',
+        partyLabel: 'COLABORADOR / CENTRO DE CUSTO',
+        unitLabel: 'VALOR',
+        totalLabel: 'A REEMBOLSAR:',
+        fields: ['reference'],
+        fieldLabels: ref('Período / projeto'),
+        signatures: ['Colaborador', 'Aprovado por'],
+        discountAndTax: false,
+      };
     case 'purchase-order':
-      return { ...base, dueLabel: 'Entrega até', partyLabel: 'FORNECEDOR', totalLabel: 'TOTAL DO PEDIDO:' };
+      return {
+        ...base,
+        dueLabel: 'Entrega até',
+        partyLabel: 'FORNECEDOR',
+        totalLabel: 'TOTAL DO PEDIDO:',
+        fields: ['reference', 'shipTo', 'payment'],
+        fieldLabels: ref('Cotação / referência'),
+        signatures: ['Autorizado por'],
+      };
     case 'proforma':
-      return { ...base, dueLabel: 'Validade', legalNote: 'Documento proforma, sem valor fiscal. A cobrança definitiva será emitida após a confirmação.' };
+      return {
+        ...base,
+        dueLabel: 'Validade',
+        legalNote: 'Documento proforma, sem valor fiscal. A cobrança definitiva será emitida após a confirmação.',
+      };
     case 'credit-note':
-      return { ...base, dueLabel: 'Fatura de origem', partyLabel: 'CREDITADO A', totalLabel: 'TOTAL CREDITADO:' };
+      return {
+        ...base,
+        dueLabel: '',
+        partyLabel: 'CREDITADO A',
+        totalLabel: 'TOTAL CREDITADO:',
+        fields: ['reference', 'reason'],
+        fieldLabels: ref('Fatura de origem'),
+      };
     case 'hourly-invoice':
-      return { ...base, qtyLabel: 'HORAS', unitLabel: 'VALOR/HORA' };
+      return {
+        ...base,
+        qtyLabel: 'HORAS',
+        unitLabel: 'VALOR/HORA',
+        fields: ['reference', 'paymentInfo'],
+        fieldLabels: ref('Período / projeto'),
+      };
     default:
       return base;
   }
+}
+
+/** No relatório de despesas cada linha é um valor só (quantidade 1). */
+export function effectiveBusinessItems(template: BusinessTemplateId, items: readonly BusinessLineItem[]): BusinessLineItem[] {
+  return template === 'expense-report' ? items.map((i) => ({ ...i, quantity: 1 })) : [...items];
 }
 
 export function formatBusinessCurrency(amount: number, currency: BusinessCurrency): string {
@@ -282,13 +398,17 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
   const templateMeta =
     BUSINESS_TEMPLATES.find((t) => t.id === input.template) ?? BUSINESS_TEMPLATES[0]!;
   const isPackingSlip = input.template === 'packing-slip';
+  const isExpense = input.template === 'expense-report';
   const labels = businessTemplateLabels(input.template);
+  const items = effectiveBusinessItems(input.template, input.items);
   const totals = computeBusinessTotals(
-    input.items,
-    input.discountMode,
-    input.discountValue,
-    input.taxPercent,
+    items,
+    labels.discountAndTax ? input.discountMode : 'fixed',
+    labels.discountAndTax ? input.discountValue : 0,
+    labels.discountAndTax ? input.taxPercent : 0,
   );
+  const advance = isExpense && Number.isFinite(input.advance) && (input.advance ?? 0) > 0 ? Number(input.advance) : 0;
+  const money = (v: number) => formatBusinessCurrency(v, input.currency);
 
   let embeddedLogo: PDFImage | null = null;
   if (input.logoBytes && input.logoBytes.byteLength > 0) {
@@ -333,6 +453,13 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
     page.drawText(safe, { x: rightX - w, y, size, font, color });
   };
 
+  const ensureSpace = (neededHeight: number, onNewPage?: () => void) => {
+    if (cursorY - neededHeight >= bottomLimit) return;
+    page = doc.addPage([pageWidth, pageHeight]);
+    cursorY = pageHeight - 48;
+    onNewPage?.();
+  };
+
   // Header
   let headerLeftX = marginX;
   if (embeddedLogo) {
@@ -345,7 +472,7 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
     headerLeftX = marginX + w + 14;
   }
 
-  drawText(input.issuerName || 'Minha Empresa', headerLeftX, cursorY, 15, fontBold, ink);
+  drawText(input.issuerName || t('Minha Empresa'), headerLeftX, cursorY, 15, fontBold, ink);
   let issuerY = cursorY - 15;
   for (const line of wrapPdfLines(input.issuerDetails || '', 230, fontRegular, 9)) {
     if (!line) continue;
@@ -353,32 +480,11 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
     issuerY -= 12;
   }
 
-  drawRightText(templateMeta.pdfHeading, pageWidth - marginX, cursorY, 16, fontBold, primary);
-  drawRightText(
-    `Nº ${input.documentNumber || '0001'}`,
-    pageWidth - marginX,
-    cursorY - 17,
-    10,
-    fontBold,
-    ink,
-  );
-  drawRightText(
-    `Emissão: ${input.issueDate || '-'}`,
-    pageWidth - marginX,
-    cursorY - 31,
-    9,
-    fontRegular,
-    muted,
-  );
-  if (input.dueDate) {
-    drawRightText(
-      `${labels.dueLabel}: ${input.dueDate}`,
-      pageWidth - marginX,
-      cursorY - 43,
-      9,
-      fontRegular,
-      muted,
-    );
+  drawRightText(t(templateMeta.pdfHeading), pageWidth - marginX, cursorY, 16, fontBold, primary);
+  drawRightText(t('Nº {0}', { 0: input.documentNumber || '0001' }), pageWidth - marginX, cursorY - 17, 10, fontBold, ink);
+  drawRightText(t('Emissão: {0}', { 0: input.issueDate || '-' }), pageWidth - marginX, cursorY - 31, 9, fontRegular, muted);
+  if (input.dueDate && labels.dueLabel) {
+    drawRightText(`${t(labels.dueLabel)}: ${input.dueDate}`, pageWidth - marginX, cursorY - 43, 9, fontRegular, muted);
   }
 
   cursorY = Math.min(issuerY, cursorY - 56) - 10;
@@ -390,17 +496,10 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
   });
   cursorY -= 18;
 
-  // Recipient block
-  drawText(
-    labels.partyLabel,
-    marginX,
-    cursorY,
-    8,
-    fontBold,
-    muted,
-  );
+  // Bloco da outra parte
+  drawText(t(labels.partyLabel), marginX, cursorY, 8, fontBold, muted);
   cursorY -= 13;
-  drawText(input.clientName || 'Cliente', marginX, cursorY, 11, fontBold, ink);
+  drawText(input.clientName || t('Cliente'), marginX, cursorY, 11, fontBold, ink);
   cursorY -= 13;
   for (const line of wrapPdfLines(input.clientDetails || '', contentWidth, fontRegular, 9)) {
     if (!line) continue;
@@ -408,7 +507,60 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
     cursorY -= 12;
   }
 
+  // Campos específicos do modelo (só os preenchidos)
+  // No recibo, a referência já entra na frase de recebimento.
+  const filled = labels.fields
+    .filter((f) => !(input.template === 'receipt' && f === 'reference'))
+    .map((f) => [t(labels.fieldLabels[f]), input.extra?.[f]?.trim() ?? ''] as const)
+    .filter(([, v]) => v.length > 0);
+  if (filled.length > 0) {
+    cursorY -= 6;
+    for (const [label, value] of filled) {
+      const head = `${label}: `;
+      const headW = fontBold.widthOfTextAtSize(normalizePdfWinAnsiText(head), 9);
+      const lines = wrapPdfLines(value, contentWidth - headW, fontRegular, 9).filter((l) => l.length > 0);
+      ensureSpace(lines.length * 12 + 4);
+      drawText(head, marginX, cursorY, 9, fontBold, ink);
+      lines.forEach((l, i) => {
+        drawText(l, marginX + headW, cursorY, 9, fontRegular, ink);
+        if (i < lines.length - 1) cursorY -= 12;
+      });
+      cursorY -= 13;
+    }
+  }
+
+  // Recibo: declaração de recebimento com o valor (por extenso em reais)
+  if (input.template === 'receipt') {
+    const cents = BigInt(Math.round(totals.total * 100));
+    const words = input.currency === 'BRL' && getLang() === 'pt' ? ` (${moneyToWords(cents)})` : '';
+    const reference = input.extra?.reference?.trim();
+    const statement = t('Recebi(emos) de {0} a importância de {1}{2}, referente a {3}.', {
+      0: input.clientName || t('Cliente'),
+      1: money(totals.total),
+      2: words,
+      3: reference || t('itens discriminados abaixo'),
+    });
+    const lines = wrapPdfLines(statement, contentWidth - 20, fontRegular, 10).filter((l) => l.length > 0);
+    const boxH = lines.length * 14 + 14;
+    cursorY -= 6;
+    page.drawRectangle({ x: marginX, y: cursorY - boxH + 10, width: contentWidth, height: boxH, color: softBg, borderColor: border, borderWidth: 0.75 });
+    let y = cursorY - 4;
+    for (const l of lines) {
+      drawText(l, marginX + 10, y, 10, fontRegular, ink);
+      y -= 14;
+    }
+    cursorY -= boxH + 4;
+  }
+
   cursorY -= 10;
+
+  // Colunas da tabela (direita de cada coluna numérica)
+  const colQty = marginX + contentWidth - 190;
+  const colUnit = marginX + contentWidth - 95;
+  const colEnd = pageWidth - marginX - 8;
+  const colDateX = marginX + 8;
+  const descX = isExpense ? marginX + 74 : marginX + 8;
+  const colCategoryX = marginX + contentWidth - 205;
 
   const drawTableHeader = () => {
     page.drawRectangle({
@@ -421,66 +573,54 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
       borderWidth: 0.75,
     });
     const textY = cursorY - 10;
-    drawText('DESCRIÇÃO', marginX + 8, textY, 8.5, fontBold, muted);
-    if (isPackingSlip) {
-      drawRightText(labels.qtyLabel, pageWidth - marginX - 8, textY, 8.5, fontBold, muted);
+    if (isExpense) {
+      drawText(t('DATA'), colDateX, textY, 8.5, fontBold, muted);
+      drawText(t('DESCRIÇÃO'), descX, textY, 8.5, fontBold, muted);
+      drawText(t('CATEGORIA'), colCategoryX, textY, 8.5, fontBold, muted);
+      drawRightText(t(labels.unitLabel), colEnd, textY, 8.5, fontBold, muted);
+    } else if (isPackingSlip) {
+      drawText(t('DESCRIÇÃO'), descX, textY, 8.5, fontBold, muted);
+      drawRightText(t(labels.qtyLabel), colEnd - 60, textY, 8.5, fontBold, muted);
+      drawRightText(t('CONFERIDO'), colEnd, textY, 8.5, fontBold, muted);
     } else {
-      drawRightText(labels.qtyLabel, marginX + contentWidth - 190, textY, 8.5, fontBold, muted);
-      drawRightText(labels.unitLabel, marginX + contentWidth - 95, textY, 8.5, fontBold, muted);
-      drawRightText('SUBTOTAL', pageWidth - marginX - 8, textY, 8.5, fontBold, muted);
+      drawText(t('DESCRIÇÃO'), descX, textY, 8.5, fontBold, muted);
+      drawRightText(t(labels.qtyLabel), colQty, textY, 8.5, fontBold, muted);
+      drawRightText(t(labels.unitLabel), colUnit, textY, 8.5, fontBold, muted);
+      drawRightText('SUBTOTAL', colEnd, textY, 8.5, fontBold, muted);
     }
     cursorY -= 26;
   };
 
-  const ensureSpace = (neededHeight: number, redrawTableHeader = false) => {
-    if (cursorY - neededHeight >= bottomLimit) return;
-    page = doc.addPage([pageWidth, pageHeight]);
-    cursorY = pageHeight - 48;
-    if (redrawTableHeader) {
-      drawTableHeader();
-    }
-  };
-
   drawTableHeader();
 
-  const descMaxWidth = isPackingSlip ? contentWidth - 90 : contentWidth - 255;
-  const items = input.items.length > 0 ? input.items : [{ description: 'Item', quantity: 1, unitPrice: 0 }];
+  const descMaxWidth = isExpense ? colCategoryX - descX - 10 : isPackingSlip ? contentWidth - 150 : contentWidth - 255;
+  const rows = items.length > 0 ? items : [{ description: 'Item', quantity: 1, unitPrice: 0 }];
 
-  for (const item of items) {
+  for (const item of rows) {
     const descLines = wrapPdfLines(item.description || 'Item', descMaxWidth, fontRegular, 9.5);
     const rowHeight = Math.max(22, descLines.length * 13 + 8);
-    ensureSpace(rowHeight + 10, true);
+    ensureSpace(rowHeight + 10, drawTableHeader);
 
     let lineY = cursorY - 4;
     for (const l of descLines) {
-      drawText(l, marginX + 8, lineY, 9.5, fontRegular, ink);
+      drawText(l, descX, lineY, 9.5, fontRegular, ink);
       lineY -= 13;
     }
 
-    const qtyText = String(Number.isFinite(item.quantity) ? item.quantity : 0);
-    if (isPackingSlip) {
-      drawRightText(qtyText, pageWidth - marginX - 8, cursorY - 4, 9.5, fontBold, ink);
+    const qty = Number.isFinite(item.quantity) ? item.quantity : 0;
+    const unit = Number.isFinite(item.unitPrice) ? item.unitPrice : 0;
+    if (isExpense) {
+      drawText(item.date || '-', colDateX, cursorY - 4, 9, fontRegular, ink);
+      const cat = wrapPdfLines(item.category || '-', 120, fontRegular, 9)[0] ?? '-';
+      drawText(cat, colCategoryX, cursorY - 4, 9, fontRegular, muted);
+      drawRightText(money(unit), colEnd, cursorY - 4, 9.5, fontBold, ink);
+    } else if (isPackingSlip) {
+      drawRightText(String(qty), colEnd - 60, cursorY - 4, 9.5, fontBold, ink);
+      page.drawRectangle({ x: colEnd - 30, y: cursorY - 7, width: 10, height: 10, borderColor: muted, borderWidth: 0.8 });
     } else {
-      const lineTotal =
-        (Number.isFinite(item.quantity) ? item.quantity : 0) *
-        (Number.isFinite(item.unitPrice) ? item.unitPrice : 0);
-      drawRightText(qtyText, marginX + contentWidth - 190, cursorY - 4, 9.5, fontRegular, ink);
-      drawRightText(
-        formatBusinessCurrency(item.unitPrice, input.currency),
-        marginX + contentWidth - 95,
-        cursorY - 4,
-        9.5,
-        fontRegular,
-        ink,
-      );
-      drawRightText(
-        formatBusinessCurrency(lineTotal, input.currency),
-        pageWidth - marginX - 8,
-        cursorY - 4,
-        9.5,
-        fontBold,
-        ink,
-      );
+      drawRightText(String(qty), colQty, cursorY - 4, 9.5, fontRegular, ink);
+      drawRightText(money(item.unitPrice), colUnit, cursorY - 4, 9.5, fontRegular, ink);
+      drawRightText(money(qty * unit), colEnd, cursorY - 4, 9.5, fontBold, ink);
     }
 
     cursorY -= rowHeight;
@@ -493,81 +633,81 @@ export async function generateBusinessPdf(input: BusinessPdfInput): Promise<Uint
     cursorY -= 4;
   }
 
-  // Totals block
-  if (!isPackingSlip) {
-    ensureSpace(96, false);
-    cursorY -= 8;
-    const labelX = pageWidth - marginX - 200;
-    const valX = pageWidth - marginX - 8;
-
-    drawText('Subtotal:', labelX, cursorY, 9.5, fontRegular, muted);
-    drawRightText(formatBusinessCurrency(totals.subtotal, input.currency), valX, cursorY, 9.5, fontRegular, ink);
+  // Totais
+  const labelX = pageWidth - marginX - 200;
+  const valX = pageWidth - marginX - 8;
+  const totalLine = (label: string, value: string) => {
+    drawText(label, labelX, cursorY, 9.5, fontRegular, muted);
+    drawRightText(value, valX, cursorY, 9.5, fontRegular, ink);
     cursorY -= 15;
-
-    if (totals.discountAmount > 0) {
-      drawText('Desconto:', labelX, cursorY, 9.5, fontRegular, muted);
-      drawRightText(
-        `- ${formatBusinessCurrency(totals.discountAmount, input.currency)}`,
-        valX,
-        cursorY,
-        9.5,
-        fontRegular,
-        ink,
-      );
-      cursorY -= 15;
-    }
-
-    if (totals.taxAmount > 0) {
-      drawText(`Impostos (${input.taxPercent}%):`, labelX, cursorY, 9.5, fontRegular, muted);
-      drawRightText(
-        formatBusinessCurrency(totals.taxAmount, input.currency),
-        valX,
-        cursorY,
-        9.5,
-        fontRegular,
-        ink,
-      );
-      cursorY -= 15;
-    }
-
-    // Espaço extra: o quadro do total começa 18 pt acima da linha base e cobria o subtotal.
+  };
+  const totalBox = (label: string, value: string) => {
+    // Espaço extra: o quadro do total começa 18 pt acima da linha base e cobria a linha de cima.
     cursorY -= 10;
-    page.drawRectangle({
-      x: labelX - 8,
-      y: cursorY - 6,
-      width: 208,
-      height: 24,
-      color: softBg,
-      borderColor: primary,
-      borderWidth: 0.8,
-    });
-    drawText(labels.totalLabel, labelX, cursorY + 2, 10.5, fontBold, primary);
-    drawRightText(formatBusinessCurrency(totals.total, input.currency), valX, cursorY + 2, 11, fontBold, primary);
+    page.drawRectangle({ x: labelX - 8, y: cursorY - 6, width: 208, height: 24, color: softBg, borderColor: primary, borderWidth: 0.8 });
+    drawText(label, labelX, cursorY + 2, 10.5, fontBold, primary);
+    drawRightText(value, valX, cursorY + 2, 11, fontBold, primary);
     cursorY -= 26;
+  };
+
+  if (isPackingSlip) {
+    ensureSpace(30);
+    cursorY -= 8;
+    const units = rows.reduce((s, i) => s + (Number.isFinite(i.quantity) ? i.quantity : 0), 0);
+    totalLine(t('Itens:'), String(rows.length));
+    totalLine(t('Unidades:'), String(units));
+  } else if (isExpense) {
+    ensureSpace(80);
+    cursorY -= 8;
+    totalLine(t('Total de despesas:'), money(totals.total));
+    if (advance > 0) totalLine(t('Adiantamento recebido:'), `- ${money(advance)}`);
+    const balance = totals.total - advance;
+    totalBox(t(balance < 0 ? 'A DEVOLVER:' : labels.totalLabel), money(Math.abs(balance)));
+  } else {
+    ensureSpace(96);
+    cursorY -= 8;
+    totalLine(t('Subtotal:'), money(totals.subtotal));
+    if (totals.discountAmount > 0) totalLine(t('Desconto:'), `- ${money(totals.discountAmount)}`);
+    if (totals.taxAmount > 0) totalLine(t('Impostos ({0}%):', { 0: input.taxPercent }), money(totals.taxAmount));
+    totalBox(t(labels.totalLabel), money(totals.total));
   }
 
-  // Notes
-  const notesText = [labels.legalNote, input.notes?.trim()].filter(Boolean).join('\n');
+  // Observações
+  const notesText = [labels.legalNote && t(labels.legalNote), input.notes?.trim()].filter(Boolean).join('\n');
   if (notesText.length > 0) {
     const noteLines = wrapPdfLines(notesText, contentWidth - 16, fontRegular, 9);
-    ensureSpace(noteLines.length * 12 + 30, false);
+    ensureSpace(noteLines.length * 12 + 30);
     cursorY -= 8;
-    drawText('OBSERVAÇÕES', marginX, cursorY, 8.5, fontBold, muted);
+    drawText(t('OBSERVAÇÕES'), marginX, cursorY, 8.5, fontBold, muted);
     cursorY -= 13;
     for (const nl of noteLines) {
-      ensureSpace(16, false);
+      ensureSpace(16);
       drawText(nl, marginX, cursorY, 9, fontRegular, ink);
       cursorY -= 12;
     }
   }
 
-  // Page numbers
+  // Assinaturas
+  if (labels.signatures.length > 0) {
+    ensureSpace(80);
+    cursorY -= 46;
+    const gap = 30;
+    const w = labels.signatures.length > 1 ? (contentWidth - gap) / 2 : contentWidth / 2;
+    labels.signatures.forEach((label, i) => {
+      const x = marginX + (i % 2) * (w + gap);
+      page.drawLine({ start: { x, y: cursorY }, end: { x: x + w, y: cursorY }, thickness: 0.8, color: ink });
+      const safe = normalizePdfWinAnsiText(t(label));
+      const tw = fontRegular.widthOfTextAtSize(safe, 8.5);
+      page.drawText(safe, { x: x + (w - tw) / 2, y: cursorY - 12, size: 8.5, font: fontRegular, color: muted });
+    });
+    cursorY -= 20;
+  }
+
+  // Numeração das páginas
   const pages = doc.getPages();
   for (let i = 0; i < pages.length; i++) {
     const p = pages[i]!;
-    const footer = normalizePdfWinAnsiText(
-      `Página ${i + 1} de ${pages.length}`,
-    );
+    const footer = normalizePdfWinAnsiText(t('Página {0} de {1}', { 0: i + 1, 1: pages.length }));
     p.drawText(footer, {
       x: marginX,
       y: 24,

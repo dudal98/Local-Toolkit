@@ -4,6 +4,8 @@ import { FileButton } from '../../components/ui';
 import {
   BUSINESS_TEMPLATES,
   businessTemplateLabels,
+  effectiveBusinessItems,
+  type BusinessExtraField,
   computeBusinessTotals,
   formatBusinessCurrency,
   generateBusinessPdf,
@@ -35,14 +37,22 @@ export default function BusinessPdfGenerator() {
   const [taxPercent, setTaxPercent] = useState(0);
   const [notes, setNotes] = useState(() => pick('Pagamento via PIX ou transferência bancária.', 'Payment by bank transfer.'));
 
+  const [extra, setExtra] = useState<Partial<Record<BusinessExtraField, string>>>({});
+  const [advance, setAdvance] = useState(0);
+  const setField = (k: BusinessExtraField, v: string) => setExtra((p) => ({ ...p, [k]: v }));
+
   const [logoName, setLogoName] = useState<string | null>(null);
   const [logoBytes, setLogoBytes] = useState<Uint8Array | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const labels = businessTemplateLabels(template);
   const totals = useMemo(
-    () => computeBusinessTotals(items, discountMode, discountValue, taxPercent),
-    [discountMode, discountValue, items, taxPercent],
+    () =>
+      labels.discountAndTax
+        ? computeBusinessTotals(effectiveBusinessItems(template, items), discountMode, discountValue, taxPercent)
+        : computeBusinessTotals(effectiveBusinessItems(template, items), 'fixed', 0, 0),
+    [discountMode, discountValue, items, taxPercent, template, labels.discountAndTax],
   );
 
   const handleLogoFile = async (file: File | undefined) => {
@@ -89,6 +99,8 @@ export default function BusinessPdfGenerator() {
         taxPercent,
         notes,
         logoBytes,
+        extra,
+        advance,
       });
       const blob = pdfBytesToBlob(pdfBytes);
       downloadBlob(blob, `${template}-${documentNumber || 'documento'}.pdf`);
@@ -100,7 +112,16 @@ export default function BusinessPdfGenerator() {
   };
 
   const isPackingSlip = template === 'packing-slip';
-  const labels = businessTemplateLabels(template);
+  const isExpense = template === 'expense-report';
+  const MULTILINE: ReadonlySet<BusinessExtraField> = new Set(['shipTo', 'paymentInfo', 'reason']);
+  const PARTY_NAMES: Record<string, string> = {
+    'RECEBIDO DE': 'Recebido de',
+    FORNECEDOR: 'Fornecedor',
+    'COLABORADOR / CENTRO DE CUSTO': 'Colaborador / centro de custo',
+    'CREDITADO A': 'Creditado a',
+    DESTINATÁRIO: 'Destinatário',
+  };
+  const partyName = PARTY_NAMES[labels.partyLabel] ?? 'Cliente / Destinatário';
   const qtyName = labels.qtyLabel === 'HORAS' ? 'Horas' : 'Quantidade';
   const unitName = labels.unitLabel === 'VALOR/HORA' ? 'Valor da hora' : 'Valor unitário';
 
@@ -216,7 +237,7 @@ export default function BusinessPdfGenerator() {
             Cliente & Numeração
           </h2>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className={`grid gap-2 ${labels.dueLabel ? 'grid-cols-3' : 'grid-cols-2'}`}>
             <div>
               <label htmlFor="biz-num" className="nb-label mb-1 block">
                 Número
@@ -241,6 +262,7 @@ export default function BusinessPdfGenerator() {
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
+            {labels.dueLabel && (
             <div>
               <label htmlFor="biz-due" className="nb-label mb-1 block">
                 {labels.dueLabel}
@@ -253,11 +275,12 @@ export default function BusinessPdfGenerator() {
                 className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
+            )}
           </div>
 
           <div>
             <label htmlFor="biz-client" className="nb-label mb-1 block">
-              Cliente / Destinatário
+              {partyName}
             </label>
             <input
               id="biz-client"
@@ -283,6 +306,39 @@ export default function BusinessPdfGenerator() {
         </div>
       </div>
 
+      {labels.fields.length > 0 && (
+        <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Detalhes do documento</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {labels.fields.map((k) => (
+              <div key={k} className={MULTILINE.has(k) ? 'sm:col-span-2' : ''}>
+                <label htmlFor={`biz-extra-${k}`} className="nb-label mb-1 block">
+                  {labels.fieldLabels[k]}
+                </label>
+                {MULTILINE.has(k) ? (
+                  <textarea
+                    id={`biz-extra-${k}`}
+                    rows={2}
+                    value={extra[k] ?? ''}
+                    onChange={(e) => setField(k, e.target.value)}
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs dark:border-slate-700 dark:bg-slate-800"
+                  />
+                ) : (
+                  <input
+                    id={`biz-extra-${k}`}
+                    type="text"
+                    value={extra[k] ?? ''}
+                    onChange={(e) => setField(k, e.target.value)}
+                    className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-slate-500">Só os campos preenchidos aparecem no PDF.</p>
+        </div>
+      )}
+
       {/* Itens */}
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-3 flex items-center justify-between">
@@ -303,15 +359,35 @@ export default function BusinessPdfGenerator() {
           {items.map((item, idx) => (
             <div
               key={idx}
-              className="grid items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 sm:grid-cols-[1fr_90px_130px_110px_auto] dark:border-slate-800 dark:bg-slate-950"
+              className={`grid items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 dark:border-slate-800 dark:bg-slate-950 ${isExpense ? 'sm:grid-cols-[90px_minmax(0,1fr)_120px_110px_auto]' : 'sm:grid-cols-[minmax(0,1fr)_90px_130px_110px_auto]'}`}
             >
+              {isExpense && (
+                <input
+                  type="text"
+                  aria-label="Data da despesa"
+                  placeholder="Data"
+                  value={item.date ?? ''}
+                  onChange={(e) => updateItem(idx, { date: e.target.value })}
+                  className="min-w-0 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800"
+                />
+              )}
               <input
                 type="text"
                 aria-label="Descrição do item"
                 value={item.description}
                 onChange={(e) => updateItem(idx, { description: e.target.value })}
-                className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800"
+                className="min-w-0 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800"
               />
+              {isExpense ? (
+                <input
+                  type="text"
+                  aria-label="Categoria"
+                  placeholder="Categoria"
+                  value={item.category ?? ''}
+                  onChange={(e) => updateItem(idx, { category: e.target.value })}
+                  className="min-w-0 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800"
+                />
+              ) : (
               <input
                 type="number"
                 aria-label={qtyName}
@@ -320,23 +396,26 @@ export default function BusinessPdfGenerator() {
                 step="any"
                 value={item.quantity}
                 onChange={(e) => updateItem(idx, { quantity: Number(e.target.value) })}
-                className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs tabular-nums dark:border-slate-700 dark:bg-slate-800"
+                className="min-w-0 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs tabular-nums dark:border-slate-700 dark:bg-slate-800"
               />
+              )}
               {!isPackingSlip && (
                 <>
                   <input
                     type="number"
-                    aria-label={unitName}
-                    placeholder={unitName}
+                    aria-label={isExpense ? 'Valor' : unitName}
+                    placeholder={isExpense ? 'Valor' : unitName}
                     min={0}
                     step="0.01"
                     value={item.unitPrice}
                     onChange={(e) => updateItem(idx, { unitPrice: Number(e.target.value) })}
-                    className="rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs tabular-nums dark:border-slate-700 dark:bg-slate-800"
+                    className="min-w-0 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs tabular-nums dark:border-slate-700 dark:bg-slate-800"
                   />
-                  <span className="text-right font-mono text-xs font-semibold tabular-nums text-slate-700 dark:text-slate-200">
-                    {formatBusinessCurrency(item.quantity * item.unitPrice, currency)}
-                  </span>
+                  {!isExpense && (
+                    <span className="text-right font-mono text-xs font-semibold tabular-nums text-slate-700 dark:text-slate-200">
+                      {formatBusinessCurrency(item.quantity * item.unitPrice, currency)}
+                    </span>
+                  )}
                 </>
               )}
               <button
@@ -354,7 +433,23 @@ export default function BusinessPdfGenerator() {
         {/* Desconto, Imposto, Totais & Gerar PDF */}
         <div className="mt-4 grid gap-4 border-t border-slate-200 pt-4 lg:grid-cols-2 dark:border-slate-800">
           <div className="space-y-3">
-            {!isPackingSlip && (
+            {isExpense && (
+              <div className="max-w-xs">
+                <label htmlFor="biz-advance" className="nb-label mb-1 block">
+                  Adiantamento recebido
+                </label>
+                <input
+                  id="biz-advance"
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  value={advance}
+                  onChange={(e) => setAdvance(Number(e.target.value))}
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs tabular-nums dark:border-slate-700 dark:bg-slate-800"
+                />
+              </div>
+            )}
+            {labels.discountAndTax && (
               <div className="grid grid-cols-3 gap-2">
                 <div>
                   <label htmlFor="biz-disc-mode" className="nb-label mb-1 block">
@@ -416,7 +511,22 @@ export default function BusinessPdfGenerator() {
           </div>
 
           <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
-            {!isPackingSlip ? (
+            {isExpense ? (
+              <div className="space-y-1.5 text-xs">
+                <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                  <span>Total de despesas</span>
+                  <span className="tabular-nums">{formatBusinessCurrency(totals.total, currency)}</span>
+                </div>
+                <div className="flex justify-between text-slate-600 dark:text-slate-400">
+                  <span>Adiantamento</span>
+                  <span className="tabular-nums">-{formatBusinessCurrency(advance > 0 ? advance : 0, currency)}</span>
+                </div>
+                <div className="flex justify-between border-t border-slate-200 pt-2 text-base font-bold text-indigo-700 dark:border-slate-800 dark:text-indigo-300">
+                  <span>{totals.total - (advance > 0 ? advance : 0) < 0 ? 'A devolver' : 'A reembolsar'}</span>
+                  <span className="tabular-nums">{formatBusinessCurrency(Math.abs(totals.total - (advance > 0 ? advance : 0)), currency)}</span>
+                </div>
+              </div>
+            ) : !isPackingSlip ? (
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-slate-600 dark:text-slate-400">
                   <span>Subtotal</span>

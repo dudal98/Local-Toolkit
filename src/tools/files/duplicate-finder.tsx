@@ -63,7 +63,7 @@ export default function DuplicateFinder() {
 
   return (
     <div className="space-y-4">
-      <FolderPicker onFiles={add} label="Arraste uma ou mais pastas (ou arquivos) para procurar duplicados" />
+      <FolderPicker onFiles={add} primary="folder" label="Arraste uma ou mais pastas (ou arquivos) para procurar duplicados" />
       {files.length > 0 && (
         <Panel title={`${files.length} arquivo(s) · ${formatBytes(files.reduce((s, f) => s + f.file.size, 0))}`}>
           <div className="flex flex-wrap items-end gap-4">

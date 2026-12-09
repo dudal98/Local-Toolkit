@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type DragEvent } from 'react';
-import { FilePlus, FolderOpen, Upload } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { t, tx } from '../i18n';
 
 export interface PickedFile {
@@ -25,8 +25,20 @@ async function readEntry(entry: FileSystemEntry, out: PickedFile[]): Promise<voi
   }
 }
 
-/** Seletor de arquivos e pastas inteiras (arrastar pasta ou botão com webkitdirectory). */
-export function FolderPicker({ onFiles, label = 'Arraste arquivos ou pastas aqui', allowFiles = true }: { onFiles: (files: PickedFile[]) => void; label?: string; allowFiles?: boolean }) {
+/**
+ * Área única de envio para arquivos e pastas inteiras.
+ * Arrastar aceita os dois ao mesmo tempo. Clicar abre o seletor principal (`primary`): o navegador
+ * não tem uma janela que escolha arquivos e pastas juntos, então o outro tipo fica num link discreto.
+ */
+export function FolderPicker({
+  onFiles,
+  label,
+  primary = 'files',
+}: {
+  onFiles: (files: PickedFile[]) => void;
+  label?: string;
+  primary?: 'files' | 'folder';
+}) {
   const dirRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -61,37 +73,49 @@ export function FolderPicker({ onFiles, label = 'Arraste arquivos ou pastas aqui
     }
   };
 
+  const openPrimary = () => (primary === 'folder' ? dirRef : fileRef).current?.click();
+  const openOther = () => (primary === 'folder' ? fileRef : dirRef).current?.click();
+  const text = label ?? (primary === 'folder' ? 'Arraste uma pasta aqui ou clique para escolher' : 'Arraste arquivos ou pastas aqui ou clique para selecionar');
+
   return (
     <div
+      role="button"
+      tabIndex={0}
+      onClick={openPrimary}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') openPrimary();
+      }}
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={onDrop}
-      className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-8 text-center transition-colors ${
+      className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-8 text-center transition-colors ${
         dragging
           ? 'border-ink bg-lime/40 dark:border-lime dark:bg-lime/10'
           : 'border-ink bg-white hover:bg-lime/20 dark:border-slate-400 dark:bg-slate-900 dark:hover:border-lime'
       }`}
     >
-      <span className="flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
+      <span className="mb-3 flex h-12 w-12 -rotate-3 items-center justify-center rounded-xl border-2 border-ink bg-lime text-ink shadow-hard-sm dark:border-slate-100 dark:shadow-hard-light-sm">
         <Upload className="h-6 w-6" strokeWidth={2.25} />
       </span>
-      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{busy ? t('Lendo a pasta…') : tx(label)}</p>
-      <div className="flex flex-wrap justify-center gap-2">
-        <button type="button" onClick={() => dirRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-lime hover:text-ink dark:border-slate-600">
-          <FolderOpen className="h-4 w-4" /> {t('Escolher pasta')}
+      <p className="text-sm font-medium text-slate-800 dark:text-slate-100">{busy ? t('Lendo a pasta…') : tx(text)}</p>
+      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        {t('Os arquivos são lidos só no seu navegador; nada é enviado.')}{' '}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            openOther();
+          }}
+          className="font-bold text-ink underline underline-offset-2 hover:text-slate-600 dark:text-lime"
+        >
+          {primary === 'folder' ? t('Ou escolha arquivos soltos') : t('Ou escolha uma pasta inteira')}
         </button>
-        {allowFiles && (
-          <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-lime hover:text-ink dark:border-slate-600">
-            <FilePlus className="h-4 w-4" /> {t('Escolher arquivos')}
-          </button>
-        )}
-      </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">{t('Os arquivos são lidos só no seu navegador; nada é enviado.')}</p>
-      <input ref={dirRef} type="file" multiple className="hidden" onChange={(e) => { fromList(e.target.files); e.target.value = ''; }} />
-      <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => { fromList(e.target.files); e.target.value = ''; }} />
+      </p>
+      <input ref={dirRef} type="file" multiple className="hidden" onClick={(e) => e.stopPropagation()} onChange={(e) => { fromList(e.target.files); e.target.value = ''; }} />
+      <input ref={fileRef} type="file" multiple className="hidden" onClick={(e) => e.stopPropagation()} onChange={(e) => { fromList(e.target.files); e.target.value = ''; }} />
     </div>
   );
 }

@@ -248,7 +248,7 @@ export default function PhotoCollage() {
                   aria-pressed={l.id === layout.id}
                   aria-label={`Modelo com ${layoutCount(l)} fotos`}
                   title={`${layoutCount(l)} fotos`}
-                  className={`nb-btn rounded p-1.5 ${l.id === layout.id ? 'bg-lime text-ink' : 'bg-white text-ink dark:bg-slate-800 dark:text-slate-200'}`}
+                  className={`nb-btn rounded p-1.5 ${l.id === layout.id ? 'nb-on bg-lime text-ink' : 'bg-white text-ink dark:bg-slate-800 dark:text-slate-200'}`}
                 >
                   <LayoutThumb layout={l} />
                 </button>

@@ -155,7 +155,7 @@ export default function TextRedactor() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategories((prev) => ({ ...prev, [cat]: !prev[cat] }))}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs ${
                   active
                     ? 'nb-btn nb-on bg-lime text-ink'
                     : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'
@@ -163,9 +163,7 @@ export default function TextRedactor() {
               >
                 <span>{PII_CATEGORY_LABELS[cat]}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[11px] tabular-nums ${
-                    active ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200'
-                  }`}
+                  className="rounded-sm bg-ink/10 px-1.5 text-[11px] tabular-nums dark:bg-white/10"
                 >
                   {count}
                 </span>

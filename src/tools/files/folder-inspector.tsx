@@ -72,7 +72,7 @@ export default function FolderInspector() {
 
   return (
     <div className="space-y-4">
-      <FolderPicker onFiles={add} label="Arraste uma pasta para ver o que ocupa espaço" />
+      <FolderPicker onFiles={add} primary="folder" label="Arraste uma pasta para ver o que ocupa espaço ou clique para escolher" />
       {report && tree && (
         <>
           <StatGrid cols={4}>

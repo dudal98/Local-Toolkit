@@ -161,7 +161,8 @@ export default function TextTransforms() {
                   key={m.id}
                   type="button"
                   onClick={() => setMode(m.id)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm ${mode === m.id ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300' : 'border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'}`}
+                  aria-pressed={mode === m.id}
+                  className={`rounded-lg px-3 py-1.5 text-xs ${mode === m.id ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
                 >
                   {m.label}
                 </button>

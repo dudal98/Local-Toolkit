@@ -139,13 +139,9 @@ export default function BusinessPdfGenerator() {
               type="button"
               aria-pressed={template === tpl.id}
               onClick={() => setTemplate(tpl.id)}
-              className={`rounded-xl border p-3 text-left transition-colors ${
-                template === tpl.id
-                  ? 'border-indigo-600 bg-indigo-50/80 text-indigo-900 dark:border-indigo-500 dark:bg-indigo-950/40 dark:text-indigo-200'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300'
-              }`}
+              className={`rounded-lg p-3 text-left before:!hidden ${template === tpl.id ? 'nb-btn nb-on bg-lime text-ink' : 'nb-btn bg-white text-ink hover:bg-lime dark:bg-slate-800 dark:text-slate-200 dark:hover:text-ink'}`}
             >
-              <p className="text-xs font-semibold">{tpl.title}</p>
+              <p className="text-xs font-semibold">{template === tpl.id && '✓ '}{tpl.title}</p>
               <p className="mt-1 text-[11px] opacity-80">{tpl.description}</p>
             </button>
           ))}

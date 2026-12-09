@@ -234,7 +234,7 @@ export default function FaceBlur() {
                 {o.effect === 'emoji' ? (
                   <div className="flex gap-2">
                     {EMOJIS.map((e) => (
-                      <button key={e} type="button" onClick={() => set('emoji', e)} aria-pressed={o.emoji === e} className={`nb-btn rounded px-2 py-1 text-xl ${o.emoji === e ? 'bg-lime' : 'bg-white dark:bg-slate-800'}`}>
+                      <button key={e} type="button" onClick={() => set('emoji', e)} aria-pressed={o.emoji === e} className={`nb-btn rounded px-2 py-1 text-xl ${o.emoji === e ? 'nb-on bg-lime' : 'bg-white hover:bg-lime dark:bg-slate-800'}`}>
                         {e}
                       </button>
                     ))}

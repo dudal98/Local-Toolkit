@@ -86,6 +86,14 @@ export const UTILITIES_TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../../tools/utilities/everyday-costs')),
   },
   {
+    id: 'meat-calculator',
+    name: 'Calculadora de Churrasco (Carne por Pessoa)',
+    description: 'Calcule quantos kg de cada carne comprar pelo número de homens, mulheres e crianças, com cortes com osso, carvão, gasto estimado e lista de compras.',
+    category: 'utilities',
+    keywords: ['churrasco', 'carne', 'quanto de carne', 'carne por pessoa', 'kg de carne', 'picanha', 'costela', 'linguiça', 'frango', 'carvão', 'festa', 'lista de compras', 'açougue'],
+    component: lazy(() => import('../../tools/utilities/meat-calculator')),
+  },
+  {
     id: 'proportion-tools',
     name: 'Regra de Três, Razões & Equação do 2º Grau',
     description: 'Resolva regra de três simples e composta, simplifique e escale razões e calcule equações do 2º grau com Bhaskara, gráfico e passo a passo.',

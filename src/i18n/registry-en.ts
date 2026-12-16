@@ -213,6 +213,7 @@ export const TOOLS_EN: Record<string, readonly [string, string]> = {
   'random-picker': ['Random Picker', 'Draw numbers, names from a list and teams, roll dice, flip a coin and generate colors, with a cryptographic generator.'],
   'timer-tools': ['Stopwatch, Timer & Pomodoro', 'Stopwatch with laps, countdown with alarm and Pomodoro with focus and break cycles.'],
   'health-calculators': ['BMI, Calories, Age & Running', 'Calculate BMI, daily calorie needs with macros (protein, carbs and fat), exact age with next birthday and running pace with race predictions.'],
+  'meat-calculator': ['BBQ Meat Calculator (Meat per Person)', 'Work out how many kg of each meat to buy for the number of men, women and children, with bone-in cuts, charcoal, estimated cost and a shopping list.'],
   'everyday-costs': ['Fuel, Energy, Bill & Unit Price', 'Calculate trip costs, ethanol or gasoline, appliance energy use, split the bill with service charge and find which package is the better deal.'],
   'proportion-tools': ['Rule of Three, Ratios & Quadratic Equation', 'Solve simple and compound rules of three, simplify and scale ratios and solve quadratic equations with the Bhaskara formula, chart and step by step.'],
   'hours-calculator': ['Hours Calculator & Time Bank', 'Add and subtract hours, track a time bank from clock-in entries, find your leaving time and convert h:mm to decimal hours.'],

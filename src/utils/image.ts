@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import { stripExtension } from './file';
 
 export type ImageOutputMime = 'image/png' | 'image/jpeg' | 'image/webp';
@@ -324,6 +325,60 @@ export function calculateSavingsPercent(beforeBytes: number, afterBytes: number)
   return pct === 0 ? 0 : pct;
 }
 
+// Instância própria: os hooks abaixo não afetam os outros usos do DOMPurify no app.
+const svgPurifier = typeof window === 'undefined' ? null : DOMPurify(window);
+const EXTERNAL_REF_RE = new RegExp(`^(?:${EXTERNAL_URL_SCHEME_PATTERN})`, 'i');
+const EXTERNAL_CSS_RE = new RegExp(
+  `(?:url\\(|image-set\\(|@import)\\s*(?:url\\(\\s*)?["']?\\s*(?:${EXTERNAL_URL_SCHEME_PATTERN})`,
+  'i',
+);
+
+/** Resolve escapes de CSS (`u\72l(` é `url(`) para a checagem não ser enganada. */
+function decodeCssEscapes(css: string): string {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\\([0-9a-f]{1,6})\s?|\\([^\r\n])/gi, (_m, hex: string | undefined, char: string | undefined) =>
+      hex ? String.fromCodePoint(Math.min(parseInt(hex, 16), 0x10ffff)) : (char ?? ''),
+    );
+}
+
+svgPurifier?.addHook('uponSanitizeAttribute', (node, data) => {
+  const name = data.attrName.toLowerCase();
+  if (name === 'href' || name === 'xlink:href' || name === 'src') {
+    // O navegador ignora espaços/controles na URL e trata "\" como "/".
+    const url = data.attrValue.replace(/[\u0000-\u0020]/g, '').replace(/\\/g, '/');
+    // <use> só pode apontar para dentro do próprio arquivo.
+    if (EXTERNAL_REF_RE.test(url) || (node.nodeName.toLowerCase() === 'use' && !url.startsWith('#'))) data.keepAttr = false;
+  } else if (EXTERNAL_CSS_RE.test(decodeCssEscapes(data.attrValue))) {
+    data.keepAttr = false;
+  }
+});
+
+svgPurifier?.addHook('uponSanitizeElement', (node, data) => {
+  if (data.tagName === 'style' && EXTERNAL_CSS_RE.test(decodeCssEscapes(node.textContent ?? ''))) node.textContent = '';
+});
+
+/**
+ * Passada final pelo DOMPurify (lista de permitidos, sobre o DOM já interpretado pelo navegador),
+ * devolvendo XML válido. Retorna `null` quando não há DOM ou não sobra um <svg>.
+ */
+function purifySvg(markup: string): { svg: string; removedUnsafe: boolean } | null {
+  if (!svgPurifier?.isSupported) return null;
+  const body = svgPurifier.sanitize(markup, {
+    USE_PROFILES: { svg: true, svgFilters: true },
+    ADD_TAGS: ['use'],
+    FORBID_TAGS: ['foreignObject', 'script'],
+    RETURN_DOM: true,
+  });
+  const removedUnsafe = svgPurifier.removed.some((item) =>
+    'attribute' in item
+      ? /^on|href$/i.test(item.attribute?.name ?? '')
+      : /^(script|foreignobject|img|image|iframe|object|embed|animate|set)$/i.test(item.element.nodeName),
+  );
+  const root = body?.querySelector('svg');
+  return root ? { svg: new XMLSerializer().serializeToString(root), removedUnsafe } : null;
+}
+
 /** Sanitiza código SVG removendo scripts, handlers inline e referências externas de rede. */
 export function sanitizeSvgMarkup(svgText: string): SvgSanitizeResult {
   if (typeof svgText !== 'string' || !svgText.trim()) {
@@ -403,8 +458,18 @@ export function sanitizeSvgMarkup(svgText: string): SvgSanitizeResult {
     sanitized = sanitized.replace(externalCssUrlRe, 'none');
   }
 
+  // As regras acima geram os avisos; quem garante a segurança é o DOMPurify. Sem ele, não devolve nada.
+  const purified = purifySvg(sanitized);
+  if (!purified) {
+    return { svg: '', valid: false, strippedUnsafe, warnings, error: 'Não foi possível limpar o SVG com segurança.' };
+  }
+  if (purified.removedUnsafe && !strippedUnsafe) {
+    strippedUnsafe = true;
+    warnings.push('Elementos ou atributos não permitidos foram removidos por segurança.');
+  }
+
   return {
-    svg: sanitized,
+    svg: purified.svg,
     valid: true,
     strippedUnsafe,
     warnings,

@@ -90,7 +90,9 @@ export default function SvgOptimizer() {
               <div>
                 <Checkerboard>
                   {preview ? (
-                    <div className="flex h-44 w-full items-center justify-center [&>svg]:max-h-full [&>svg]:max-w-full" dangerouslySetInnerHTML={{ __html: preview }} />
+                    <div className="flex h-44 w-full items-center justify-center">
+                      <img src={svgToDataUri(preview)} alt="Prévia do SVG" className="max-h-full max-w-full" />
+                    </div>
                   ) : (
                     <span className="py-16 text-xs text-slate-500">Prévia indisponível</span>
                   )}

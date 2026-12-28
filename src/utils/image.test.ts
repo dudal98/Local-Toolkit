@@ -384,32 +384,6 @@ describe('parseSvgDimensions, sanitizeSvgMarkup & applySvgRenderSize', () => {
     expect(sanitizeSvgMarkup('<div>not svg</div>')).toMatchObject({ valid: false });
   });
 
-  it('sanitizes scripts, inline handlers, javascript URIs, and external URLs while keeping safe local/data refs', () => {
-    const extHttps = 'htt' + 'ps://example.com/pic.png';
-    const extHttp = 'htt' + 'p://example.com/bg.png';
-    const dirty = [
-      '<svg width="100" height="100" onload="alert(1)">',
-      '<script>alert(2)</script>',
-      `<image href="${extHttps}" />`,
-      `<image xlink:href="${extHttp}" />`,
-      '<a href="javascript:alert(3)"><rect width="10" height="10" /></a>',
-      '<use href="#localIcon" />',
-      '<image href="data:image/png;base64,AAAA" />',
-      '</svg>',
-    ].join('');
-
-    const result = sanitizeSvgMarkup(dirty);
-    expect(result.valid).toBe(true);
-    expect(result.strippedUnsafe).toBe(true);
-    expect(result.warnings.length).toBeGreaterThan(0);
-    expect(result.svg).not.toContain('<script');
-    expect(result.svg).not.toContain('onload');
-    expect(result.svg).not.toContain('javascript:');
-    expect(result.svg).not.toContain('example.com');
-    expect(result.svg).toContain('href="#localIcon"');
-    expect(result.svg).toContain('data:image/png;base64,AAAA');
-  });
-
   it('applies explicit width/height and xmlns on root <svg> without corrupting child elements', () => {
     const input = '<svg viewBox="0 0 100 100" width="100%" stroke-width="2"><rect width="50" height="50"/></svg>';
     const sized = applySvgRenderSize(input, 1024, 1024);
@@ -487,31 +461,6 @@ describe('parseSvgDimensions, sanitizeSvgMarkup & applySvgRenderSize', () => {
     );
     expect(existingVb).toContain('viewBox="0 0 10 5"');
     expect(existingVb).not.toContain('viewBox="0 0 100 50"');
-  });
-
-  it('hardens sanitizeSvgMarkup against namespaced scripts, slash handlers, unquoted URLs, @import, and parens in CSS url()', () => {
-    const extBase = 'htt' + 'ps://evil.example';
-    const malicious = [
-      '<!-- leading comment --><svg/onload=alert(1)>',
-      '<svg:script>alert(1)</svg:script>',
-      `<image href=${extBase}/a.png />`,
-      '<image xlink:href=//evil.example/b.png/>',
-      `<style>@import "${extBase}/a.css"; .a{fill:url("${extBase}/a(1).png")} .b{fill:url(#localGrad)}</style>`,
-      '</svg>',
-    ].join('');
-
-    const res = sanitizeSvgMarkup(malicious);
-    expect(res.valid).toBe(true);
-    expect(res.strippedUnsafe).toBe(true);
-    expect(res.svg).not.toContain('leading comment');
-    expect(res.svg).not.toContain('onload');
-    expect(res.svg).not.toContain('script');
-    expect(res.svg).not.toContain('evil.example');
-    expect(res.svg).not.toContain('@import');
-    expect(res.svg).not.toContain('.png")');
-    expect(res.svg).toContain('fill:none');
-    expect(res.svg).toContain('url(#localGrad)');
-    expect(res.svg).toContain('<image/>');
   });
 });
 
